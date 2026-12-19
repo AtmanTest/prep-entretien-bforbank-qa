@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entretien BforBank — QA Agile Front Épargne · fiche de préparation</title>
-<meta name="description" content="Fiche de préparation augmentée pour l'entretien QA Agile Front Épargne chez BforBank : déroulé, pitchs, 27 questions/réponses, règles de l'épargne, checklist et mode entraînement.">
+<meta name="description" content="Fiche de préparation augmentée pour l'entretien QA Agile Front Épargne chez BforBank : déroulé, pitchs, 46 questions/réponses, mises en situation, règles de l'épargne, examen blanc chronométré, répétition espacée et mode hors-ligne.">
 <meta name="author" content="Thasin Jahangir">
 <meta name="theme-color" content="#0c1d2b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style2.css">
 </head>
 <body>
 <a class="skip" href="#deroule">Aller au contenu</a>
@@ -44,6 +46,7 @@
       <button class="toggle" type="button" aria-label="Ouvrir le menu">☰ Sommaire</button>
       <div class="topbar-title">Entretien QA Agile — Front Épargne</div>
       <button class="print js-print" type="button">Imprimer / PDF</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer thème clair / sombre" title="Thème clair / sombre">☾</button>
     </div>
 
     <!-- ============================ HERO ============================ -->
@@ -51,11 +54,12 @@
       <div class="wrap">
         <div class="eyebrow">BforBank · tribe Épargne &amp; Investissements · squad Front Épargne</div>
         <h1 id="hero-title">Entretien <em>QA Agile</em><br>Front Épargne</h1>
-        <p class="lede">La fiche de la commerciale a servi de trame ; tout le reste a été réécrit et étoffé : réponses ancrées sur ton CV, règles du métier d'épargne vérifiées, lecture de la fiche de poste exigence par exigence, questions à poser au client et un mode d'entraînement. Les mentions <span class="todo">à personnaliser</span> t'attendent : ce sont tes souvenirs et tes chiffres.</p>
+        <p class="lede">La fiche de la commerciale a servi de trame ; tout le reste a été réécrit et étoffé : <b>46 questions/réponses</b> dont des mises en situation « comment testeriez-vous chez nous… », réponses ancrées sur ton CV, règles du métier d'épargne vérifiées, lecture de la fiche de poste exigence par exigence, questions à poser au client. Et pour travailler : flashcards en répétition espacée, examen blanc chronométré avec enregistrement vocal local. Les mentions <span class="todo">✎ à personnaliser</span> t'attendent en section 07 — ce sont tes souvenirs et tes chiffres.</p>
         <div class="hero-meta" id="hero-meta"></div>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#deroule">Déroulé de l'entretien →</a>
-          <a class="btn btn-ghost" href="#entrainement">S'entraîner en flashcards</a>
+          <a class="btn btn-ghost" href="#entrainement">S'entraîner (flashcards · examen blanc)</a>
+          <a class="btn btn-ghost" href="#mes-infos">✎ Compléter mon dossier</a>
           <button class="btn btn-ghost js-print" type="button">Imprimer / PDF</button>
         </div>
         <h3 class="sub" style="margin-top:2.4rem">Les six règles d'or</h3>
@@ -176,42 +180,129 @@
       </div>
     </section>
 
-    <!-- ============================ 07 ENTRAÎNEMENT ============================ -->
-    <section class="section" id="entrainement">
+    <!-- ============================ 07 COMPLÈTE TON DOSSIER ============================ -->
+    <section class="section" id="mes-infos">
       <div class="wrap">
         <div class="sec-head">
           <span class="sec-num">07</span>
-          <div><div class="eyebrow">À voix haute, chronomètre en tête</div><h2>Mode entraînement</h2></div>
-          <p class="lede">Une question tirée au hasard, tu réponds à voix haute, puis tu révèles. Classe-la « à revoir » ou « je maîtrise » : ta progression est sauvegardée dans ce navigateur.</p>
+          <div><div class="eyebrow">Huit souvenirs, zéro invention</div><h2>Complète ton dossier</h2></div>
+          <p class="lede">Les mentions <span class="todo">✎ à personnaliser</span> des autres sections sont regroupées ici : un champ par info que toi seul connais. Ce que tu écris reste dans ce navigateur (localStorage) ; « Exporter mes réponses » te donne un JSON à graver dans les fichiers de données si tu veux les figer. Tant qu'un champ est vide, le <span class="todo">✎</span> reste visible sur le site : <b>on n'invente rien</b>.</p>
         </div>
-        <div class="trainer">
-          <div class="trainer-top">
-            <div>
-              <h3 style="font-size:1.15rem;font-family:var(--serif)">Flashcards</h3>
-              <div class="tstat" id="t-progress"></div>
+        <div class="todos-head">
+          <div class="tstat" id="todos-progress"></div>
+          <button class="btn btn-secondary" id="todos-export" type="button">⬇ Exporter mes réponses (JSON)</button>
+        </div>
+        <div id="todos-list" class="todos-list"></div>
+      </div>
+    </section>
+
+    <!-- ============================ 08 ENTRAÎNEMENT ============================ -->
+    <section class="section" id="entrainement">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">08</span>
+          <div><div class="eyebrow">À voix haute, chronomètre en tête</div><h2>Mode entraînement</h2></div>
+          <p class="lede">Deux outils : des <b>flashcards en répétition espacée</b> — les cartes « à revoir » reviennent vite, les cartes « maîtrisées » s'éloignent — et un <b>examen blanc chronométré</b> : une accroche en 20 secondes, une question développée en 2 minutes, avec enregistrement vocal optionnel (jamais envoyé, tout reste local).</p>
+        </div>
+
+        <div class="tabs trainer-modes" id="trainer-modes" role="tablist">
+          <button class="tab" data-mode="cards" role="tab" aria-selected="true">Flashcards · répétition espacée</button>
+          <button class="tab" data-mode="exam" role="tab" aria-selected="false">Examen blanc chronométré</button>
+        </div>
+
+        <div id="cards-panel">
+          <div class="trainer">
+            <div class="trainer-top">
+              <div>
+                <h3 style="font-size:1.15rem;font-family:var(--serif)">File de révision</h3>
+                <div class="tstat" id="t-progress"></div>
+              </div>
+              <div>
+                <label class="tstat" for="card-theme">Thème&nbsp;:</label>
+                <select id="card-theme" aria-label="Thème des cartes"></select>
+              </div>
             </div>
-            <div>
-              <label class="tstat" for="card-theme">Thème&nbsp;:</label>
-              <select id="card-theme" aria-label="Thème des cartes"></select>
+            <div id="flash" class="flash"></div>
+            <div class="trainer-actions">
+              <button class="btn btn-primary" id="t-reveal" type="button">Révéler la réponse <small style="opacity:.6;margin-left:.3rem">(Espace)</small></button>
+              <button class="btn btn-secondary mark-no" id="t-no" type="button">1 · À revoir</button>
+              <button class="btn btn-secondary mark-yes" id="t-yes" type="button">2 · Je maîtrise</button>
+              <button class="btn btn-ghost" id="t-next" type="button">Suivante →</button>
+            </div>
+            <div class="trainer-hint" id="leitner-stats"></div>
+            <div class="trainer-hint">Raccourcis (quand la section est visible) : Espace = révéler · → = suivante · 1 = à revoir · 2 = je maîtrise. Boîtes Leitner : plus une carte est « maîtrisée », plus elle revient tard.</div>
+          </div>
+        </div>
+
+        <div id="exam-panel" class="exam-panel" hidden>
+          <div class="trainer">
+            <div id="exam-setup">
+              <div class="exam-setup-grid">
+                <div>
+                  <h3 style="font-size:1.15rem;font-family:var(--serif);margin:0 0 .3rem">Paramètres de l'examen</h3>
+                  <ul class="exam-rules">
+                    <li>Questions tirées <b>au hasard</b> dans la sélection.</li>
+                    <li><b>20 secondes</b> pour débiter l'accroche (la première phrase), puis <b>2 minutes</b> pour dérouler — passe quand tu veux avec →.</li>
+                    <li>Note-toi <b>1 = à retravailler, 2 = acquis</b> après chaque réponse.</li>
+                    <li>Enregistrement vocal optionnel : micro local, audio stocké dans ce navigateur uniquement, jamais envoyé.</li>
+                  </ul>
+                </div>
+                <div class="exam-setup-opts">
+                  <div><label class="tstat" for="exam-theme">Thème :</label>
+                    <select id="exam-theme" aria-label="Thème de l'examen"></select></div>
+                  <div><label class="tstat" for="exam-count">Questions :</label>
+                    <select id="exam-count"><option>5</option><option selected>8</option><option>12</option></select></div>
+                  <div><label class="tstat" for="exam-mode">Chrono par question :</label>
+                    <select id="exam-mode"><option value="both" selected>20 s accroche + 2 min</option><option value="hook">20 s accroche seule</option><option value="full">2 min direct</option></select></div>
+                  <button class="btn btn-primary" id="exam-start" type="button">Démarrer l'examen blanc</button>
+                </div>
+              </div>
+              <div id="exam-history" class="exam-history"></div>
+            </div>
+
+            <div id="exam-run" hidden>
+              <div class="exam-top">
+                <div class="exam-counter" id="exam-counter">Question 1/8</div>
+                <div class="exam-timer" id="exam-timer" role="timer" aria-live="off">0:20</div>
+              </div>
+              <div class="exam-ring"><i id="exam-ring-fill"></i></div>
+              <div class="exam-q-theme" id="exam-q-theme"></div>
+              <div class="exam-q" id="exam-q"></div>
+              <div class="exam-hintline" id="exam-phase"></div>
+              <div class="exam-reveal" id="exam-reveal" hidden></div>
+              <div class="trainer-actions">
+                <button class="btn btn-primary" id="exam-next" type="button">→ Phase suivante</button>
+                <button class="btn btn-secondary mark-no" id="exam-no" type="button" hidden>1 · À retravailler</button>
+                <button class="btn btn-secondary mark-yes" id="exam-yes" type="button" hidden>2 · Acquis</button>
+                <button class="btn btn-ghost" id="exam-stop" type="button">Arrêter</button>
+              </div>
+              <div class="exam-mic">
+                <button class="btn btn-ghost" id="exam-mic" type="button" aria-pressed="false">🎙 Enregistrer ma réponse</button>
+                <span class="exam-mic-state" id="exam-mic-state"></span>
+                <audio id="exam-play" controls hidden></audio>
+              </div>
+              <div class="trainer-hint">Clavier : Espace = démarrer/phase suivante · 1 = à retravailler · 2 = acquis · Échap = arrêter.</div>
+            </div>
+
+            <div id="exam-result" hidden>
+              <h3 style="font-family:var(--serif);font-size:1.4rem" id="exam-score-title"></h3>
+              <p class="lede" id="exam-score-line"></p>
+              <div id="exam-score-list"></div>
+              <div class="trainer-actions">
+                <button class="btn btn-primary" id="exam-again" type="button">Recommencer</button>
+                <button class="btn btn-ghost" id="exam-back" type="button">← Paramètres</button>
+              </div>
             </div>
           </div>
-          <div id="flash" class="flash"></div>
-          <div class="trainer-actions">
-            <button class="btn btn-primary" id="t-reveal" type="button">Révéler la réponse <small style="opacity:.6;margin-left:.3rem">(Espace)</small></button>
-            <button class="btn btn-secondary mark-no" id="t-no" type="button">1 · À revoir</button>
-            <button class="btn btn-secondary mark-yes" id="t-yes" type="button">2 · Je maîtrise</button>
-            <button class="btn btn-ghost" id="t-next" type="button">Suivante →</button>
-          </div>
-          <div class="trainer-hint">Raccourcis (quand la section est visible) : Espace = révéler · → = suivante · 1 = à revoir · 2 = je maîtrise</div>
         </div>
       </div>
     </section>
 
-    <!-- ============================ 08 CHECKLIST ============================ -->
+    <!-- ============================ 09 CHECKLIST ============================ -->
     <section class="section" id="checklist">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-num">08</span>
+          <span class="sec-num">09</span>
           <div><div class="eyebrow">La veille et le jour J</div><h2>Checklist, pièges et mémo</h2></div>
           <p class="lede">Coche au fur et à mesure. Les pièges sont classés du plus coûteux au moins grave. Le mémo tient en six lignes : c'est ce que tu relis dans le taxi.</p>
         </div>
@@ -255,7 +346,17 @@
 <script src="assets/d-meta.js"></script>
 <script src="assets/d-pitches.js"></script>
 <script src="assets/d-qa.js"></script>
+<script src="assets/d-qa2.js"></script>
 <script src="assets/d-metier.js"></script>
+<script src="assets/d-placeholders.js"></script>
 <script src="assets/app.js"></script>
+<script>
+  // Service worker : révision hors-ligne (désactivé en file://)
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

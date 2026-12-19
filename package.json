@@ -1,0 +1,19 @@
+{
+  "name": "prep-entretien-bforbank-qa",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Fiche de préparation d'entretien BforBank — QA Agile Front Épargne. Site statique sans build ; ce package ne sert qu'aux tests (npm run validate, npm test).",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node tests/site.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AtmanTest/prep-entretien-bforbank-qa.git"
+  },
+  "homepage": "https://atmantest.github.io/prep-entretien-bforbank-qa/",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

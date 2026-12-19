@@ -165,7 +165,7 @@ Object.assign(window.PREP, {
             "<b>Je vérifie dans l'environnement de recette</b> : un cas se juge à son exécution, pas à sa formulation.",
             "<b>Je croise</b> : ce que le modèle propose est comparé à mes techniques ISTQB (partitions d'équivalence, valeurs limites, tables de décision) — il ne remplace pas la méthode, il la complète.",
             "<b>Je garde la trace</b> : les prompts et les sorties ne sont pas versés dans le référentiel sans relecture.",
-            "Et j'utilise déjà l'IA générative au quotidien : certificat « Prompt Engineering for Generative AI » (IBM / Coursera, 2025), LLM en local chez moi."
+            "Et j'utilise déjà l'IA générative au quotidien : certificat « IA générative & Prompt Engineering » (Google / Coursera, 2025), LLM en local chez moi."
           ]
         },
         {

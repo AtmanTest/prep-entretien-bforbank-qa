@@ -308,7 +308,7 @@ Object.assign(window.PREP, {
         "<b>Comment je vérifie</b> : relecture systématique contre la spécification, validation des règles métier par le BA / le métier, exécution réelle sur l'environnement de recette, aucune sortie versée au référentiel sans contrôle.",
         "<b>Ce que je ne lui donne pas</b> : données clients ou de production, secrets, jetons, identifiants — et je vérifie la politique de l'entreprise sur l'outil utilisé.",
         "<b>Partage</b> : j'ai créé mes propres jeux de prompts et je peux les présenter au chapter QA : par exemple une trame « US → cas de test » et une trame « notes de campagne → compte rendu ». <span class='todo'>Précise ce que tu as réellement partagé avec une équipe (réunion, Confluence, démo).</span>",
-        "<b>Preuves</b> : certificat « Prompt Engineering for Generative AI » (IBM / Coursera, 2025) ; usage quotidien de LLM (Claude, GPT, DeepSeek, Ollama, LM Studio en local)."
+        "<b>Preuves</b> : certificat « IA générative & Prompt Engineering » (Google / Coursera, 2025) ; usage quotidien de LLM (Claude, GPT, DeepSeek, Ollama, LM Studio en local)."
       ],
       example: "BRED : génération assistée de cas de test et de requêtes de contrôle, relues ligne à ligne avant usage.",
       trap: "Sur-vendre : « l'IA fait mes tests ». Ou dire qu'on l'utilise sans pouvoir expliquer comment on contrôle sa sortie."

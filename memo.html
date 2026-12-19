@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémo entretien BforBank — recto-verso</title>
+<meta name="description" content="Mémo recto-verso à imprimer : six règles, déroulé, mémo du taxi, l'essentiel de l'épargne à tester, pièges, questions à poser.">
+<style>
+  :root { --ink:#102333; --mid:#3d5566; --dim:#66808f; --teal:#0a7d6f; --amber:#9c6210; --line:rgba(16,35,51,.22); --soft:#eef4f7; }
+  * { box-sizing: border-box; }
+  @page { size: A4; margin: 12mm 13mm; }
+  body { margin:0; font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:9.6px; line-height:1.36; }
+  .page { width:186mm; min-height:0; height:273mm; margin:0 auto; padding:1.5mm 0 2mm; }
+  .page + .page { page-break-before: always; }
+  @media screen { body { background:#dfe7ea; } .page { background:#fff; box-shadow:0 2px 18px rgba(0,0,0,.14); margin:18px auto; padding:8mm 10mm; width:186mm; min-height:auto; } }
+  h1 { font-family:Georgia,"Iowan Old Style",serif; font-size:17px; margin:0 0 1mm; letter-spacing:-.01em; }
+  h1 em { color:var(--teal); font-style:italic; }
+  .sub { color:var(--mid); font-size:9px; margin:0 0 3mm; }
+  .sub b { color:var(--ink); }
+  h2 { font-size:8px; text-transform:uppercase; letter-spacing:.1em; color:var(--teal); margin:2.6mm 0 1.1mm; border-bottom:1px solid var(--line); padding-bottom:.7mm; }
+  .cols2 { column-count:2; column-gap:6mm; column-fill:auto; }
+  ul { margin:0; padding-left:3.4mm; }
+  li { margin:0 0 .9mm; break-inside:avoid; }
+  ol.steps { margin:0; padding-left:3.8mm; }
+  ol.steps li { margin:0 0 1mm; }
+  .rule { border-left:2px solid var(--teal); padding:0 0 0 2mm; margin:0 0 1.3mm; break-inside:avoid; }
+  .rule b { display:block; font-size:10.4px; }
+  .rule span { color:var(--mid); }
+  .memo-taxi { background:var(--soft); border:1px solid var(--line); border-radius:2mm; padding:2mm 2.6mm; }
+  .memo-taxi .k { color:var(--teal); font-weight:700; margin-right:1mm; }
+  table { width:100%; border-collapse:collapse; font-size:8.3px; }
+  th { text-align:left; font-size:7.4px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); border-bottom:1px solid var(--line); padding:.6mm .8mm; }
+  td { border-bottom:1px solid rgba(16,35,51,.1); padding:.8mm .8mm; vertical-align:top; }
+  td b { white-space:normal; }
+  .warn b { color:var(--amber); }
+  .foot { margin-top:3mm; border-top:1px solid var(--line); padding-top:1.4mm; color:var(--dim); font-size:8px; }
+  .foot a { color:var(--mid); }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:.2mm 1.6mm; font-size:7.6px; color:var(--mid); margin-right:1mm; }
+  .qask b { color:var(--ink); }
+  .qask span { color:var(--mid); }
+</style>
+</head>
+<body>
+<div class="page" id="p1"></div>
+<div class="page" id="p2"></div>
+<script src="assets/d-meta.js"></script>
+<script src="assets/d-qa.js"></script>
+<script src="assets/d-qa2.js"></script>
+<script src="assets/d-metier.js"></script>
+<script>
+(function () {
+  var P = window.PREP, M = P.meta, E = P.epargne, C = P.checklist;
+
+  document.getElementById("p1").innerHTML =
+    "<h1>Entretien <em>QA Agile</em> · Front Épargne — <b>" + M.company + "</b></h1>" +
+    "<p class='sub'>Mémo recto-verso · préparé pour <b>" + M.candidate + "</b> · " + M.format +
+    " · taux & plafonds vérifiés le <b>" + M.updated + "</b> — à revérifier la veille · 46 réponses complètes sur le site.</p>" +
+
+    "<h2>Les six règles d'or</h2>" +
+    P.tldr.map(function (r) { return "<div class='rule'><b>" + r.t + "</b><span>" + r.d + "</span></div>"; }).join("") +
+
+    "<h2>Le film de l'entretien</h2><ol class='steps cols2'>" +
+    P.steps.map(function (s) { return "<li><b>" + s.n + " · " + s.title + " (" + s.dur + ")</b> — " + s.goal + "</li>"; }).join("") +
+    "</ol>" +
+
+    "<h2>Le mémo — à relire dans le taxi</h2>" +
+    "<div class='memo-taxi'>" + C.memo.map(function (m) { return "<div><span class='k'>" + m.k + "</span>" + m.v + "</div>"; }).join("") + "</div>" +
+
+    "<h2>Si on demande « connaissez-vous nos produits ? »</h2>" +
+    "<p>« Livrets réglementés — A, LDDS — livret Bfor+ taux boosté, assurance-vie BforLife, PEA / PEA-PME / compte-titres. Côté QA, les règles qui comptent : plafond du Livret A <b>22 950 € hors intérêts</b>, <b>unicité</b> du Livret A, versement minimal <b>10 €</b>, intérêts à la <b>quinzaine</b>, clôture. » — uniquement les montants vérifiés la veille.</p>" +
+
+    "<h2>TJM & cadre (à compléter avant)</h2>" +
+    "<p>TJM cible : <b>✎ ______ €</b> · plancher : <b>✎ ______ €</b> · SASU, facturation directe ou via leur ESN · disponible <b>immédiatement</b>, missions longues · régie, La Défense, 2 j télétravail max — accepté sans négocier en entretien.</p>" +
+
+    "<div class='foot'><b>Sources vérifiées le 19/12/2026 :</b> bforbank.com · economie.gouv.fr · service-public.fr · fiche de poste BforBank · CV 2026. Les taux réglementés bougent au 1er février et au 1er août — revérifier la veille. Version interactive : <a href='index.html'>version complète du dossier</a>.</div>";
+
+  var regles = E.regles.slice(0, 6).map(function (r) {
+    return "<li><b>" + r.t + "</b> — " + r.d + "</li>";
+  }).join("");
+  var pieges = C.pieges.slice(0, 5).map(function (p) { return "<li class='warn'><b>" + p.t + "</b> — " + p.d + "</li>"; }).join("");
+  var questions = [];
+  P.ask.forEach(function (g) { g.items.forEach(function (it) { questions.push("<div class='qask'><b>" + it.q + "</b> <span>— " + it.why + "</span></div>"); }); });
+
+  document.getElementById("p2").innerHTML =
+    "<h1>verso · L'épargne à tester &amp; les pièges</h1>" +
+
+    "<h2>L'essentiel des produits (19/12/2026 — revérifier la veille)</h2>" +
+    "<table><thead><tr><th>Produit</th><th>Taux</th><th>Plafond</th><th>Fiscalité</th></tr></thead><tbody>" +
+    E.products.filter(function (p) { return /Livret A$|LDDS|LEP|Bfor\+|BforLife|PEA/i.test(p.name); }).slice(0, 7).map(function (p) {
+      return "<tr><td><b>" + p.name + "</b>" + (p.bfor ? " <span class='tag'>Bfor</span>" : "") + "</td><td>" + p.rate + "</td><td>" + p.plafond + "</td><td>" + p.fiscalite + "</td></tr>";
+    }).join("") + "</tbody></table>" +
+
+    "<h2>Règles de gestion à citer (cas limites à sonder)</h2><ul class='cols2'>" + regles + "</ul>" +
+
+    "<h2>Les pièges, du plus coûteux au moins grave</h2><ul class='cols2'>" + pieges + "</ul>" +
+
+    "<h2>Tes questions au client — en garder cinq, dont deux pour la fin</h2>" +
+    "<div class='cols2'>" + questions.slice(0, 6).join("") + "</div>" +
+
+    "<div class='foot'><b>Checklist express :</b> ☐ taux vérifiés la veille ☐ TJM & plancher notés ☐ 2 observations du parcours BforBank ☐ pitch Accor et BRED dits à voix haute ☐ 5 questions au client choisies ☐ CV + stylo + chargeur.</div>";
+})();
+</script>
+</body>
+</html>

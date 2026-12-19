@@ -1,0 +1,182 @@
+/* =========================================================================
+   v2 — thème clair, accessibilité, nouveaux composants (placeholders ✎,
+   flashcards Leitner, examen blanc), ajustements d'impression.
+   ========================================================================= */
+
+/* ---------- thème clair (surbrillance des variables sémantiques) ---------- */
+:root[data-theme="light"] {
+  --navy-950: #dfe9ee;
+  --navy-900: #edf3f6;
+  --navy-850: #e4edf2;
+  --navy-800: #d8e5eb;
+  --navy-700: #c9dae2;
+
+  --teal: #0a7d6f;
+  --teal-bright: #0a7d6f;
+  --teal-deep: #075e54;
+  --teal-tint: rgba(10, 125, 111, .10);
+  --amber: #b56f0e;
+  --amber-tint: rgba(181, 111, 14, .12);
+  --red: #c14a3f;
+  --red-tint: rgba(193, 74, 63, .10);
+
+  --text: #102333;
+  --muted: #40596a;
+  --dim: #4c6675;
+  --line: rgba(16, 35, 51, .16);
+  --line-strong: rgba(16, 35, 51, .32);
+  --card: rgba(16, 35, 51, .045);
+  --card-2: rgba(16, 35, 51, .085);
+}
+:root[data-theme="light"] body::before { opacity: .5; }
+:root[data-theme="light"] .side { background: #e0ebf0; }
+:root[data-theme="light"] .topbar { background: rgba(237, 243, 246, .88); }
+:root[data-theme="light"] th,
+:root[data-theme="light"] tr:hover td,
+:root[data-theme="light"] details.qa[open],
+:root[data-theme="light"] details.qa > summary:hover,
+:root[data-theme="light"] .ex,
+:root[data-theme="light"] .btn-secondary:hover { background: rgba(16, 35, 51, .05); }
+:root[data-theme="light"] .trainer { background: linear-gradient(180deg, rgba(10, 125, 111, .07), rgba(16, 35, 51, .02)); }
+
+/* couleurs conçues pour le fond sombre : versions foncées sur fond clair */
+:root[data-theme="light"] strong { color: #0c1d2b; }
+:root[data-theme="light"] .nav a.on { color: var(--teal-deep); font-weight: 600; }
+:root[data-theme="light"] .speak, :root[data-theme="light"] blockquote { color: #173642; }
+:root[data-theme="light"] .pblock .say { color: #173642; }
+:root[data-theme="light"] .short { color: #123a33; background: #d9efe9; }
+:root[data-theme="light"] .short b { color: var(--teal-deep); }
+:root[data-theme="light"] .trap { color: #5a3c0c; background: #fdf3e3; border-color: rgba(154, 96, 12, .4); }
+:root[data-theme="light"] .trap b { color: #8a5a00; }
+:root[data-theme="light"] .status.ok { color: #075e54; border-color: rgba(7, 94, 84, .4); background: rgba(7, 94, 84, .08); }
+:root[data-theme="light"] .status.warn { color: #7c4a00; border-color: rgba(124, 74, 0, .4); background: rgba(154, 96, 12, .1); }
+:root[data-theme="light"] .status.gap { color: #9c2c22; border-color: rgba(156, 44, 34, .4); background: rgba(156, 44, 34, .08); }
+:root[data-theme="light"] .pill.is-amber { color: #7c4a00; border-color: rgba(124, 74, 0, .45); }
+:root[data-theme="light"] .pill.is-teal { color: var(--teal-deep); border-color: rgba(7, 94, 84, .4); }
+:root[data-theme="light"] .todo { color: #7c4a00; border-bottom-color: rgba(124, 74, 0, .5); }
+:root[data-theme="light"] .ex b { color: var(--muted); }
+:root[data-theme="light"] .box-badge { color: #40596a; }
+:root[data-theme="light"] .box-badge.box-new,
+:root[data-theme="light"] .box-badge.box-4,
+:root[data-theme="light"] .box-badge.box-5 { color: var(--teal-deep); border-color: rgba(7, 94, 84, .45); }
+:root[data-theme="light"] .box-badge.box-due { color: #7c4a00; border-color: rgba(124, 74, 0, .5); }
+:root[data-theme="light"] .flash .ftheme { color: var(--teal-deep); }
+:root[data-theme="light"] .exam-timer { color: var(--teal-deep); }
+:root[data-theme="light"] .todo-item.done .todo-head b { color: var(--teal-deep); }
+:root[data-theme="light"] .mark-no { color: #7c4a00; }
+
+:root[data-theme="light"] .brand-mark { background: var(--teal); color: #fff; }
+:root[data-theme="light"] ::selection { color: #f4fafc; }
+
+/* ---------- accessibilité ---------- */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+.skip:focus { position: fixed; top: 8px; left: 8px; z-index: 99; }
+
+/* ---------- bascule de thème ---------- */
+.theme-toggle {
+  appearance: none; cursor: pointer;
+  background: var(--card-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 999px;
+  width: 34px; height: 34px; font-size: 1rem; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto;
+}
+.theme-toggle:hover { background: var(--teal-tint); }
+
+/* ---------- 07 · Complète ton dossier ---------- */
+.todos-head {
+  display: flex; flex-wrap: wrap; gap: .8rem 1.2rem;
+  align-items: center; justify-content: space-between; margin: 0 0 1.1rem;
+}
+.todos-list { display: grid; gap: .9rem; }
+.todo-item {
+  background: var(--card); border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--r); padding: .95rem 1.1rem;
+}
+.todo-item.done { border-left-color: var(--teal); }
+.todo-head { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; justify-content: space-between; }
+.todo-head b { color: var(--text); font-size: 1rem; }
+.todo-item.done .todo-head b { color: var(--teal-bright); }
+.todo-where { font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.todo-hint { color: var(--muted); font-size: .88rem; margin: .35rem 0 .6rem; }
+.todo-item textarea {
+  width: 100%; resize: vertical; min-height: 64px;
+  background: var(--card-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  padding: .6rem .7rem; font: inherit; font-size: .92rem; line-height: 1.5;
+}
+.todo-item textarea:focus { border-color: var(--teal); outline: none; box-shadow: 0 0 0 3px var(--teal-tint); }
+
+/* ---------- flashcards Leitner ---------- */
+.trainer-modes { margin-bottom: 1.1rem; }
+.box-badge {
+  display: inline-block; margin-left: .45rem; padding: .08rem .5rem;
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .05em;
+  border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted);
+  text-transform: none; vertical-align: middle;
+}
+.box-badge.box-new { border-color: var(--teal); color: var(--teal-bright); }
+.box-badge.box-due { border-color: var(--amber); color: var(--amber); }
+.box-badge.box-4, .box-badge.box-5 { border-color: var(--teal); color: var(--teal-bright); }
+
+/* ---------- examen blanc ---------- */
+.exam-setup-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 1.6rem; align-items: start; }
+@media (max-width: 760px) { .exam-setup-grid { grid-template-columns: 1fr; } }
+.exam-rules { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .92rem; }
+.exam-rules li { margin: .35rem 0; }
+.exam-setup-opts { display: grid; gap: .7rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.1rem; }
+.exam-setup-opts > div { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.exam-setup-opts select { min-width: 46%; }
+
+.exam-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.exam-counter { font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.exam-timer { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--teal-bright); font-variant-numeric: tabular-nums; }
+.exam-timer.danger { color: var(--amber); animation: exam-pulse 1s infinite; }
+@keyframes exam-pulse { 50% { opacity: .45; } }
+.exam-ring { height: 5px; border-radius: 999px; background: var(--card-2); overflow: hidden; margin: .5rem 0 1.1rem; }
+.exam-ring i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--teal), var(--teal-bright)); transform-origin: left; }
+.exam-q-theme { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: .3rem; }
+.exam-q { font-family: var(--serif); font-size: clamp(1.2rem, 2.4vw, 1.7rem); line-height: 1.35; color: var(--text); margin-bottom: .5rem; }
+.exam-hintline { color: var(--muted); font-size: .92rem; margin-bottom: 1rem; }
+.exam-reveal { margin: 1rem 0; padding: 1rem 1.1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.exam-misses { display: grid; gap: .4rem; margin: .8rem 0 1.2rem; }
+.exam-misses a { display: block; padding: .55rem .8rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-size: .9rem; }
+.exam-misses a:hover { border-color: var(--amber); }
+.exam-mic { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1rem; }
+.exam-mic-state { color: var(--muted); font-size: .84rem; }
+.exam-mic audio { height: 36px; max-width: 100%; }
+
+.exam-history { margin-top: 1.4rem; display: grid; gap: .4rem; }
+.exam-hist-row {
+  display: grid; grid-template-columns: 1fr auto 120px; gap: 1rem; align-items: center;
+  font-family: var(--mono); font-size: .74rem; color: var(--muted);
+}
+.exam-hist-bar { display: block; height: 5px; border-radius: 999px; background: var(--card-2); overflow: hidden; }
+.exam-hist-bar i { display: block; height: 100%; background: var(--teal); }
+
+/* ---------- impression : nouveautés ---------- */
+@media print {
+  .theme-toggle, .trainer-modes, #exam-panel, .todos-head button,
+  .exam-ring, .exam-mic { display: none !important; }
+  #todos-list .todo-item { break-inside: avoid; background: #fff; }
+  #todos-list .todo-item textarea { border: 1px solid #bbb; min-height: 0; }
+  .box-badge { border-color: #999 !important; color: #333 !important; }
+}
+
+/* ---------- confort mobile 390 px ---------- */
+@media (max-width: 420px) {
+  body { font-size: 15.8px; }
+  .todos-head { flex-direction: column; align-items: stretch; }
+  .exam-top { flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .exam-hist-row { grid-template-columns: 1fr auto; }
+  .exam-hist-bar { display: none; }
+}
