@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo E2E — Accor &amp; BforBank · Charles Proxy · Postman</title>
+<meta name="description" content="Démonstration de bout en bout : tests US, cas de test, bugs documentés et captures pour l'app Accor (paiement multi-devises) et l'app BforBank (épargne Livret A), sur iOS et Android — avec Charles Proxy, mocks et Postman.">
+<meta name="author" content="Thasin Jahangir">
+<meta name="theme-color" content="#0c1d2b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style2.css">
+<link rel="stylesheet" href="assets/demo.css">
+</head>
+<body>
+<a class="skip" href="#accor">Aller au contenu</a>
+<div class="scrim" aria-hidden="true"></div>
+
+<div class="shell">
+  <aside class="side" aria-label="Navigation">
+    <div class="brand">
+      <div class="brand-mark">QA</div>
+      <div class="brand-txt">
+        <b>Démo E2E</b>
+        <span>Accor · BforBank · Charles · Postman</span>
+      </div>
+    </div>
+    <nav class="nav" id="demo-nav"></nav>
+    <div class="side-foot">
+      <a href="index.html" style="font-size:.82rem">← Fiche de préparation BforBank</a>
+      <small style="margin-top:.6rem">Démonstration pédagogique : écrans, données et anomalies sont fictifs. Rien n'est envoyé sur le réseau.</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="toggle" type="button" aria-label="Ouvrir le menu">☰ Sommaire</button>
+      <div class="topbar-title">Démo E2E — Accor &amp; BforBank</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer thème clair ou sombre" title="Thème clair / sombre">☾</button>
+      <button class="print js-print" type="button">Imprimer / PDF</button>
+    </div>
+
+    <!-- ============================ 01 APERÇU ============================ -->
+    <header class="demo-hero" id="apercu-demo">
+      <div class="wrap">
+        <div class="eyebrow">Démonstration de bout en bout · QA Agile · iOS &amp; Android</div>
+        <h1>De l'US au bug prouvé :<br><em>Accor &amp; BforBank</em></h1>
+        <p class="lede">Deux parcours d'application mobile — le paiement multi-devises d'Accor, la souscription et le versement sur un Livret A BforBank — déroulés comme en mission : user stories et critères d'acceptation, cas de test, captures d'écran, anomalies documentées, lecture des échanges réseau avec <b>Charles Proxy</b>, mocks pour les cas rares, puis la même chose côté API avec <b>Postman</b>. Un rappel de tout à la fin.</p>
+
+        <div class="demo-banner"><span>✎</span><div><b>Démonstration pédagogique.</b> Les écrans (iOS 17 / Android 14), les données, les anomalies et les journaux sont <b>fictifs et reconstitués</b> pour illustrer la démarche QA. Aucune capture réelle d'application, aucune donnée client.</div></div>
+
+        <div class="demo-stats" id="demo-stats"></div>
+
+        <h3 class="sub">Le fil rouge — sept étapes</h3>
+        <div class="chain" id="demo-chain"></div>
+
+        <h3 class="sub">Les anomalies de la démo</h3>
+        <div id="demo-bugs-summary"></div>
+      </div>
+    </header>
+
+    <!-- ============================ 02 ACCOR ============================ -->
+    <section class="section" id="accor">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <div><div class="eyebrow">Piste 1 · Application mobile Accor</div><h2>Paiement multi-devises — de l'US au bug</h2></div>
+          <p class="lede">Un hôtel à Tokyo facturé en yens, payé en euros. On teste la conversion, l'expiration du taux, l'idempotence du paiement, la reprise réseau et la push de confirmation — sur iOS et Android.</p>
+        </div>
+        <div id="track-accor"></div>
+      </div>
+    </section>
+
+    <!-- ============================ 03 BFORBANK ============================ -->
+    <section class="section" id="bfor">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <div><div class="eyebrow">Piste 2 · Application mobile BforBank</div><h2>Épargne — Livret A, plafond et idempotence</h2></div>
+          <p class="lede">Souscrire un Livret A, verser de l'argent, se heurter au plafond de 22 950 € : les règles de gestion de l'épargne réglementée, testées sur iOS et Android, avec le contrôle SQL qui confirme l'anomalie.</p>
+        </div>
+        <div id="track-bfor"></div>
+      </div>
+    </section>
+
+    <!-- ============================ 04 CHARLES ============================ -->
+    <section class="section" id="charles">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <div><div class="eyebrow">Lire, modifier, simuler le trafic de l'app</div><h2>Charles Proxy — la démo pas à pas</h2></div>
+          <p class="lede">Charles s'interpose entre le téléphone et l'API. C'est l'outil qui transforme « ça ne marche pas » en fait vérifiable : quelle requête part, quelle réponse revient, quel en-tête manque. Et qui permet de fabriquer les cas rares avec <b>Map Local</b>.</p>
+        </div>
+
+        <h3 class="sub">Pourquoi Charles dans une squad mobile</h3>
+        <div class="grid-2" id="charles-why"></div>
+
+        <h3 class="sub">Installer Charles sur iOS et sur Android</h3>
+        <div id="charles-setup"></div>
+
+        <h3 class="sub">Lire une trace sans se noyer</h3>
+        <div id="charles-read"></div>
+
+        <h3 class="sub">Trois usages filmés — captures Charles</h3>
+        <div id="charles-shots"></div>
+
+        <h3 class="sub">Quelle fonction de Charles pour quel besoin</h3>
+        <div id="charles-table"></div>
+
+        <h3 class="sub">Limites, sécurité et articulation avec Postman</h3>
+        <div id="charles-limits"></div>
+      </div>
+    </section>
+
+    <!-- ============================ 05 MOCKS ============================ -->
+    <section class="section" id="mocks">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">05</span>
+          <div><div class="eyebrow">Fabriquer les cas rares</div><h2>Mocks &amp; jeux de données</h2></div>
+          <p class="lede" id="mocks-intro"></p>
+        </div>
+
+        <div class="sim">
+          <div id="sim-phone" aria-live="polite"></div>
+          <div class="sim-panel">
+            <div class="sim-chips" id="sim-tracks"></div>
+            <div class="sim-chips" id="sim-scenarios"></div>
+            <div class="stack" id="sim-info"></div>
+          </div>
+        </div>
+
+        <h3 class="sub">Les jeux de données et les scénarios du mock</h3>
+        <div class="grid-2">
+          <div id="mocks-fixtures"></div>
+          <div class="card">
+            <h4 class="mini">Pourquoi mocker</h4>
+            <ul style="color:var(--muted);font-size:.9rem">
+              <li>Tester un écran avant que le back soit prêt (développement en parallèle).</li>
+              <li>Forcer ce que le back ne produit pas facilement : 500, 409, 401, timeout, plafond atteint.</li>
+              <li>Reproduire un bug signalé par un utilisateur, sans dépendre d'un état de production.</li>
+              <li>Automatiser une non-régression stable (les réponses du mock deviennent le contrat).</li>
+            </ul>
+            <h4 class="mini" style="margin-top:.8rem">Ce qu'un mock ne prouve pas</h4>
+            <ul style="color:var(--muted);font-size:.9rem">
+              <li>Que le vrai back respecte le contrat : il faut au moins un test contre l'API réelle.</li>
+              <li>Que la donnée est cohérente en base : le mock n'a pas de base — d'où le contrôle SQL.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 06 POSTMAN ============================ -->
+    <section class="section" id="postman">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">06</span>
+          <div><div class="eyebrow">Rejouer, affirmer, automatiser</div><h2>Postman — la même démo côté API</h2></div>
+          <p class="lede" id="postman-intro"></p>
+        </div>
+
+        <h3 class="sub">Environnement et variables</h3>
+        <div id="postman-env"></div>
+
+        <h3 class="sub">Structure de la collection</h3>
+        <div class="chain" id="postman-folders"></div>
+
+        <h3 class="sub">Le mini-Postman — clique sur « Send »</h3>
+        <div id="pm-mount"></div>
+        <p class="note-demo">Réponses simulées à partir des fixtures de la démo : aucune requête réelle n'est émise. Le panneau reproduit la disposition de Postman (liste, URL, corps, réponse, Test Results).</p>
+
+        <h3 class="sub">Les scripts : pm.test, pré-requête, runner, Newman</h3>
+        <div id="postman-snippets"></div>
+        <div class="code-title"><span>Lancer la collection en ligne de commande (CI)</span></div>
+        <pre class="code" id="postman-runner"></pre>
+      </div>
+    </section>
+
+    <!-- ============================ 07 RAPPEL ============================ -->
+    <section class="section" id="rappel">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">07</span>
+          <div><div class="eyebrow">Tout sur une page</div><h2>Rappel de tout</h2></div>
+          <p class="lede">Le parcours complet, les anomalies et leur leçon, la correspondance avec la fiche de poste BforBank, et la façon de raconter cette démo en entretien.</p>
+        </div>
+
+        <h3 class="sub">Comment raconter cette démo en entretien</h3>
+        <div id="recap-interview"></div>
+
+        <h3 class="sub">De quoi cette démo est la preuve — fiche de poste BforBank</h3>
+        <div id="recap-mapping"></div>
+
+        <h3 class="sub">Glossaire</h3>
+        <dl class="gloss" id="recap-glossaire"></dl>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="row">
+          <div>
+            <b style="color:var(--text)">Démo E2E — Accor &amp; BforBank · Charles Proxy · Postman</b><br>
+            Démonstration pédagogique. Sources des règles d'épargne : economie.gouv.fr, service-public.fr, bforbank.com — vérifiées le 19/12/2026.
+          </div>
+          <div>
+            <a href="index.html">← Fiche de préparation à l'entretien</a><br>
+            Progression stockée en local, rien n'est envoyé.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/demo-data.js"></script>
+<script src="assets/demo.js"></script>
+</body>
+</html>

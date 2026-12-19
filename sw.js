@@ -1,10 +1,11 @@
 /* Service worker minimal — le dossier reste consultable hors-ligne */
-var CACHE = "bforbank-prep-v2.1";
+var CACHE = "bforbank-prep-v2.2";
 var ASSETS = [
   "./", "./index.html", "./memo.html",
   "./assets/style.css", "./assets/style2.css",
   "./assets/d-meta.js", "./assets/d-pitches.js", "./assets/d-qa.js", "./assets/d-plus.js", "./assets/d-metier.js",
-  "./assets/app.js", "./favicon.svg", "./manifest.webmanifest"
+  "./assets/app.js", "./favicon.svg", "./manifest.webmanifest",
+  "./demo.html", "./assets/demo.css", "./assets/demo-data.js", "./assets/demo.js"
 ];
 
 self.addEventListener("install", function (e) {

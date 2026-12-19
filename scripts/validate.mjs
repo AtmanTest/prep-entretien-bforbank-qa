@@ -82,6 +82,29 @@ for (const m of sw.matchAll(/"\.\/([^"]+)"/g)) {
   if (!fs.existsSync(p)) fail("sw.js référence un fichier absent : " + rel);
 }
 
+/* --- démo E2E : fichiers référencés et captures présentes --- */
+const demoPath = path.join(root, "demo.html");
+if (fs.existsSync(demoPath)) {
+  const dh = fs.readFileSync(demoPath, "utf8");
+  for (const src of [...dh.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1])) {
+    if (/^https?:/.test(src) || src.startsWith("mailto:")) continue;
+    if (!fs.existsSync(path.join(root, src))) fail("demo.html référence un fichier absent : " + src);
+  }
+  const win2 = {};
+  try { new Function("window", fs.readFileSync(path.join(root, "assets/demo-data.js"), "utf8"))(win2); }
+  catch (e) { fail("assets/demo-data.js ne s'exécute pas : " + e.message); }
+  const DD = win2.DEMO || {};
+  const imgs = new Set();
+  ["accor", "bfor"].forEach((k) => ((DD[k] || {}).screens || []).forEach((s) => imgs.add(s.file)));
+  ["accor", "bfor"].forEach((k) => ((DD[k] || {}).bugs || []).forEach((bg) => (bg.evidence || []).forEach((e) => imgs.add(e))));
+  for (const img of imgs) if (!fs.existsSync(path.join(root, img))) fail("démo : capture absente " + img);
+  const nCases = ((DD.accor || {}).cases || []).length + ((DD.bfor || {}).cases || []).length;
+  const nBugs = ((DD.accor || {}).bugs || []).length + ((DD.bfor || {}).bugs || []).length;
+  const nScen = (DD.mock || {}).scenarios ? DD.mock.scenarios.length : 0;
+  const nReq = (DD.postman || {}).requests ? DD.postman.requests.length : 0;
+  console.log("Démo E2E : " + nCases + " cas de test · " + nBugs + " bugs · " + nScen + " mocks · " + nReq + " requêtes Postman · " + imgs.size + " captures");
+}
+
 /* --- résumé --- */
 const count = (a) => (a ? a.length : 0);
 const byTheme = {};

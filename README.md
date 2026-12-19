@@ -5,6 +5,23 @@ Fiche de préparation interactive pour l'entretien **QA Agile Front Épargne** (
 Elle remplace et complète la préparation commerciale d'origine : mêmes questions déjà posées chez BforBank, mais des réponses rédigées, ancrées sur le CV, une lecture exigence par exigence de la fiche de poste, les règles du métier de l'épargne vérifiées et datées, et des outils pour s'entraîner.
 
 **GitHub Pages :** https://atmantest.github.io/prep-entretien-bforbank-qa/
+**Démo E2E (Accor & BforBank · Charles Proxy · Postman) :** https://atmantest.github.io/prep-entretien-bforbank-qa/demo.html
+
+## La démo de bout en bout — `demo.html`
+
+Une seconde page, dans le même site, qui déroule la démarche QA comme en mission sur **deux parcours mobiles (iOS & Android)**, avec des exemples concrets, des captures, des mocks et un rappel de tout :
+
+| Section | Contenu |
+|---|---|
+| Vue d'ensemble | La chaîne QA en 7 étapes, les 4 anomalies de la démo et leur leçon |
+| Accor — E2E | Paiement multi-devises : US-2145 en Gherkin + critères d'acceptation, 8 cas de test (OK/KO), 3 captures d'écran iOS/Android, BUG-218 (double paiement, critique) et BUG-219 (taux non rafraîchi), traces réseau |
+| BforBank — E2E | Livret A : US-1082 (souscription) et US-1090 (versement), 8 cas de test, 3 captures, BUG-511 (versement au-delà du plafond de 22 950 € accepté sur iOS, critique) et BUG-512 (livret clôturé encore proposé), requête SQL de contrôle |
+| **Charles Proxy** | Pourquoi l'utiliser, installation iOS (proxy + certificat + réglage des certificats) et Android (proxy, certificat CA, builds de recette, Android 7+), lire une trace en 6 questions, 6 gestes utiles (Map Local, Breakpoints, Rewrite, Throttle, Repeat, Save .chls), **3 captures Charles** (double POST, réponse 200 hors plafond, Map Local 400), tableau fonction → besoin, limites et certificate pinning |
+| Mocks & données | Simulateur interactif : 9 scénarios (nominal, taux expiré, double soumission, 500, double livret, plafond, BUG-511, timeout) qui pilotent un téléphone iOS/Android et affichent la réponse JSON ; jeux de données et matrice scénario → réponse |
+| **Postman** | Environnement, collection en 4 dossiers, **mini-Postman interactif** (7 requêtes, bouton Send, réponse + Test Results), scripts `pm.test` (200, 400 plafond, 409 idempotence), pré-requête d'authentification, Newman en CI ; 3 captures Postman |
+| Rappel de tout | Comment raconter la démo en entretien, correspondance avec la fiche de poste BforBank, glossaire |
+
+Tout est **fictif et pédagogique** : les écrans (iOS 17 / Android 14), les données, les anomalies et les journaux sont reconstitués pour illustrer la démarche. Les captures de cette page (`assets/demo/*.png`) sont générées à partir de `assets/demo/_shots.html` (même CSS et mêmes rendus que le site).
 
 ## Nouveautés de la v2
 
@@ -39,8 +56,14 @@ La progression (questions cochées, checklist, cartes, infos personnalisées, hi
 ## Arborescence
 
 ```
-index.html                    page unique (structure des sections)
+index.html                    fiche de préparation (sections 01 à 09)
+demo.html                     démo E2E Accor & BforBank : Charles Proxy, mocks, Postman
 memo.html                     mémo imprimable (2 pages A4)
+assets/demo.css               composants de la démo (téléphones, Charles, Postman, bugs)
+assets/demo-data.js           données de la démo (US, cas de test, anomalies, mocks, requêtes)
+assets/demo.js                rendu de la démo (écrans, simulateur, mini-Postman)
+assets/demo/_shots.html       fabrique des captures (paramètre ?shot=…)
+assets/demo/*.png             12 captures : 6 écrans téléphone, 3 Charles, 3 Postman
 assets/style.css              design system (palette du CV : #102333, #12A594, #D98A1F) + impression
 assets/style2.css             thème clair, examen, éditeur ✎, faits vérifiés, accessibilité
 assets/d-meta.js              méta, règles d'or, déroulé, mapping fiche de poste

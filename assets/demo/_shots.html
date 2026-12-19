@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captures — démo E2E</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../demo.css">
+<style>
+  html, body { background: transparent !important; margin: 0; padding: 0; }
+  body::before, body::after { display: none !important; }
+  #mount { display: inline-block; padding: 18px; }
+  #mount.wide { width: 980px; }
+  #mount .phone-shell { box-shadow: 0 10px 26px rgba(0, 0, 0, .28); }
+</style>
+</head>
+<body>
+<div id="mount"></div>
+<script src="../demo-data.js"></script>
+<script src="../demo.js"></script>
+<script>
+(function () {
+  var U = window.DEMO_UI, mount = document.getElementById("mount");
+  var key = new URLSearchParams(location.search).get("shot") || "accor-ios-devises";
+  var map = {
+    "accor-ios-devises": function () { return U.phoneHtml("devises"); },
+    "accor-android-erreur": function () { return U.phoneHtml("expire"); },
+    "accor-bug-double": function () { return U.phoneHtml("double"); },
+    "accor-ios-500": function () { return U.phoneHtml("erreur500"); },
+    "bfor-ios-souscription": function () { return U.phoneHtml("souscription"); },
+    "bfor-android-unique": function () { return U.phoneHtml("unique"); },
+    "bfor-android-plafond": function () { return U.phoneHtml("plafond"); },
+    "bfor-ios-bug-511": function () { return U.phoneHtml("bug511"); },
+    "bfor-ios-timeout": function () { return U.phoneHtml("timeout"); },
+    "charles-overview": function () { mount.classList.add("wide"); return U.charlesHtml("overview"); },
+    "charles-response": function () { mount.classList.add("wide"); return U.charlesHtml("response"); },
+    "charles-maplocal": function () { mount.classList.add("wide"); return U.charlesHtml("maplocal"); },
+    "postman-versement-400": function () { mount.classList.add("wide"); return U.postmanHtml("req-versement-400", true); },
+    "postman-versement-409": function () { mount.classList.add("wide"); return U.postmanHtml("req-versement-409", true); },
+    "postman-versement-200": function () { mount.classList.add("wide"); return U.postmanHtml("req-versement-ok", true); }
+  };
+  mount.innerHTML = (map[key] || map["accor-ios-devives"])();
+  document.title = "shot:" + key;
+})();
+</script>
+</body>
+</html>
