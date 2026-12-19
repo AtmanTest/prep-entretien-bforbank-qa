@@ -4,7 +4,7 @@ Fiche de préparation interactive pour l'entretien **QA Agile Front Épargne** (
 
 Elle remplace et complète la préparation commerciale d'origine : mêmes questions déjà posées chez BforBank, mais des réponses rédigées, ancrées sur le CV, une lecture exigence par exigence de la fiche de poste, les règles du métier de l'épargne vérifiées, et un mode d'entraînement.
 
-**GitHub Pages :** https://atmantest.github.io/entretien-bforbank-qa/
+**GitHub Pages :** https://atmantest.github.io/prep-entretien-bforbank-qa/
 
 ## Ce que contient le site
 
