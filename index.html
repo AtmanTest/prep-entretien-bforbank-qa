@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entretien BforBank — QA Agile Front Épargne · fiche de préparation</title>
-<meta name="description" content="Fiche de préparation augmentée pour l'entretien QA Agile Front Épargne chez BforBank : déroulé, pitchs, 27 questions/réponses, règles de l'épargne, checklist et mode entraînement.">
+<meta name="description" content="Fiche de préparation augmentée pour l'entretien QA Agile Front Épargne chez BforBank : déroulé, pitchs, 43 questions/réponses dont des mises en situation, règles de l'épargne vérifiées, examen blanc chronométré, répétition espacée, aide à la personnalisation.">
 <meta name="author" content="Thasin Jahangir">
 <meta name="theme-color" content="#0c1d2b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style2.css">
 </head>
 <body>
 <a class="skip" href="#deroule">Aller au contenu</a>
@@ -43,6 +45,7 @@
     <div class="topbar">
       <button class="toggle" type="button" aria-label="Ouvrir le menu">☰ Sommaire</button>
       <div class="topbar-title">Entretien QA Agile — Front Épargne</div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Basculer thème clair ou sombre" title="Thème clair / sombre">☾</button>
       <button class="print js-print" type="button">Imprimer / PDF</button>
     </div>
 
@@ -51,11 +54,12 @@
       <div class="wrap">
         <div class="eyebrow">BforBank · tribe Épargne &amp; Investissements · squad Front Épargne</div>
         <h1 id="hero-title">Entretien <em>QA Agile</em><br>Front Épargne</h1>
-        <p class="lede">La fiche de la commerciale a servi de trame ; tout le reste a été réécrit et étoffé : réponses ancrées sur ton CV, règles du métier d'épargne vérifiées, lecture de la fiche de poste exigence par exigence, questions à poser au client et un mode d'entraînement. Les mentions <span class="todo">à personnaliser</span> t'attendent : ce sont tes souvenirs et tes chiffres.</p>
+        <p class="lede">La fiche de la commerciale a servi de trame ; tout le reste a été réécrit et étoffé : <b>43 questions/réponses</b> dont des mises en situation « comment testeriez-vous chez nous… », réponses ancrées sur ton CV, règles du métier d'épargne vérifiées et datées, lecture de la fiche de poste exigence par exigence, questions à poser au client. Pour travailler : flashcards en <b>répétition espacée</b>, <b>examen blanc chronométré</b> avec enregistrement vocal local, et une section pour remplir tes <span class="todo static">✎ à personnaliser</span> sans toucher au code.</p>
         <div class="hero-meta" id="hero-meta"></div>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#deroule">Déroulé de l'entretien →</a>
-          <a class="btn btn-ghost" href="#entrainement">S'entraîner en flashcards</a>
+          <a class="btn btn-ghost" href="#entrainement">Examen blanc &amp; flashcards</a>
+          <a class="btn btn-ghost" href="#completer">✎ Compléter mon dossier</a>
           <button class="btn btn-ghost js-print" type="button">Imprimer / PDF</button>
         </div>
         <h3 class="sub" style="margin-top:2.4rem">Les six règles d'or</h3>
@@ -116,13 +120,13 @@
       <div class="wrap">
         <div class="sec-head">
           <span class="sec-num">04</span>
-          <div><div class="eyebrow">Les questions déjà posées chez BforBank</div><h2>Questions / réponses</h2></div>
-          <p class="lede">Chaque question a une accroche de 20 secondes (la phrase à dire d'abord), les points à dérouler, ton exemple vécu et le piège à éviter. Filtre par thème ou cherche un mot clé (« Squash », « plafond », « Kafka »…).</p>
+          <div><div class="eyebrow">Les questions déjà posées chez BforBank — et les suivantes</div><h2>Questions / réponses</h2></div>
+          <p class="lede">Chaque question a une accroche de 20 secondes (la phrase à dire d'abord), les points à dérouler, ton exemple vécu et le piège à éviter. Filtre par thème ou cherche un mot clé (« Squash », « plafond », « Kafka », « quinzaine »…).</p>
         </div>
         <div class="qa-tools">
           <label class="search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="qa-search" type="search" placeholder="Rechercher : Squash, plafond, Kafka, Gherkin, IA…" autocomplete="off">
+            <input id="qa-search" type="search" placeholder="Rechercher : Squash, plafond, Kafka, Gherkin, IA, quinzaine…" autocomplete="off">
           </label>
         </div>
         <div class="tabs" id="qa-themes"></div>
@@ -137,7 +141,7 @@
         <div class="sec-head">
           <span class="sec-num">05</span>
           <div><div class="eyebrow">Tu as la parole</div><h2>Tes questions au client</h2></div>
-          <p class="lede">Quinze questions classées par thème, avec ce que la réponse t'apprend. Coche celles que tu retiens : vise <b>cinq questions</b>, dont deux pour la conclusion.</p>
+          <p class="lede">Seize questions classées par thème, avec ce que la réponse t'apprend. Coche celles que tu retiens : vise <b>cinq questions</b>, dont deux pour la conclusion.</p>
         </div>
         <div class="ask-grid" id="ask-grid"></div>
       </div>
@@ -149,7 +153,7 @@
         <div class="sec-head">
           <span class="sec-num">06</span>
           <div><div class="eyebrow">Le métier de la squad · vérifié le 19/12/2026</div><h2>Épargne &amp; BforBank — aide-mémoire</h2></div>
-          <p class="lede">Les produits, les plafonds, les taux et surtout les <b>règles de gestion à tester</b>. Les taux réglementés changent au 1er février et au 1er août : vérifie-les la veille sur economie.gouv.fr ou le site de BforBank. Un chiffre faux est pire qu'un chiffre approximatif.</p>
+          <p class="lede">Les produits, les plafonds, les taux et surtout les <b>règles de gestion à tester</b>. Les taux réglementés changent au 1er février et au 1er août : vérifie-les la veille. Un chiffre faux est pire qu'un chiffre approximatif.</p>
         </div>
 
         <div class="grid-2">
@@ -166,24 +170,48 @@
 
         <h3 class="sub">Les produits d'épargne</h3>
         <div class="prod-grid" id="products"></div>
-        <p class="note">Taux et plafonds au 19/12/2026 · sources : economie.gouv.fr, service-public.fr, bforbank.com. Livret A et LDDS à 1,7 % depuis le 1er août 2026 ; LEP maintenu à 2,5 % ; Livret Bfor+ 3,5 % brut sur 12 mois (offre jusqu'au 3 décembre 2026).</p>
+        <p class="note">Taux et plafonds au 19/12/2026 · sources : economie.gouv.fr, service-public.fr, banque-france.fr, bforbank.com. Livret A et LDDS à 1,7 % depuis le 1er août 2026 ; LEP maintenu à 2,5 % ; Livret Bfor+ 3,5 % brut sur 12 mois (offre jusqu'au 3 décembre 2026).</p>
 
         <h3 class="sub">Les règles de gestion à tester (et à citer en entretien)</h3>
         <div class="rules-test" id="regles-test"></div>
+
+        <h3 class="sub">Faits vérifiés — source et date pour chaque chiffre</h3>
+        <div class="tbl-wrap"><table id="facts-table">
+          <thead><tr><th>Fait</th><th>Valeur</th><th>Source</th><th>Date</th><th>Fraîcheur</th></tr></thead>
+          <tbody id="facts"></tbody>
+        </table></div>
+        <p class="note">« À revérifier » = donnée qui peut changer (taux, offres commerciales, barème) ; « stable » = cadre réglementaire ou produit. En cas de doute la veille, refais un tour sur economie.gouv.fr et bforbank.com.</p>
 
         <h3 class="sub">Glossaire express</h3>
         <dl class="gloss" id="glossaire"></dl>
       </div>
     </section>
 
-    <!-- ============================ 07 ENTRAÎNEMENT ============================ -->
-    <section class="section" id="entrainement">
+    <!-- ============================ 07 COMPLÉTER ============================ -->
+    <section class="section" id="completer">
       <div class="wrap">
         <div class="sec-head">
           <span class="sec-num">07</span>
-          <div><div class="eyebrow">À voix haute, chronomètre en tête</div><h2>Mode entraînement</h2></div>
-          <p class="lede">Une question tirée au hasard, tu réponds à voix haute, puis tu révèles. Classe-la « à revoir » ou « je maîtrise » : ta progression est sauvegardée dans ce navigateur.</p>
+          <div><div class="eyebrow">Ce que toi seul sais</div><h2>Complète ton dossier</h2></div>
+          <p class="lede">Les mentions <span class="todo static">✎ à personnaliser</span> sont regroupées ici : un champ par souvenir ou chiffre que toi seul connais. Ce que tu écris reste dans ce navigateur (<code>localStorage</code>) et remplace la mention partout sur le site. « Exporter » te donne un JSON à coller dans les fichiers de données pour le figer. Tant qu'un champ est vide, on n'invente rien.</p>
         </div>
+        <div class="todos-bar">
+          <span class="tstat" id="todos-progress"></span>
+          <button class="btn btn-secondary" id="todos-export" type="button">⬇ Exporter mes réponses (JSON)</button>
+        </div>
+        <div class="todos-list" id="todos-list"></div>
+      </div>
+    </section>
+
+    <!-- ============================ 08 ENTRAÎNEMENT ============================ -->
+    <section class="section" id="entrainement">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">08</span>
+          <div><div class="eyebrow">À voix haute, chronomètre en tête</div><h2>Mode entraînement</h2></div>
+          <p class="lede">Deux outils : des <b>flashcards en répétition espacée</b> — les cartes « à revoir » reviennent vite, les cartes maîtrisées s'espacent — et un <b>examen blanc chronométré</b> : une accroche en 20 secondes ou une question développée en 2 minutes, avec enregistrement vocal optionnel qui ne quitte jamais ce navigateur.</p>
+        </div>
+
         <div class="trainer">
           <div class="trainer-top">
             <div>
@@ -204,14 +232,46 @@
           </div>
           <div class="trainer-hint">Raccourcis (quand la section est visible) : Espace = révéler · → = suivante · 1 = à revoir · 2 = je maîtrise</div>
         </div>
+
+        <h3 class="sub">Examen blanc chronométré</h3>
+        <div class="exam" id="exam">
+          <div class="exam-top">
+            <div class="exam-pick">
+              <label class="tstat" for="exam-theme">Questions sur&nbsp;:</label>
+              <select id="exam-theme"></select>
+            </div>
+            <div class="seg" role="group" aria-label="Durée de préparation">
+              <button class="seg-btn on" type="button" data-sec="20">20 s · accroche</button>
+              <button class="seg-btn" type="button" data-sec="120">2 min · développée</button>
+            </div>
+          </div>
+          <div class="exam-stage">
+            <div class="exam-q" id="exam-q">Prêt ? Choisis un thème et une durée, puis démarre.</div>
+            <div class="exam-ring" id="exam-timer" aria-live="polite">00:20</div>
+          </div>
+          <div class="exam-actions">
+            <button class="btn btn-primary" id="exam-start" type="button">▶ Démarrer</button>
+            <button class="btn btn-secondary" id="exam-reveal" type="button">Révéler</button>
+            <button class="btn btn-secondary mark-yes" id="exam-ok" type="button">Ça passe</button>
+            <button class="btn btn-secondary mark-no" id="exam-no" type="button">À revoir</button>
+            <button class="btn btn-ghost" id="exam-next" type="button">Suivante →</button>
+          </div>
+          <div class="exam-reveal" id="exam-reveal-box" hidden></div>
+          <div class="exam-rec">
+            <button class="btn btn-ghost" id="rec-btn" type="button">● S'enregistrer</button>
+            <span class="tstat" id="rec-status">Enregistrement local uniquement — rien n'est envoyé sur le réseau.</span>
+            <audio id="rec-audio" controls hidden></audio>
+          </div>
+          <div class="tstat" id="exam-stats"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ============================ 08 CHECKLIST ============================ -->
+    <!-- ============================ 09 CHECKLIST ============================ -->
     <section class="section" id="checklist">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-num">08</span>
+          <span class="sec-num">09</span>
           <div><div class="eyebrow">La veille et le jour J</div><h2>Checklist, pièges et mémo</h2></div>
           <p class="lede">Coche au fur et à mesure. Les pièges sont classés du plus coûteux au moins grave. Le mémo tient en six lignes : c'est ce que tu relis dans le taxi.</p>
         </div>
@@ -239,12 +299,12 @@
       <div class="wrap">
         <div class="row">
           <div>
-            <b style="color:var(--text)">Entretien BforBank — QA Agile Front Épargne</b><br>
-            D'après la fiche de poste BforBank, le CV 2026 de Thasin Jahangir, la préparation de la commerciale (Harington) et les sources publiques vérifiées le 19/12/2026 : bforbank.com, credit-agricole.com, economie.gouv.fr, service-public.fr.
+            <b style="color:var(--text)">Entretien BforBank — QA Agile Front Épargne</b> · v2<br>
+            D'après la fiche de poste BforBank, le CV 2026 de Thasin Jahangir, la préparation de la commerciale (Harington) et les sources publiques vérifiées le 19/12/2026 : bforbank.com, credit-agricole.com, economie.gouv.fr, service-public.fr, banque-france.fr.
           </div>
           <div>
-            Progression stockée en local (<code>localStorage</code>).<br>
-            <span class="todo">Mentions à personnaliser</span> : tes chiffres, tes réussites, ta banque.
+            Progression et réponses stockées en local (<code>localStorage</code>).<br>
+            <span class="todo static">Mentions à personnaliser</span> : section 07 — tes chiffres, tes réussites, ta banque.
           </div>
         </div>
       </div>
@@ -255,6 +315,7 @@
 <script src="assets/d-meta.js"></script>
 <script src="assets/d-pitches.js"></script>
 <script src="assets/d-qa.js"></script>
+<script src="assets/d-plus.js"></script>
 <script src="assets/d-metier.js"></script>
 <script src="assets/app.js"></script>
 </body>

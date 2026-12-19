@@ -1,0 +1,15 @@
+{
+  "name": "Entretien BforBank — QA Agile Front Épargne",
+  "short_name": "Entretien BforBank",
+  "description": "Fiche de préparation à l'entretien QA Agile Front Épargne : pitchs, 43 questions/réponses, épargne, examen blanc.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1d2b",
+  "theme_color": "#0c1d2b",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

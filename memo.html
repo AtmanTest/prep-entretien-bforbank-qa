@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémo entretien — QA Agile Front Épargne · BforBank</title>
+<style>
+  :root { --navy:#0c1d2b; --teal:#0a7d6f; --amber:#9a5f08; --line:#c9d4da; --soft:#f1f6f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; color: #111; background: #fff; font-size: 10.2pt; line-height: 1.42; }
+  .page { max-width: 820px; margin: 0 auto; padding: 14mm 12mm; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 20pt; margin: 0 0 2pt; color: var(--navy); letter-spacing: -.01em; }
+  .sub { color: #555; font-size: 9pt; margin: 0 0 10pt; }
+  h2 { font-family: Georgia, serif; font-weight: 500; font-size: 12pt; margin: 12pt 0 4pt; color: var(--navy); border-bottom: 1px solid var(--line); padding-bottom: 2pt; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 14pt; }
+  .box { border: 1px solid var(--line); border-radius: 4pt; padding: 6pt 8pt; background: var(--soft); }
+  .box b.k { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: var(--teal); margin-bottom: 2pt; }
+  ul { margin: 2pt 0 0; padding-left: 14pt; }
+  li { margin: 1.6pt 0; }
+  .say { border-left: 2px solid var(--teal); padding: 2pt 0 2pt 7pt; font-family: Georgia, serif; font-style: italic; color: #123; margin: 3pt 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin-top: 3pt; }
+  th { text-align: left; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .06em; color: #555; border-bottom: 1.5px solid var(--navy); padding: 2pt 4pt; }
+  td { border-bottom: 1px solid var(--line); padding: 2.6pt 4pt; vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .warn { color: var(--amber); }
+  .ok { color: var(--teal); }
+  .small { font-size: 8.4pt; color: #555; }
+  .two-col { columns: 2; column-gap: 14pt; }
+  .two-col li { break-inside: avoid; }
+  .foot { margin-top: 10pt; border-top: 1px solid var(--line); padding-top: 4pt; font-size: 7.8pt; color: #666; }
+  @media print {
+    @page { margin: 9mm 9mm; size: A4; }
+    .page { padding: 0; max-width: none; }
+    .page + .page { page-break-before: always; }
+    body { font-size: 8.7pt; line-height: 1.33; }
+    h1 { font-size: 17pt; }
+    h2 { font-size: 10.6pt; margin: 7.5pt 0 3pt; }
+    .sub { font-size: 8pt; margin-bottom: 6pt; }
+    .box { padding: 4pt 6pt; }
+    table { font-size: 8.1pt; }
+    td { padding: 2pt 3pt; }
+    th { padding: 1.5pt 3pt; }
+    li { margin: 1pt 0; }
+    .foot { font-size: 7.3pt; margin-top: 6pt; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <h1>Entretien BforBank — QA Agile Front Épargne</h1>
+  <p class="sub">Mémo recto-verso · Thasin Jahangir · vérifié le 19/12/2026 · détail complet : prep-entretien-bforbank-qa</p>
+
+  <div class="grid">
+    <div class="box">
+      <b class="k">Accroche — 20 s</b>
+      <div class="say">« Ingénieur QA, 15 ans de tests. Trois ans chez BRED Banque Populaire sur la recette fonctionnelle bancaire, trois ans et demi chez Accor comme lead QA mobile iOS/Android dans 100+ pays. Web, mobile et API. Je vous laisse présenter le besoin. »</div>
+    </div>
+    <div class="box">
+      <b class="k">Conclusion — 30 s</b>
+      <div class="say">« Le métier de l'épargne — des règles concrètes, démontrables ; une squad où le QA porte les E2E et les 3 Amigos ; une attente sur la méthode et l'IA, que je peux tenir. Quelles sont les prochaines étapes ? »</div>
+    </div>
+  </div>
+
+  <h2>Déroulé — 6 étapes</h2>
+  <table>
+    <tr><th>Temps</th><th>Étape</th><th>Ce que tu fais</th></tr>
+    <tr><td>20 s</td><td>Tour de table</td><td>Métier, ancienneté, deux chiffres : 3 ans banque (BRED), 3 ans ½ mobile (Accor). Rendre la parole.</td></tr>
+    <tr><td>5–10 min</td><td>Le client présente</td><td>Écouter, noter (squad, produits, outils, sprints, MEP, PV), une seule phrase de lien par point commun.</td></tr>
+    <tr><td>3–4 min</td><td>Tes questions</td><td>4 à 6 questions ciblées : composition squad, produits, part manuel/auto, 3 Amigos, devices, coordination back. Garder 2 questions pour la fin.</td></tr>
+    <tr><td>1 + 5 + 5 min</td><td>Ta présentation</td><td>Parcours 1 min → <b>Accor</b> (mobile/API/E2E) → <b>BRED</b> (banque/SQL/IA). Oodrive si le temps. Demander « des questions ? » avant de changer de mission.</td></tr>
+    <tr><td>15–20 min</td><td>Questions / réponses</td><td>Phrase directe (10–15 s) puis exemple vécu (30–45 s). Reformuler si incompris. Dire ce qu'on n'a pas pratiqué.</td></tr>
+    <tr><td>1–2 min</td><td>Conclusion</td><td>Intérêt en 3 points + 2 dernières questions + prochaines étapes. TJM : renvoyer à l'agent.</td></tr>
+  </table>
+
+  <h2>Accor — 5 min</h2>
+  <ul>
+    <li><b>Contexte</b> : premier groupe hôtelier européen, apps iOS/Android dans 100+ pays ; squad « parcours de réservation » (PO, devs iOS/Android/back, QA, SM) ; Mobile QA Lead, sept. 2019 – déc. 2022.</li>
+    <li><b>Process</b> : US et critères d'acceptation → cas de test E2E (connexion, recherche, dispo, chambre/tarif/options, devises, paiement, confirmation) → Gherkin → campagnes fonctionnelles, TNR, compatibilité (appareils réels + BrowserStack) → Charles Proxy pour qualifier → Jira/Xray jusqu'au re-test → Go/NoGo.</li>
+    <li><b>Paiement multi-devises</b> : devise hôtel vs devise paiement, taux et sa date, arrondi, format par locale, devise sans décimale ; refus carte, 3DS, timeout, coupure réseau, double clic (idempotence) ; push de confirmation (app ouverte / fond / fermée), deep link ; TestFlight, Crashlytics.</li>
+    <li><b>Outils</b> : Jira, Xray, BrowserStack, TestFlight, Charles Proxy, Crashlytics, Gherkin, Appium, Confluence.</li>
+    <li class="warn">✎ Ta réussite ici : problème → action → résultat, avec un chiffre.</li>
+  </ul>
+
+  <h2>BRED — 5 min</h2>
+  <ul>
+    <li><b>Contexte</b> : projet ARGOS, chaîne décisionnelle facturation électronique B2B/B2C, transmission à l'administration fiscale (TVA) ; comptabilité, DSI, BA, devs ; avril 2023 – mai 2026.</li>
+    <li><b>Rôle</b> : cas de test et cahiers de recette sous Xray/Jira ; contrôles SQL de reprise (ancienne base COM → nouvelle, sur la bonne source : volumétrie, doublons, intégrité, agrégats, bonne table) ; campagnes fonctionnelles et TNR ; anomalies ; reporting au daily.</li>
+    <li><b>IA</b> : brouillons de cas de test (passants / limites / erreurs), Gherkin, requêtes SQL de contrôle, synthèses — tout relu contre la spécification, validé par le BA, exécuté sur l'environnement. Jamais de données client dans un prompt. ✎ Temps gagné (ton chiffre).</li>
+    <li><b>Outils</b> : Jira, Xray, SQL Oracle, Mainframe, Corcentric, ServiceNow, Confluence, Agile/Scrum.</li>
+    <li class="warn">✎ Ta réussite ici : une reprise de données, un lot de factures, une règle de TVA.</li>
+  </ul>
+
+  <p class="foot">Format de chaque réponse : <b>accroche</b> (20 s) → <b>points</b> (méthode, outils) → <b>exemple vécu</b> → <b>piège évité</b>. Jamais plus de 2 minutes sur une question simple.</p>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <h1>Épargne, pièges et dernières vérifications</h1>
+  <p class="sub">Taux et plafonds au 19/12/2026 — à revérifier la veille (economie.gouv.fr, bforbank.com). Livret A &amp; LDDS 1,7 % depuis le 1er août 2026 · LEP 2,5 % · CEL 1,0 %.</p>
+
+  <h2>Produits et plafonds</h2>
+  <table>
+    <tr><th>Produit</th><th>Plafond</th><th>Taux 2026</th><th>Fiscalité / règle clé</th></tr>
+    <tr><td>Livret A</td><td>22 950 €</td><td class="ok">1,7 % net</td><td>Exonéré · un seul par personne · versements/retraits libres · min 10 € chez BforBank · intérêts par quinzaine</td></tr>
+    <tr><td>LDDS</td><td>12 000 €</td><td class="ok">1,7 % net</td><td>Exonéré · même règles que le Livret A · un seul par personne</td></tr>
+    <tr><td>LEP</td><td>10 000 €</td><td class="ok">2,5 % net</td><td>Exonéré · RFR ≤ 23 028 € (1 part, métropole) · un par personne</td></tr>
+    <tr><td>Livret Jeune</td><td>1 600 €</td><td>≥ Livret A</td><td>Exonéré · 12–25 ans</td></tr>
+    <tr><td>Livret Bfor+ (CSL)</td><td>pas de plafond</td><td class="ok">3,5 % brut 12 mois</td><td>Prélèvements sociaux (PFU 30 %) · offre jusqu'au 3 déc. 2026 · dépôt initial ≥ 10 €</td></tr>
+    <tr><td>PEL / CEL</td><td>61 200 € / 15 300 €</td><td>fixé / 1,0 %</td><td>Fiscalité selon l'ancienneté · financement immobilier</td></tr>
+    <tr><td>PEA / PEA-PME / CTO</td><td>150 000 € / cumul 225 000 € / —</td><td>—</td><td>Avantageuse après 5 ans · PFU 30 % pour le CTO</td></tr>
+    <tr><td>Assurance-vie BforLife</td><td>pas de plafond</td><td>3,26 % net 2025</td><td>Avantageuse après 8 ans (abattements 4 600 / 9 200 €)</td></tr>
+  </table>
+
+  <h2>Les règles à citer — et les cas limites à sonder</h2>
+  <ul class="two-col">
+    <li><b>Plafond hors intérêts</b> : pile au plafond, + 1 €, − 0,01 €.</li>
+    <li><b>Minimum 10 €</b> : 10 € tout juste, 9,99 €, solde laissant 10 € ou 9,99 €.</li>
+    <li><b>Unicité</b> : deuxième Livret A → refus (contrôle fiscal).</li>
+    <li><b>Quinzaine</b> : versement le 15 / le 16 ; retrait en cours de quinzaine ; 31 déc. ; clôture.</li>
+    <li><b>Virement</b> : même titulaire uniquement ; IBAN invalide ; annulation.</li>
+    <li><b>Clôture</b> : solde versé, intérêts arrêtés, livret retiré du patrimoine, API le retire.</li>
+    <li><b>Idempotence</b> : double clic → un seul débit / une seule ouverture.</li>
+    <li><b>Sécurité</b> : DSP2, session expirée, signature électronique, données de test jamais réelles.</li>
+    <li><b>Cohérence</b> : écran = API = base (SQL). Contrôle d'accès : un client ne voit que ses livrets.</li>
+    <li><b>Mobile</b> : push (app ouverte / fond / fermée, permission refusée), reprise, réseau coupé, mode avion.</li>
+  </ul>
+
+  <h2>Honnêteté — les réponses qui ne se bluffent pas</h2>
+  <table>
+    <tr><th>Sujet</th><th>Réponse en une phrase</th></tr>
+    <tr><td>Squash</td><td>Non pratiqué — même logique que Xray/Zephyr/TestRail (exigence → cas → campagne → exécution → anomalie) ; prise en main en quelques jours.</td></tr>
+    <tr><td>Kafka</td><td>Pas pratiqué en mission — principes connus (topics, clé, rejeu) ; ce que je vérifierais : bon message émis, consommé une fois, outil de lecture.</td></tr>
+    <tr><td>SoapUI / Swagger</td><td>Postman pratiqué (certificat Coursera) ; Swagger lu comme contrat ; SoapUI à rafraîchir.</td></tr>
+    <tr><td>ISTQB</td><td>Formation ISTQB Foundation (Learning Tree, 2015) — attestation, pas certification. PSPO I en 2020.</td></tr>
+    <tr><td>Mocks</td><td>Pas WireMock ; réponse surchargée sous Charles Proxy (Map Local) + jeux de données via Postman.</td></tr>
+  </table>
+
+  <h2>Pièges à éviter</h2>
+  <ul class="two-col">
+    <li>Bluffer sur un outil (Squash, Kafka, SoapUI).</li>
+    <li>Dire « certifié ISTQB ».</li>
+    <li>Réponse générale sans exemple vécu.</li>
+    <li>Plus de 2 minutes sur une question simple.</li>
+    <li>Ne parler que du front (glisser SQL, API, base).</li>
+    <li>Critiquer un ancien client.</li>
+    <li>Oublier les règles du métier (plafond, minimum, quinzaine, clôture).</li>
+    <li>Négocier le TJM en séance.</li>
+    <li>Ne poser aucune question en conclusion.</li>
+  </ul>
+
+  <h2>Checklist express</h2>
+  <div class="grid">
+    <div class="box">
+      <b class="k">La veille</b>
+      <ul>
+        <li>Relire ce mémo + les deux réussites ✎ écrites en 3 phrases.</li>
+        <li>Chiffres : 15 ans de tests · BRED 3 ans · Accor 3 ans 4 mois · Oodrive 2 ans 4 mois.</li>
+        <li>Vérifier Livret A / LEP / offres BforBank.</li>
+        <li>Cinq questions à poser, carnet, CV, trajet ou visio testée.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <b class="k">Le jour J</b>
+      <ul>
+        <li>10 min d'avance · notes visibles pendant la présentation du client.</li>
+        <li>Phrase directe puis exemple ; une idée par réponse.</li>
+        <li>Deux questions en conclusion, dont « prochaines étapes ? ».</li>
+        <li>Remercier, demander quand relancer.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">Mémo généré depuis « Entretien BforBank — QA Agile Front Épargne » (v2). Les mentions ✎ sont à remplir par le candidat : elles ne sont jamais inventées.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+/* Validation du contenu du dossier — zéro dépendance, à lancer avec `node scripts/validate.mjs` */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const errors = [];
+const warnings = [];
+const fail = (m) => errors.push(m);
+const warn = (m) => warnings.push(m);
+
+/* --- charger les données comme le navigateur --- */
+const win = {};
+win.PREP = {};
+const dataFiles = ["d-meta.js", "d-pitches.js", "d-qa.js", "d-plus.js", "d-metier.js"];
+for (const f of dataFiles) {
+  const p = path.join(root, "assets", f);
+  if (!fs.existsSync(p)) { fail("fichier de données manquant : assets/" + f); continue; }
+  try { new Function("window", fs.readFileSync(p, "utf8"))(win); }
+  catch (e) { fail("assets/" + f + " ne s'exécute pas : " + e.message); }
+}
+const P = win.PREP;
+
+/* --- collections présentes --- */
+for (const k of ["meta", "tldr", "steps", "mapping", "pitches", "qa", "ask", "epargne", "checklist", "facts"]) {
+  if (!P[k]) fail("collection manquante dans PREP : " + k);
+}
+if (!Array.isArray(P.qa)) P.qa = [];
+
+/* --- questions --- */
+const validThemes = new Set((P.themes || []).map((t) => t.id));
+const seen = new Set();
+const required = ["id", "theme", "q", "short", "points", "example", "trap"];
+P.qa.forEach((q, i) => {
+  const tag = q.id || ("qa[" + i + "]");
+  if (seen.has(q.id)) fail("id de question en double : " + q.id);
+  seen.add(q.id);
+  for (const f of required) if (!q[f] || (Array.isArray(q[f]) && !q[f].length)) fail(tag + " : champ manquant " + f);
+  if (!validThemes.has(q.theme)) fail(tag + " : thème inconnu " + q.theme);
+  if (q.points && q.points.length < 3) warn(tag + " : moins de 3 points");
+  if (q.short && q.short.length > 420) warn(tag + " : accroche longue (" + q.short.length + " caractères)");
+});
+
+/* --- mapping --- */
+P.mapping.forEach((m, i) => {
+  if (!m.qa) return;
+  if (!seen.has(m.qa)) fail("mapping[" + i + "] pointe vers une question inexistante : " + m.qa);
+  if (!["ok", "warn", "gap"].includes(m.level)) fail("mapping[" + i + "] statut invalide : " + m.level);
+});
+
+/* --- pitchs --- */
+(P.pitches || []).forEach((p) => {
+  if (!p.id || !p.blocks || !p.blocks.length) fail("pitch incomplet : " + (p.id || p.tab));
+});
+
+/* --- placeholders ✎ et libellés --- */
+let nTodo = 0;
+for (const f of dataFiles) {
+  const p = path.join(root, "assets", f);
+  if (fs.existsSync(p)) nTodo += (fs.readFileSync(p, "utf8").match(/class=['"]todo['"]/g) || []).length;
+}
+const labels = Object.keys(P.todoLabels || {}).length;
+if (labels && labels !== nTodo) warn("todoLabels : " + labels + " libellés pour " + nTodo + " mentions ✎ dans les données");
+
+/* --- sections et scripts dans index.html --- */
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const id of ["deroule", "poste", "pitchs", "questions", "poser", "epargne", "completer", "entrainement", "checklist"]) {
+  if (!html.includes('id="' + id + '"')) fail("section absente de index.html : #" + id);
+}
+for (const src of [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1])) {
+  if (!fs.existsSync(path.join(root, src))) fail("script absent : " + src);
+}
+const sw = fs.existsSync(path.join(root, "sw.js")) ? fs.readFileSync(path.join(root, "sw.js"), "utf8") : "";
+for (const m of sw.matchAll(/"\.\/([^"]+)"/g)) {
+  const rel = m[1];
+  if (rel.startsWith(".")) continue;
+  const p = path.join(root, rel === "" ? "index.html" : rel);
+  if (rel === "" || fs.existsSync(p)) continue;
+  // les entrées du cache pointent vers index.html quand la racine n'a pas d'extension
+  if (rel === "index.html") { if (!fs.existsSync(path.join(root, "index.html"))) fail("sw.js : index.html absent"); continue; }
+  if (!fs.existsSync(p)) fail("sw.js référence un fichier absent : " + rel);
+}
+
+/* --- résumé --- */
+const count = (a) => (a ? a.length : 0);
+const byTheme = {};
+P.qa.forEach((q) => { byTheme[q.theme] = (byTheme[q.theme] || 0) + 1; });
+console.log("Contenu : " + count(P.steps) + " étapes · " + count(P.mapping) + " lignes de mapping · " + count(P.pitches) + " pitchs · " + count(P.qa) + " questions · " + count(P.facts) + " faits vérifiés · " + nTodo + " mentions ✎");
+console.log("Questions par thème : " + Object.entries(byTheme).map(([k, v]) => k + "=" + v).join(" · "));
+if (warnings.length) { console.log("\nAvertissements (" + warnings.length + ") :"); warnings.forEach((w) => console.log("  · " + w)); }
+if (errors.length) { console.error("\nErreurs (" + errors.length + ") :"); errors.forEach((e) => console.error("  ✗ " + e)); process.exit(1); }
+console.log("\n✓ Validation OK");
