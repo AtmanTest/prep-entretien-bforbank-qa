@@ -273,6 +273,7 @@
   if (!$("#demo-nav")) { return; }   /* mode capture : pas de page à rendre */
 
   var SECTIONS = [
+    { href: "parcoeur.html", n: "★", label: "Par cœur — à réciter" },
     { id: "apercu-demo", n: "01", label: "Vue d'ensemble" },
     { id: "accor", n: "02", label: "Accor — E2E" },
     { id: "bfor", n: "03", label: "BforBank — E2E" },
@@ -284,6 +285,7 @@
 
   function renderNav() {
     $("#demo-nav").innerHTML = SECTIONS.map(function (s) {
+      if (s.href) return '<a class="nav-star" href="' + s.href + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
       return '<a href="#' + s.id + '" data-id="' + s.id + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
     }).join("");
     if ("IntersectionObserver" in window) {

@@ -58,6 +58,7 @@
      NAV
      ===================================================================== */
   var SECTIONS = [
+    { href: "parcoeur.html", n: "★", label: "Par cœur — à réciter", cls: "nav-star" },
     { id: "deroule", n: "01", label: "Déroulé de l'entretien" },
     { id: "poste", n: "02", label: "Le poste décodé" },
     { id: "pitchs", n: "03", label: "Pitchs à l'oral" },
@@ -71,6 +72,7 @@
 
   function renderNav() {
     $("#nav").innerHTML = SECTIONS.map(function (s) {
+      if (s.href) return '<a class="' + (s.cls || "") + '" href="' + s.href + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
       return '<a href="#' + s.id + '" data-id="' + s.id + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
     }).join("");
     var obs = new IntersectionObserver(function (entries) {
@@ -707,7 +709,7 @@
 
     if (location.hash && /^#q-/.test(location.hash)) {
       var d = document.getElementById(location.hash.slice(1));
-      if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "start" }); }, 200); }
+      if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: "auto", block: "start" }); }, 0); }
     }
 
     if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {

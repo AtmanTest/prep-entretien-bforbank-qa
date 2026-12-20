@@ -6,10 +6,10 @@
 Object.assign(window.PREP, {
   themes: [
     { id: "all", label: "Toutes" },
-    { id: "mobile", label: "Tests mobiles" },
-    { id: "recette", label: "Recette & méthode" },
-    { id: "anomalies", label: "Anomalies, API & données" },
-    { id: "ia", label: "IA, équipe & métier" }
+    { id: "mobile", label: "Mobile" },
+    { id: "recette", label: "Recette" },
+    { id: "anomalies", label: "Anomalies & API" },
+    { id: "ia", label: "IA & métier" }
   ],
 
   qa: [

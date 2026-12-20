@@ -82,6 +82,28 @@ for (const m of sw.matchAll(/"\.\/([^"]+)"/g)) {
   if (!fs.existsSync(p)) fail("sw.js référence un fichier absent : " + rel);
 }
 
+/* --- page « Par cœur » : références, cohérence des liens vers la fiche --- */
+const pcPath = path.join(root, "parcoeur.html");
+if (fs.existsSync(pcPath)) {
+  const ph = fs.readFileSync(pcPath, "utf8");
+  for (const src of [...ph.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1])) {
+    if (/^https?:/.test(src)) continue;
+    if (!fs.existsSync(path.join(root, src))) fail("parcoeur.html référence un fichier absent : " + src);
+  }
+  const win3 = {};
+  try { new Function("window", fs.readFileSync(path.join(root, "assets/d-parcoeur.js"), "utf8"))(win3); }
+  catch (e) { fail("assets/d-parcoeur.js ne s'exécute pas : " + e.message); }
+  const C = win3.PARCOEUR || {};
+  const qaIds = new Set((P.qa || []).map((q) => q.id));
+  (C.answers || []).forEach((a) => {
+    if (!a.q || !Array.isArray(a.say) || a.say.length < 2) fail("par cœur : réponse incomplète " + a.id);
+    if (!Array.isArray(a.keys) || a.keys.length < 2) fail("par cœur : mots-clés manquants " + a.id);
+    if (a.ref && !qaIds.has(a.ref)) fail("par cœur : la réponse " + a.id + " pointe vers " + a.ref + " (inexistant dans la fiche)");
+  });
+  (C.scripts || []).forEach((s) => { if (!Array.isArray(s.lines) || s.lines.length < 3) fail("par cœur : script trop court " + s.id); });
+  console.log("Par cœur : " + (C.scripts || []).length + " blocs · " + (C.answers || []).length + " réponses · " + (C.chiffres || []).length + " chiffres · " + (C.formules || []).length + " formules");
+}
+
 /* --- démo E2E : fichiers référencés et captures présentes --- */
 const demoPath = path.join(root, "demo.html");
 if (fs.existsSync(demoPath)) {

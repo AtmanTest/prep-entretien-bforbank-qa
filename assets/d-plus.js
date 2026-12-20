@@ -8,8 +8,8 @@
 
   /* --- nouveaux thèmes --- */
   if (!P.themes.some(function (t) { return t.id === "situations"; })) {
-    P.themes.push({ id: "situations", label: "Mises en situation" });
-    P.themes.push({ id: "carriere", label: "Motivation & posture" });
+    P.themes.push({ id: "situations", label: "Situations" });
+    P.themes.push({ id: "carriere", label: "Posture" });
   }
 
   var extra = [

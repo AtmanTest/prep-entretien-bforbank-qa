@@ -5,7 +5,26 @@ Fiche de préparation interactive pour l'entretien **QA Agile Front Épargne** (
 Elle remplace et complète la préparation commerciale d'origine : mêmes questions déjà posées chez BforBank, mais des réponses rédigées, ancrées sur le CV, une lecture exigence par exigence de la fiche de poste, les règles du métier de l'épargne vérifiées et datées, et des outils pour s'entraîner.
 
 **GitHub Pages :** https://atmantest.github.io/prep-entretien-bforbank-qa/
+**Par cœur — à réciter :** https://atmantest.github.io/prep-entretien-bforbank-qa/parcoeur.html
 **Démo E2E (Accor & BforBank · Charles Proxy · Postman) :** https://atmantest.github.io/prep-entretien-bforbank-qa/demo.html
+
+## Page « Par cœur » — `parcoeur.html`
+
+Tout ce qui se dit à voix haute, écrit pour être appris par cœur : des phrases courtes, complètes techniquement, une idée par phrase.
+
+| Section | Contenu |
+|---|---|
+| Les 5 blocs à réciter | L'ossature du récit : qui je suis (45 s), Accor (60–90 s), BRED (60–90 s), la méthode — tester une US d'épargne (60 s), pourquoi BforBank (45 s). Phrases numérotées, mots-clés, piège |
+| 21 réponses par cœur | Les questions les plus probables, chacune en **trois phrases** : la réponse directe, le détail technique, l'exemple. Trois mots pour se rappeler, un chiffre à placer, lien vers la fiche complète |
+| Les 14 chiffres | Plafonds, taux, dates, minima — vérifiés le 19/12/2026, avec la raison de les retenir |
+| Les 5 formules de secours | Quand tu ne sais pas, quand la question est vague, pour structurer, pour placer l'exemple, pour reprendre la main |
+| Comment réciter | La méthode des trois passes et le plan sur six jours |
+
+Le bouton **« Masquer les textes (mode écran) »** cache les phrases en `visibility: hidden` : la page ne bouge pas d'un pixel, tu récites, puis tu affiches pour vérifier. PDF imprimable : `parcoeur-bforbank.pdf` (14 pages).
+
+## Design : calme et fixe (`assets/style3.css`)
+
+Chargée en dernier sur les trois pages, elle neutralise tout mouvement : `scroll-behavior: auto`, aucune animation, aucune transition, aucun `translateY` au survol, aucun `transform` au clic. Le fond est plat, les cartes sont des aplats, les hauteurs du mini-Postman et du simulateur sont bloquées pour que la page ne saute pas. Les onglets tiennent sur une ligne (libellés courts : Mobile, Recette, Anomalies & API, IA & métier, Situations, Posture).
 
 ## La démo de bout en bout — `demo.html`
 
@@ -57,6 +76,11 @@ La progression (questions cochées, checklist, cartes, infos personnalisées, hi
 
 ```
 index.html                    fiche de préparation (sections 01 à 09)
+parcoeur.html                 page « Par cœur » : 5 blocs, 21 réponses, 14 chiffres, 5 formules
+assets/style3.css             couche « calme » (zéro mouvement) + styles de la page par cœur
+assets/d-parcoeur.js          données « par cœur » (scripts, réponses en 3 phrases, chiffres, formules)
+assets/parcoeur.js            rendu de la page par cœur (navigation, mode écran, thème)
+parcoeur-bforbank.pdf         PDF « par cœur » (14 pages)
 demo.html                     démo E2E Accor & BforBank : Charles Proxy, mocks, Postman
 memo.html                     mémo imprimable (2 pages A4)
 assets/demo.css               composants de la démo (téléphones, Charles, Postman, bugs)
