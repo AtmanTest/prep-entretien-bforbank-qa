@@ -226,6 +226,7 @@
     var html = '<details class="qa" id="' + q.id + '" data-theme="' + q.theme + '">' +
       '<summary><span class="qid">' + q.id.replace("q-", "").toUpperCase() + '</span><span>' + q.q + '</span></summary>' +
       '<div class="qa-body">' +
+        '<audio class="qa-audio" controls preload="none" src="assets/audio/qa-' + q.id.replace(/^q-/, "") + '.mp3" aria-label="Écouter la réponse"></audio>' +
         '<div class="short"><b>Réponse en 20 secondes</b>' + q.short + '</div>' +
         '<ul class="points">' + q.points.map(function (p) { return '<li>' + p + '</li>'; }).join("") + '</ul>';
     if (q.example) html += '<div class="ex"><b>Ton exemple vécu</b>' + q.example + '</div>';
@@ -270,7 +271,8 @@
   function renderAsk() {
     var html = "";
     P.ask.forEach(function (g, gi) {
-      html += '<div class="card ask-card"><h3>' + g.group + '</h3>';
+      html += '<div class="card ask-card"><h3>' + g.group + '</h3>' +
+        '<audio class="qa-audio qa-audio-sm" controls preload="none" src="assets/audio/ask-g' + (gi + 1) + '.mp3" aria-label="Écouter : ' + g.group + '"></audio>';
       g.items.forEach(function (it, ii) {
         var id = "ask-" + gi + "-" + ii;
         html += '<div class="ask-item"><input type="checkbox" id="' + id + '" data-key="' + id + '"' + (state.ask[id] ? " checked" : "") + '>' +

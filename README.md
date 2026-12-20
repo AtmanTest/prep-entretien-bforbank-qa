@@ -22,7 +22,7 @@ Tout ce qui se dit à voix haute, écrit pour être appris par cœur : des phras
 
 Le bouton **« Masquer les textes (mode écran) »** cache les phrases en `visibility: hidden` : la page ne bouge pas d'un pixel, tu récites, puis tu affiches pour vérifier. PDF imprimable : `parcoeur-bforbank.pdf` (14 pages).
 
-**Audio** : chaque bloc et chaque réponse a son lecteur (`assets/audio/pc-*.mp3`, 26 fichiers, 4,3 Mo). La fiche de préparation a aussi ses audios : les 7 pitchs (`pitch-*.mp3`, du tour de table à la conclusion), les 6 questions sur le projet et les 2 questions de fin (`ask-*.mp3`). Voix française générée en local avec **Kyutai TTS 1.6B** (MLX, `kyutai/tts-1.6b-en_fr`, voix `unmute-prod-website/developpeuse-3.wav`), 24 kHz mono, 64 kbps — rien ne quitte le Mac. Hermes Agent utilise cette même voix par défaut (`tts.provider: kyutai`, provider `command` → `~/.hermes/tts/kyutai_tts.sh`).
+**Audio** : chaque bloc et chaque réponse a son lecteur (`assets/audio/pc-*.mp3`, 26 fichiers, 4,3 Mo). La fiche de préparation a aussi ses audios : **toute la présentation orale** — les 7 pitchs (`pitch-*.mp3`, du tour de table 20 s à la conclusion, avec les focus Accor et BRED en version longue de ~4 min), les 5 autres étapes du déroulé (`step-02/04/05.mp3`), les **43 réponses** (`qa-*.mp3`) et les 5 groupes de questions à poser (`ask-g1…5.mp3`), l'épargne (`epargne-bforbank/produits/regles.mp3`) et le mémo (`memo.mp3`). Voix française générée en local avec **Kyutai TTS 1.6B** (MLX, `kyutai/tts-1.6b-en_fr`, voix `unmute-prod-website/developpeuse-3.wav`), 24 kHz mono, 64 kbps — rien ne quitte le Mac. Hermes Agent utilise cette même voix par défaut (`tts.provider: kyutai`, provider `command` → `~/.hermes/tts/kyutai_tts.sh`).
 
 ## Design : calme et fixe (`assets/style3.css`)
 
@@ -82,7 +82,7 @@ parcoeur.html                 page « Par cœur » : 5 blocs, 21 réponses, 14 c
 assets/style3.css             couche « calme » (zéro mouvement) + styles de la page par cœur
 assets/d-parcoeur.js          données « par cœur » (scripts, réponses en 3 phrases, chiffres, formules)
 assets/parcoeur.js            rendu de la page par cœur (navigation, mode écran, thème)
-assets/audio/*.mp3            35 audios : 26 « par cœur », 7 pitchs, 2 séries de questions — voix Kyutai TTS 1.6B
+assets/audio/*.mp3            90 audios (~81 min) : « par cœur », pitchs, étapes, 43 réponses, questions, épargne, mémo — voix Kyutai TTS 1.6B
 parcoeur-bforbank.pdf         PDF « par cœur » (14 pages)
 demo.html                     démo E2E Accor & BforBank : Charles Proxy, mocks, Postman
 memo.html                     mémo imprimable (2 pages A4)

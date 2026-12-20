@@ -107,7 +107,7 @@ if (fs.existsSync(pcPath)) {
     const audioFiles = fs.readdirSync(audioDir).filter((f) => f.endsWith(".mp3"));
     const missing = audioIds.filter((id) => !audioFiles.includes(id + ".mp3"));
     if (missing.length) fail("par cœur : audio manquant pour " + missing.join(", "));
-    const orphans = audioFiles.filter((f) => !audioIds.includes(f.replace(/\.mp3$/, "")) && !/^(pitch-|ask-)/.test(f));
+    const orphans = audioFiles.filter((f) => !audioIds.includes(f.replace(/\.mp3$/, "")) && !/^(pitch-|ask-|qa-|epargne-|step-|memo)/.test(f));
     if (orphans.length) fail("par cœur : audio orphelin " + orphans.join(", "));
     console.log("Audio par cœur : " + audioFiles.length + " mp3");
   }
@@ -117,6 +117,9 @@ if (fs.existsSync(pcPath)) {
     "ask-projet.mp3", "ask-fin.mp3"
   ];
   (P.steps || []).forEach((s) => { if (s.audio) presAudio.push(s.audio.replace(/^assets\/audio\//, "")); });
+  (P.qa || []).forEach((q) => presAudio.push("qa-" + q.id.replace(/^q-/, "") + ".mp3"));
+  (P.ask || []).forEach((_, i) => presAudio.push("ask-g" + (i + 1) + ".mp3"));
+  presAudio.push("epargne-bforbank.mp3", "epargne-produits.mp3", "epargne-regles.mp3", "memo.mp3");
   const missingPres = [...new Set(presAudio)].filter((f) => !fs.existsSync(path.join(root, "assets/audio", f)));
   if (missingPres.length) fail("présentation : audio manquant — " + missingPres.join(", "));
   console.log("Audio présentation : " + new Set(presAudio).size + " mp3");

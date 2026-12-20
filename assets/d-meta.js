@@ -64,6 +64,8 @@ Object.assign(window.PREP, {
       title: "Le client présente le projet",
       dur: "5–10 min",
       when: "Juste après",
+      audio: "assets/audio/step-02.mp3",
+      spoken: "Pendant que le client présente le projet, mon crayon note six choses : la composition de la squad et le nombre de QA, les produits et parcours d'épargne concernés, les outils cités — Jira, Squash, Swagger, Postman, la solution d'automatisation —, le rythme des sprints et des mises en production, et ses mots exacts, que je réutiliserai plus tard. Je l'écoute sans l'interrompre, et quand c'est pertinent je place une seule phrase de liaison : tiens, c'est exactement le dispositif qu'on avait chez Accor, je vous en reparlerai si vous voulez. Pas plus : une phrase, et je rends la parole.",
       goal: "Écouter, noter, et placer une phrase de lien quand c'est naturel — pas plus.",
       eval: "Écoute active, pertinence des relances, compréhension du contexte (tribe, squad, produits).",
       notes: [
@@ -105,6 +107,8 @@ Object.assign(window.PREP, {
       title: "Ta présentation",
       dur: "1 min + 5 min + 5 min",
       when: "Cœur de l'entretien",
+      audio: "assets/audio/step-04.mp3",
+      spoken: "Ma présentation se passe en deux temps : une minute pour le parcours, puis environ cinq minutes par mission. Pour la minute d'introduction : mon parcours en trois époques — éditeur de 2007 à 2016, cloud et santé de 2016 à 2019, Accor puis BRED de 2019 à 2026 — et les trois types de tests : web, mobile, API. J'annonce ensuite que je commence par la mission la plus proche de votre besoin.\nPour chaque mission, je déroule toujours le même ordre. Le secteur du client et le contexte du projet. La composition de l'équipe : PO, BA, développeurs, QA, Scrum Master, et les parties prenantes. Mes tâches dans l'ordre du process : analyse des user stories et des critères d'acceptation, plan de test, jeux de données, exécution, anomalies avec criticité, description, logs et captures, suivi jusqu'à la clôture, reporting avec indicateurs. Les cérémonies agiles — daily, refinement, sprint planning, démo, rétrospective — et mon rôle dans les 3 Amigos, raconté comme une histoire : le problème, ce que j'ai fait, le résultat. Les outils, reliés aux attendus de la fiche de poste. Une fonctionnalité que je connais à fond : cas passants, cas d'erreur, ce que je vérifiais et comment. Et une réussite sur le projet.\nJe commence par Accor, pour le mobile et les parcours : le paiement multi-devises, les notifications push, l'installation et les mises à jour, la reprise après fermeture, les appareils réels, BrowserStack, TestFlight et Charles Proxy. Puis BRED, pour la banque : la facturation électronique, les contrôles SQL de reprise de données, et l'IA. Oodrive seulement s'il reste du temps. Et après chaque mission, je pose la question : est-ce que vous avez des questions avant que je passe à la suivante ?",
       goal: "Parcours en 1 minute, puis deux focus choisis : Accor (mobile, API) puis BRED (banque, SQL, IA). Oodrive seulement s'il reste du temps.",
       eval: "Structure, capacité à faire des liens avec le poste, précision technique, honnêteté.",
       blocks: [
@@ -126,6 +130,8 @@ Object.assign(window.PREP, {
       title: "Questions / réponses",
       dur: "15–20 min",
       when: "Échange libre",
+      audio: "assets/audio/step-05.mp3",
+      spoken: "Pendant les questions-réponses, quatre règles. Un : je réponds en deux temps — la phrase directe, en dix à quinze secondes, puis l'exemple vécu, en trente à quarante-cinq secondes. Deux : une idée par réponse ; si je dépasse deux minutes, je perds mon interlocuteur. Trois : si une question est incomprise, je la fais reformuler — vous voulez dire sur le volet jeu de données ou sur le scénario lui-même ? Quatre : si l'outil n'a pas été pratiqué, je le dis simplement et je rapproche — je n'ai pas utilisé Squash ; je connais Xray et Zephyr, qui reposent sur la même logique : exigence, cas de test, campagne, exécution, anomalie. Et quand on me demande : et si c'était chez nous ?, je réponds avec les règles du métier : plafond, versement minimum, clôture, quinzaine d'intérêts.",
       goal: "Répondre court, puis un exemple. C'est ici que se joue la différence avec les autres candidats.",
       eval: "Fiabilité, profondeur, capacité à dire ce que tu ne sais pas, à poser le risque, à challenger.",
       tips: [

@@ -1,5 +1,5 @@
 /* Service worker minimal — le dossier reste consultable hors-ligne */
-var CACHE = "bforbank-prep-v2.5";
+var CACHE = "bforbank-prep-v2.6";
 var ASSETS = [
   "./", "./index.html", "./parcoeur.html", "./memo.html",
   "./assets/style.css", "./assets/style2.css", "./assets/style3.css",

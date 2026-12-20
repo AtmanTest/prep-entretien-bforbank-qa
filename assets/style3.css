@@ -249,3 +249,8 @@ html[data-theme="light"] .pc-audio { filter: none; }
 .ask-audio .lab { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 .ask-audio audio { height: 32px; width: 230px; }
 @media print { .pitch-audio, .ask-audio { display: none !important; } }
+
+/* lecteurs audio des réponses, des groupes de questions, de l'épargne et du mémo */
+.qa-audio { display: block; height: 32px; width: 100%; max-width: 320px; margin: .55rem 0 .5rem; }
+.qa-audio-sm { max-width: 250px; margin: .35rem 0 .5rem; }
+@media print { audio { display: none !important; } }
