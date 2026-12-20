@@ -107,10 +107,19 @@ if (fs.existsSync(pcPath)) {
     const audioFiles = fs.readdirSync(audioDir).filter((f) => f.endsWith(".mp3"));
     const missing = audioIds.filter((id) => !audioFiles.includes(id + ".mp3"));
     if (missing.length) fail("par cœur : audio manquant pour " + missing.join(", "));
-    const orphans = audioFiles.filter((f) => !audioIds.includes(f.replace(/\.mp3$/, "")));
+    const orphans = audioFiles.filter((f) => !audioIds.includes(f.replace(/\.mp3$/, "")) && !/^(pitch-|ask-)/.test(f));
     if (orphans.length) fail("par cœur : audio orphelin " + orphans.join(", "));
     console.log("Audio par cœur : " + audioFiles.length + " mp3");
   }
+  /* audios de la présentation (pitchs, étapes, questions) */
+  const presAudio = [
+    ...(P.pitches || []).map((p) => "pitch-" + p.id + ".mp3"),
+    "ask-projet.mp3", "ask-fin.mp3"
+  ];
+  (P.steps || []).forEach((s) => { if (s.audio) presAudio.push(s.audio.replace(/^assets\/audio\//, "")); });
+  const missingPres = [...new Set(presAudio)].filter((f) => !fs.existsSync(path.join(root, "assets/audio", f)));
+  if (missingPres.length) fail("présentation : audio manquant — " + missingPres.join(", "));
+  console.log("Audio présentation : " + new Set(presAudio).size + " mp3");
   console.log("Par cœur : " + (C.scripts || []).length + " blocs · " + (C.answers || []).length + " réponses · " + (C.chiffres || []).length + " chiffres · " + (C.formules || []).length + " formules");
 }
 

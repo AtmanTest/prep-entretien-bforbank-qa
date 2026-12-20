@@ -4,6 +4,34 @@
 Object.assign(window.PREP, {
   pitches: [
     {
+      id: "tour",
+      tab: "Tour de table · 20 s",
+      dur: "20 s",
+      title: "Tour de table — te situer en trois phrases, puis rendre la parole",
+      when: "Étape 1 · dès les présentations, avant que le client ne présente le besoin",
+      blocks: [
+        {
+          label: "À dire",
+          type: "say",
+          text: "« Bonjour, je suis Thasin Jahangir, ingénieur QA. Quinze ans de tests logiciels : trois ans chez BRED Banque Populaire sur la recette fonctionnelle bancaire, et trois ans et demi chez Accor comme lead QA mobile sur des applications iOS et Android déployées dans plus de cent pays. Je travaille sur le web, le mobile et l'API. Je vous laisse présenter le besoin ; je détaillerai ensuite les missions les plus proches. »"
+        },
+        {
+          label: "Version 12 secondes (le modèle de la fiche commerciale)",
+          type: "say",
+          text: "« Je suis QA fonctionnel depuis quinze ans ; j'ai travaillé dans la banque, l'hôtellerie et le cloud. Je vous laisse présenter le besoin, et je détaillerai ensuite les missions les plus proches. »"
+        },
+        {
+          label: "Points de passage (si tu perds le fil)",
+          type: "list",
+          items: [
+            "<b>Trois familles de secteurs</b> : banque (BRED), hôtellerie (Accor), cloud souverain (Oodrive).",
+            "<b>Deux chiffres</b> à laisser traîner : 3 ans en banque, 3 ans et demi en mobile.",
+            "<b>La phrase de sortie</b> : « Je vous laisse présenter le besoin » — tu rends la parole au client, c'est ce qu'il attend."
+          ]
+        }
+      ]
+    },
+    {
       id: "intro",
       tab: "Présentation 1 min",
       dur: "60 s",
@@ -183,7 +211,7 @@ Object.assign(window.PREP, {
     },
     {
       id: "oodrive",
-      tab: "Oodrive · si le temps",
+      tab: "Oodrive · 2 min",
       dur: "2 min",
       title: "Oodrive — structurer la qualité de trois produits cloud souverain",
       when: "Étape 4 · seulement si l'entretien respire ; sinon 30 s dans l'intro",
@@ -247,7 +275,7 @@ Object.assign(window.PREP, {
     },
     {
       id: "conclusion",
-      tab: "Conclusion",
+      tab: "Conclusion · 45 s",
       dur: "45 s",
       title: "Conclusion — ton intérêt, en trois points",
       when: "Étape 6 · après la dernière réponse",
@@ -272,5 +300,20 @@ Object.assign(window.PREP, {
         }
       ]
     }
-  ]
+  ],
+
+  /* ---------------------------------------------------------------------
+     Scripts parlés (source des fichiers assets/audio/pitch-*.mp3 et ask-*.mp3)
+     --------------------------------------------------------------------- */
+  pitchAudio: {
+    tour: "Bonjour, je suis Thasin Jahangir, ingénieur QA. Quinze ans de tests logiciels : trois ans chez BRED Banque Populaire sur la recette fonctionnelle bancaire, et trois ans et demi chez Accor comme lead QA mobile sur des applications iOS et Android déployées dans plus de cent pays. Je travaille sur le web, le mobile et l'API. Je vous laisse présenter le besoin ; je détaillerai ensuite les missions les plus proches.",
+    intro: "Mon parcours tient en trois époques. De 2007 à 2016, chez Profil Technology, un éditeur de logiciels : je teste Witigo, une gamme de contrôle parental sur Windows, macOS et Android, du plan de test à la non-régression et au support niveau 3. De 2016 à 2019, je passe par Vinci sur SAP BPC, Visiodent dans la santé et surtout Oodrive, le cloud souverain, où je structure la pratique QA de trois produits. En 2019, je rejoins Accor comme lead QA mobile : trois ans et demi sur les applications de réservation iOS et Android, déployées dans plus de 100 pays. Puis, d'avril 2023 à mai 2026, je suis chez BRED Banque Populaire sur la recette IT d'un outil de facturation électronique : cas de test et cahiers de recette sous Xray, contrôles SQL de reprise de données, en agile. Je travaille donc sur le web, le mobile et l'API. Je commence par la mission la plus proche de votre besoin : Accor pour le mobile et les parcours, puis BRED pour la banque.",
+    accor: "Chez Accor, j'étais Mobile QA Lead sur la squad réservation : trois ans et quatre mois, de septembre 2019 à décembre 2022. Accor est le premier groupe hôtelier européen, et les applications iOS et Android sont déployées dans plus de cent pays. La squad réunissait le product owner, les développeurs iOS, Android et back-end, le QA et le Scrum Master. Je concevais les cas de test, je menais les campagnes fonctionnelles, la non-régression et la compatibilité, et je portais le Go/NoGo auprès du product management.\nMon process suivait l'ordre du sprint. J'analysais les user stories et les critères d'acceptation avec le PO. Je rédigeais le plan de test et les cas du parcours réservation : connexion, recherche d'hôtel, disponibilités, chambre, tarif, options, devise, paiement, confirmation, en Gherkin. Je préparais les jeux de données par pays et par devise. J'exécutais sur appareils réels et sur BrowserStack. Je qualifiais les anomalies dans Jira et Xray — criticité, étapes, logs, captures, trace réseau — et je les suivais jusqu'au re-test. Le reporting passait par le daily et un tableau de campagne à jour. Et dans les 3 Amigos, je posais la question gênante avant que le code n'existe.\nMa fonctionnalité de référence, c'est le paiement multi-devises. Devise de l'hôtel contre devise de paiement, taux de change affiché et sa date, montant converti, arrondi, devise sans décimale comme le yen. Côté cas d'erreur : taux expiré entre l'affichage et le paiement, carte refusée, échec 3DS, perte de réseau, double clic sur Payer avec le contrôle d'idempotence. Sous Charles Proxy, je lisais la requête et la réponse — code HTTP, montant, devise, clé d'idempotence — pour dire si le défaut venait de l'application ou de l'API. Et pour le mobile natif : notifications push sur les trois états de l'application, installation et mises à jour, reprise après fermeture, TestFlight pour les builds, Crashlytics pour les crashs.",
+    bred: "Chez BRED Banque Populaire, trois ans, d'avril 2023 à mai 2026 : la recette IT d'ARGOS, la chaîne décisionnelle de facturation électronique, B2B et B2C, avec la transmission des données à l'administration fiscale pour moderniser la collecte et le contrôle de la TVA. L'équipe réunissait la comptabilité côté métier, la DSI propriétaire des données, les business analysts, les développeurs et les QA, en Scrum.\nJe rédigeais les cas de test et les cahiers de recette sous Xray à partir des user stories, je pilotais les campagnes fonctionnelles et de non-régression, je suivais les anomalies et je reportais l'avancement au daily. Mon apport, ce sont les contrôles SQL Oracle sur la reprise de données : la volumétrie entre source et cible, les doublons, l'intégrité référentielle, les sommes TTC et TVA, et surtout la vérification que chaque donnée provenait de la bonne source. Ces requêtes étaient rejouées à chaque vague de reprise et leurs résultats conservés comme preuves.\nSur l'IA, trois usages : le brouillon de cas de test à partir des critères d'acceptation, la reformulation Gherkin, et les requêtes de contrôle. Je relis chaque sortie contre la spécification, je fais valider par le BA tout ce qui touche une règle de gestion, et je ne lui confie jamais de données clients ni de données de production.",
+    oodrive: "Chez Oodrive, le cloud souverain français, de janvier 2017 à avril 2019, j'ai structuré la pratique QA de trois produits critiques : BoardNox, WebSynchro et PostFiles. Modèles de plans de test, critères d'entrée et de sortie, workflow de gestion des anomalies dans Jira et Zephyr, campagnes fonctionnelles et non-régression des versions majeures. La compatibilité multi-OS Windows et macOS sur ferme de machines virtuelles, le cross-browser et plusieurs versions d'Outlook. L'automatisation de la non-régression avec Ranorex, et le support niveau 3 des comptes clés.",
+    autres: "Les missions complémentaires, en trente secondes chacune. Visiodent, éditeur santé en 2019 : responsable qualité de Veasy, parcours métier et exigences réglementaires, avec la lecture de la Carte Vitale dans les scénarios, plans de test, matrices de couverture, non-régression et management d'une équipe de testeurs. Vinci Construction, fin 2016 : recette fonctionnelle d'applications de consolidation financière sous SAP BPC, conformité, intégrité et cohérence des états financiers. Et Profil Technology, neuf ans et demi de 2007 à 2016 : Witigo, contrôle parental développé de zéro sur Windows, macOS et Android, dont la recette d'une brique de détection d'images fondée sur des approches d'IA précoces — mon exemple de test d'un composant IA.",
+    conclusion: "Cette mission m'intéresse pour trois raisons. Le métier de l'épargne : des règles de gestion concrètes — plafonds, versements, clôture — que j'aime tester parce qu'elles se démontrent. La squad : un QA qui participe aux 3 Amigos, qui challenge les US et qui porte les scénarios de bout en bout, c'est ma façon de travailler depuis Accor et BRED. Et enfin la méthode : contribuer à l'outillage et à la communauté, y compris sur l'IA, c'est quelque chose que j'ai déjà fait et que je peux recommencer. Quelles sont les prochaines étapes ?",
+    "ask-projet": "Les six questions à poser sur le projet. Un : comment est composée la squad Front Épargne aujourd'hui — PO, BA, développeurs, QA, Scrum Master ? Deux : quels produits et parcours d'épargne sont dans le périmètre, et quelles sont les priorités des prochains mois ? Trois : quelle est la part de tests manuels et automatisés, et qui porte l'automatisation ? Quatre : comment se déroulent concrètement les 3 Amigos ? Cinq : les tests mobiles tournent-ils sur appareils physiques, sur BrowserStack, ou les deux ? Six : comment se fait la coordination avec les QA des squads back ?",
+    "ask-fin": "Deux questions pour la fin. Quel est aujourd'hui, selon vous, le principal point de douleur de la squad sur la recette ? Et comment se passe l'arrivée d'un consultant QA dans la squad : formation sur l'outillage, accès aux environnements, qui est le référent ?"
+  }
 });

@@ -114,6 +114,7 @@
         '<div class="tl-body">' +
           '<h3><span>' + s.n + '</span>' + s.title + '</h3>' +
           '<p class="tl-goal">' + s.goal + '</p>';
+      if (s.audio) html += '<audio class="pitch-audio" controls preload="none" src="' + s.audio + '" aria-label="Écouter cette étape"></audio>';
       if (s.say) html += '<div class="speak">' + s.say + '</div>';
       if (s.notes) html += '<div class="minibox"><b>À noter pendant qu\'il parle</b><ul>' + s.notes.map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul></div>';
       if (s.askTop) html += '<div class="pblock"><h4>Les questions à poser (tes 6 préférées)</h4><ul>' + s.askTop.map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ul></div>';
@@ -166,11 +167,13 @@
      ===================================================================== */
   function renderPitches() {
     $("#pitch-tabs").innerHTML = P.pitches.map(function (p, i) {
-      return '<button class="tab" role="tab" data-p="' + p.id + '" aria-selected="' + (i === 0) + '">' + p.tab + '<small>' + p.dur + '</small></button>';
+      return '<button class="tab" role="tab" data-p="' + p.id + '" aria-selected="' + (i === 0) + '">' + p.tab + '</button>';
     }).join("");
     $("#pitch-panels").innerHTML = P.pitches.map(function (p, i) {
       var html = '<article class="pitch' + (i === 0 ? " on" : "") + '" id="p-' + p.id + '" role="tabpanel">' +
-        '<div class="pitch-head"><h3>' + p.title + '</h3><span class="dur">' + p.dur + '</span><span class="when">' + p.when + '</span></div>';
+        '<div class="pitch-head"><h3>' + p.title + '</h3><span class="dur">' + p.dur + '</span>' +
+        '<span class="when">' + p.when + '</span>' +
+        '<audio class="pitch-audio" controls preload="none" src="assets/audio/pitch-' + p.id + '.mp3" aria-label="Écouter : ' + p.tab + '"></audio></div>';
       p.blocks.forEach(function (b) {
         html += '<div class="pblock"><h4>' + b.label + '</h4>';
         if (b.type === "say") html += '<div class="speak say">' + b.text + '</div>';

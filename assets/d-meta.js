@@ -49,6 +49,7 @@ Object.assign(window.PREP, {
       title: "Tour de table",
       dur: "20 s",
       when: "Dès les présentations",
+      audio: "assets/audio/pitch-tour.mp3",
       goal: "Te situer en trois phrases : métier, ancienneté, secteurs. Puis rendre la parole au client.",
       eval: "Clarté, capacité à synthétiser, ce que tu choisis de mettre en avant.",
       say: "« Bonjour, je suis Thasin Jahangir, ingénieur QA. J'ai 15 ans de tests logiciels : trois ans chez BRED Banque Populaire sur la recette fonctionnelle bancaire, et trois ans et demi chez Accor comme lead QA mobile sur des applications iOS et Android déployées dans plus de 100 pays. Je travaille sur le web, le mobile et les API. Je vous laisse présenter le besoin ; je détaillerai ensuite les missions les plus proches. »",
@@ -83,6 +84,7 @@ Object.assign(window.PREP, {
       title: "Tes questions sur le projet",
       dur: "3–4 min",
       when: "Après la présentation du besoin",
+      audio: "assets/audio/ask-projet.mp3",
       goal: "Montrer que tu penses déjà squad, risque et méthode. Poser 4 à 6 questions ciblées.",
       eval: "Curiosité professionnelle, profondeur, capacité à poser les bonnes questions plutôt qu'à réciter.",
       askTop: [
@@ -106,11 +108,12 @@ Object.assign(window.PREP, {
       goal: "Parcours en 1 minute, puis deux focus choisis : Accor (mobile, API) puis BRED (banque, SQL, IA). Oodrive seulement s'il reste du temps.",
       eval: "Structure, capacité à faire des liens avec le poste, précision technique, honnêteté.",
       blocks: [
-        "<b>1 minute</b> : les trois époques du parcours (éditeur 2007–2016, cloud & santé 2016–2019, Accor puis BRED 2019–2026) et les trois types de tests (web, mobile, API).",
-        "<b>Accor — 5 minutes</b> : contexte, équipe, process, outils, le parcours de paiement multi-devises en détail, une réussite « à toi ».",
-        "<b>BRED — 5 minutes</b> : le projet ARGOS et la facturation électronique, les contrôles SQL de reprise de données, l'usage de l'IA et comment tu vérifies ce qu'elle produit.",
-        "<b>Oodrive — 2 minutes si le temps le permet</b> : la structuration de la pratique QA et le multi-OS.",
-        "Pour chaque mission, demande : « Est-ce que vous avez des questions avant que je passe à la suivante ? »"
+        "<b>a) Introduction — 1 minute</b> : les trois époques du parcours (éditeur 2007–2016, cloud & santé 2016–2019, Accor puis BRED 2019–2026), les trois types de tests (web, mobile, API), puis annonce que tu commences par la mission la plus proche de leur besoin.",
+        "<b>b) Pour chaque mission, dans cet ordre</b> : <b>1.</b> le secteur du client et le contexte du projet · <b>2.</b> la composition de l'équipe (PO, BA, développeurs, QA, Scrum Master) et les parties prenantes · <b>3.</b> tes tâches dans l'ordre du process : analyse des US et des critères d'acceptation, plan de test, jeux de données, exécution, anomalies (criticité, description, logs, captures), suivi jusqu'à la clôture, reporting avec indicateurs · <b>4.</b> les cérémonies agiles (daily, refinement, sprint planning, démo, rétrospective) et ton rôle dans les 3 Amigos, raconté comme une histoire : le problème, ce que tu as fait, le résultat · <b>5.</b> les outils, reliés aux attendus de la fiche de poste · <b>6.</b> une fonctionnalité que tu connais à fond : cas passants, cas d'erreur, ce que tu vérifiais et comment · <b>7.</b> une réussite sur le projet.",
+        "<b>Accor — 5 minutes</b> : hôtellerie, squad réservation ; le paiement multi-devises en détail (devises, taux, arrondi, taux expiré, idempotence) ; le mobile natif : notifications push, installation et mises à jour, reprise après fermeture, devices réels, BrowserStack, TestFlight, et l'analyse des échanges avec Charles Proxy.",
+        "<b>BRED — 5 minutes</b> : banque, projet ARGOS et facturation électronique ; la recette sous Xray ; les contrôles SQL sur la reprise de données ; la partie IA : ce qu'elle t'a permis de faire, comment tu l'utilises, le temps gagné, comment tu vérifies ce qu'elle produit.",
+        "<b>Oodrive — 2 minutes si le temps le permet</b> : la structuration de la pratique QA de trois produits, le multi-OS, l'automatisation Ranorex.",
+        "<b>La phrase de sortie</b>, après chaque mission : « Est-ce que vous avez des questions avant que je passe à la suivante ? »"
       ],
       tips: [
         "Ordre imposé par la pertinence : <b>Accor d'abord</b> (mobile + API + parcours E2E), <b>BRED ensuite</b> (banque + SQL + IA).",
@@ -138,6 +141,7 @@ Object.assign(window.PREP, {
       title: "Conclusion et questions finales",
       dur: "1–2 min",
       when: "Fin de l'entretien",
+      audio: "assets/audio/pitch-conclusion.mp3",
       goal: "Redire ton intérêt avec leurs mots, poser tes deux dernières questions, parler des prochaines étapes.",
       eval: "Motivation réelle, projection dans la mission, qualité du dernier échange.",
       say: "« Cette mission m'intéresse pour trois raisons : le métier de l'épargne, avec des règles de gestion concrètes — plafonds, versements, clôture — ; une squad produit complète dans laquelle je peux porter la recette et les scénarios de bout en bout ; et une attente forte sur la méthode et l'outillage, y compris sur l'IA, ce que je fais depuis trois ans. Quelles sont les prochaines étapes et quand souhaitez-vous un démarrage ? »",
