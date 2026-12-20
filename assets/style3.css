@@ -230,3 +230,13 @@ html[data-theme="light"] .pc-formule b.k { color: #8a5405; }
   .demo-stats, .pc-page .demo-banner { display: none !important; }
   .pc-steps li, .pc-chiffres td:first-child { color: #111 !important; }
 }
+
+/* lecteurs audio des blocs et des réponses */
+.pc-audio {
+  height: 32px; width: 210px; max-width: 100%; margin-left: auto;
+  filter: saturate(.9);
+}
+.pc-audio-sm { height: 28px; width: 170px; margin-left: .2rem; }
+html[data-theme="light"] .pc-audio { filter: none; }
+@media (max-width: 640px) { .pc-audio { margin-left: 0; width: 100%; } }
+@media print { audio, .pc-audio { display: none !important; } }

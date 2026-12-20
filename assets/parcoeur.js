@@ -50,7 +50,8 @@
   function renderScripts() {
     $("#pc-scripts-list").innerHTML = D.scripts.map(function (s) {
       return '<article class="pc-script" id="' + s.id + '">' +
-        '<div class="pc-script-head"><span class="num">' + s.num + '</span><h3>' + s.title + '</h3><span class="dur">' + s.dur + '</span></div>' +
+        '<div class="pc-script-head"><span class="num">' + s.num + '</span><h3>' + s.title + '</h3><span class="dur">' + s.dur + '</span>' +
+        '<audio class="pc-audio" controls preload="none" src="assets/audio/' + s.id + '.mp3" aria-label="Écouter : ' + s.title + '"></audio></div>' +
         '<p class="note" style="margin:0 0 .3rem">' + s.when + '</p>' +
         '<ol class="pc-lines">' + s.lines.map(function (l) { return '<li>' + l + '</li>'; }).join("") + '</ol>' +
         '<div class="pc-keys"><span class="lab">Mots-clés</span>' + s.keys.map(function (k) { return '<span class="pc-key">' + esc(k) + '</span>'; }).join("") + '</div>' +
@@ -68,6 +69,7 @@
         '<div class="pc-answer-foot"><span class="lab" style="font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)">3 mots</span>' +
         a.keys.map(function (k) { return '<span class="pc-key">' + esc(k) + '</span>'; }).join("") +
         (a.nb ? '<span class="pc-nb">' + esc(a.nb) + '</span>' : "") +
+        '<audio class="pc-audio pc-audio-sm" controls preload="none" src="assets/audio/' + a.id + '.mp3" aria-label="Écouter la réponse"></audio>' +
         (a.ref ? '<a class="pc-ref" href="index.html#' + a.ref + '">la fiche complète →</a>' : "") +
         '</div></article>';
     }).join("");

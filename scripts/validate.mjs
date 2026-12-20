@@ -101,6 +101,16 @@ if (fs.existsSync(pcPath)) {
     if (a.ref && !qaIds.has(a.ref)) fail("par cœur : la réponse " + a.id + " pointe vers " + a.ref + " (inexistant dans la fiche)");
   });
   (C.scripts || []).forEach((s) => { if (!Array.isArray(s.lines) || s.lines.length < 3) fail("par cœur : script trop court " + s.id); });
+  const audioIds = [...(C.scripts || []).map((s) => s.id), ...(C.answers || []).map((a) => a.id)];
+  const audioDir = path.join(root, "assets/audio");
+  if (fs.existsSync(audioDir)) {
+    const audioFiles = fs.readdirSync(audioDir).filter((f) => f.endsWith(".mp3"));
+    const missing = audioIds.filter((id) => !audioFiles.includes(id + ".mp3"));
+    if (missing.length) fail("par cœur : audio manquant pour " + missing.join(", "));
+    const orphans = audioFiles.filter((f) => !audioIds.includes(f.replace(/\.mp3$/, "")));
+    if (orphans.length) fail("par cœur : audio orphelin " + orphans.join(", "));
+    console.log("Audio par cœur : " + audioFiles.length + " mp3");
+  }
   console.log("Par cœur : " + (C.scripts || []).length + " blocs · " + (C.answers || []).length + " réponses · " + (C.chiffres || []).length + " chiffres · " + (C.formules || []).length + " formules");
 }
 
