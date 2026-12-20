@@ -126,6 +126,24 @@ if (fs.existsSync(pcPath)) {
   console.log("Par cœur : " + (C.scripts || []).length + " blocs · " + (C.answers || []).length + " réponses · " + (C.chiffres || []).length + " chiffres · " + (C.formules || []).length + " formules");
 }
 
+/* --- audio complet (livre audio) : chapitres et fichier intégral --- */
+const audioPath = path.join(root, "audio.html");
+if (fs.existsSync(audioPath)) {
+  const ah = fs.readFileSync(audioPath, "utf8");
+  for (const src of [...ah.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1])) {
+    if (/^https?:/.test(src)) continue;
+    if (!fs.existsSync(path.join(root, src))) fail("audio.html référence un fichier absent : " + src);
+  }
+  const lraw = fs.readFileSync(path.join(root, "assets/d-livre.js"), "utf8");
+  const L = JSON.parse(lraw.slice(lraw.indexOf("{"), lraw.lastIndexOf("}") + 1));
+  (L.chapters || []).forEach((c) => {
+    if (!fs.existsSync(path.join(root, c.file))) fail("livre audio : chapitre absent " + c.file);
+    (c.parts || []).forEach((p) => { if (!fs.existsSync(path.join(root, p))) fail("livre audio : partie absente " + p); });
+  });
+  if (!L.full || !fs.existsSync(path.join(root, L.full.file))) fail("livre audio : fichier intégral absent");
+  console.log("Livre audio : " + (L.chapters || []).length + " chapitres · " + Math.round((L.full ? L.full.dur : 0) / 60) + " min · " + ((L.chapters || []).length ? "OK" : "?"));
+}
+
 /* --- démo E2E : fichiers référencés et captures présentes --- */
 const demoPath = path.join(root, "demo.html");
 if (fs.existsSync(demoPath)) {

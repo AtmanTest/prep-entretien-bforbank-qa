@@ -274,6 +274,7 @@
 
   var SECTIONS = [
     { href: "parcoeur.html", n: "★", label: "Par cœur — à réciter" },
+    { href: "audio.html", n: "♪", label: "Audio complet" },
     { id: "apercu-demo", n: "01", label: "Vue d'ensemble" },
     { id: "accor", n: "02", label: "Accor — E2E" },
     { id: "bfor", n: "03", label: "BforBank — E2E" },

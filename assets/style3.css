@@ -254,3 +254,33 @@ html[data-theme="light"] .pc-audio { filter: none; }
 .qa-audio { display: block; height: 32px; width: 100%; max-width: 320px; margin: .55rem 0 .5rem; }
 .qa-audio-sm { max-width: 250px; margin: .35rem 0 .5rem; }
 @media print { audio { display: none !important; } }
+
+/* =========================================================================
+   PAGE « AUDIO COMPLET » (audio.html)
+   ========================================================================= */
+.livre-full { padding: 1.1rem 1.2rem; }
+.livre-full-head h3 { font-size: 1.22rem; font-weight: 500; margin: .15rem 0 .2rem; }
+.livre-full-head .qid { font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; color: var(--teal-bright); }
+.livre-meta { margin: 0 0 .7rem; color: var(--dim); font-size: .82rem; }
+.livre-player { display: block; width: 100%; height: 40px; }
+.livre-dl { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: .75rem 0 0; }
+.livre-hint { font-size: .78rem; color: var(--dim); }
+.livre-list { list-style: none; margin: 0; padding: 0; }
+.livre-item {
+  display: grid; grid-template-columns: 2.1rem minmax(0, 1fr) auto; gap: .3rem .9rem; align-items: center;
+  padding: .7rem 0; border-top: 1px solid var(--line);
+}
+.livre-item:last-child { border-bottom: 1px solid var(--line); }
+.livre-num { font-family: var(--mono); font-size: .7rem; color: var(--teal-bright); }
+.livre-body h3 { font-size: 1rem; font-weight: 500; line-height: 1.35; margin: 0; }
+.livre-dur { font-family: var(--mono); font-size: .68rem; color: var(--dim); }
+.livre-audio { height: 32px; width: 260px; max-width: 100%; }
+.nav a.nav-ch { padding: .3rem .5rem; font-size: .78rem; }
+.nav a.nav-ch .n { font-size: .62rem; width: 1.6rem; }
+@media (max-width: 760px) {
+  .livre-item { grid-template-columns: 2.1rem minmax(0, 1fr); }
+  .livre-audio { grid-column: 1 / -1; width: 100%; }
+}
+@media print {
+  .livre-list, .livre-player, .livre-dl { display: none !important; }
+}

@@ -59,6 +59,7 @@
      ===================================================================== */
   var SECTIONS = [
     { href: "parcoeur.html", n: "★", label: "Par cœur — à réciter", cls: "nav-star" },
+    { href: "audio.html", n: "♪", label: "Audio complet — sans le site", cls: "nav-star" },
     { id: "deroule", n: "01", label: "Déroulé de l'entretien" },
     { id: "poste", n: "02", label: "Le poste décodé" },
     { id: "pitchs", n: "03", label: "Pitchs à l'oral" },

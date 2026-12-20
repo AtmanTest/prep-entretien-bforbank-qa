@@ -5,8 +5,24 @@ Fiche de préparation interactive pour l'entretien **QA Agile Front Épargne** (
 Elle remplace et complète la préparation commerciale d'origine : mêmes questions déjà posées chez BforBank, mais des réponses rédigées, ancrées sur le CV, une lecture exigence par exigence de la fiche de poste, les règles du métier de l'épargne vérifiées et datées, et des outils pour s'entraîner.
 
 **GitHub Pages :** https://atmantest.github.io/prep-entretien-bforbank-qa/
+**Audio complet (à écouter sans le site) :** https://atmantest.github.io/prep-entretien-bforbank-qa/audio.html
 **Par cœur — à réciter :** https://atmantest.github.io/prep-entretien-bforbank-qa/parcoeur.html
 **Démo E2E (Accor & BforBank · Charles Proxy · Postman) :** https://atmantest.github.io/prep-entretien-bforbank-qa/demo.html
+
+## Audio complet — `audio.html` + `dossier-entretien-bforbank-audio-complet.mp3`
+
+La version audio de tout le site, faite pour être écoutée **sans le site** : 21 chapitres, ~1 h 35, un seul fichier MP3 à télécharger ou à envoyer.
+
+| Chapitres | Contenu |
+|---|---|
+| 01–03 | Ouverture (mode d'emploi) · les six règles d'or · le déroulé de l'entretien en six étapes |
+| 04–08 | Tour de table 20 s + présentation 1 min · Focus Accor · Focus BRED · Oodrive et les autres missions · conclusion |
+| 09–14 | Les 43 questions-réponses rangées par thème (mobile, recette, anomalies/API, situations, IA/équipe/métier, posture), chacune : énoncé, réponse courte, points, exemple, piège |
+| 15 | Les questions à poser : les 5 familles + les 6 questions projet + les 2 questions de fin |
+| 16–20 | L'épargne et BforBank · les 14 chiffres + les 5 formules de secours · les pièges à éviter · la checklist J-1 / jour J · le mémo |
+| 21 | Clôture (sources et date de vérification) |
+
+Le script `scripts/audio-livre.mjs` lit les données du site et prépare les narrations manquantes ; `scripts/build-livre.py` assemble les chapitres et l'intégrale (ffmpeg), calcule les durées et remplit `assets/d-livre.js`.
 
 ## Page « Par cœur » — `parcoeur.html`
 
@@ -84,6 +100,11 @@ assets/d-parcoeur.js          données « par cœur » (scripts, réponses en 3 
 assets/parcoeur.js            rendu de la page par cœur (navigation, mode écran, thème)
 assets/audio/*.mp3            90 audios (~81 min) : « par cœur », pitchs, étapes, 43 réponses, questions, épargne, mémo — voix Kyutai TTS 1.6B
 parcoeur-bforbank.pdf         PDF « par cœur » (14 pages)
+audio.html                    page « Audio complet » : lecteur intégral + 21 chapitres
+dossier-entretien-bforbank-audio-complet.mp3   l'audio de tout le site, seul (à écouter sans le site)
+assets/audio/livre/*.mp3      les 21 chapitres du livre audio
+assets/d-livre.js · assets/livre.js   manifeste + rendu de la page audio
+scripts/audio-livre.mjs · scripts/build-livre.py   fabrication du livre audio
 demo.html                     démo E2E Accor & BforBank : Charles Proxy, mocks, Postman
 memo.html                     mémo imprimable (2 pages A4)
 assets/demo.css               composants de la démo (téléphones, Charles, Postman, bugs)
