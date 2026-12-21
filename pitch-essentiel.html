@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch oral — BforBank · QA Agile Front Épargne — l'essentiel</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #141414; font-size: 9.2pt; line-height: 1.46; -webkit-font-smoothing: antialiased; }
+:root { --ink:#141414; --muted:#5c5c5c; --line:#d9d4cd; --teal:#0d6f63; --cut-bg:#fbeceb; --cut-ink:#9c2a20; }
+.sheet { width: 210mm; height: 297mm; padding: 12mm 13mm 10mm 14mm; position: relative; overflow: hidden; background: #fff; break-after: page; }
+.sheet:last-child { break-after: auto; }
+@media screen { body { background: #e9e7e3; padding: 8mm 0; } .sheet { margin: 0 auto 7mm; box-shadow: 0 1px 6px rgba(0,0,0,.18); } }
+@media print { .sheet { margin: 0; box-shadow: none; } }
+
+.kicker { font-size: 6.6pt; letter-spacing: .17em; text-transform: uppercase; color: #2a2a2a; font-weight: 700; }
+.topline { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; }
+h1 { font-size: 24.5pt; letter-spacing: -.012em; line-height: 1.02; margin: 2.2mm 0 1.6mm; font-weight: 700; }
+.sub { font-size: 8.3pt; color: #555; line-height: 1.45; }
+.sub b { color: #141414; }
+.obj { text-align: right; flex: none; padding-top: .6mm; }
+.obj b { display: block; font-size: 21pt; line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+.obj span { font-size: 6pt; letter-spacing: .15em; color: #555; }
+.headrule { border-top: 1.5px solid #141414; margin: 3mm 0 0; }
+.objectif { font-size: 7.4pt; color: #444; margin-top: 1.2mm; display: flex; justify-content: space-between; }
+.objectif .legend .ed { color: #9c2a20; font-weight: 700; }
+
+.flow { display: grid; grid-template-columns: .92fr 1.08fr 1.18fr .82fr 1.62fr 1.1fr .92fr; border: 1px solid #141414; margin: 3.2mm 0 0; font-size: 6.5pt; line-height: 1.28; }
+.flow div { padding: .9mm 1.4mm 1mm; border-right: 1px solid #cfcac3; }
+.flow div:last-child { border-right: none; }
+.flow b { display: block; font-size: 7pt; letter-spacing: .02em; margin-bottom: .3mm; }
+.flow i { display: block; font-style: normal; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 6pt; color: var(--teal); margin-top: .3mm; }
+
+.ch { display: flex; align-items: flex-start; justify-content: space-between; gap: 4mm; border-top: 1.1px solid #141414; padding-top: 1.2mm; margin: 4.2mm 0 1.6mm; break-after: avoid; }
+.ch:first-of-type { margin-top: 4.6mm; }
+.ch h2 { margin: 0; font-size: 9.8pt; letter-spacing: .075em; font-weight: 700; text-transform: uppercase; }
+.ch .chsub { display: block; font-size: 7.4pt; color: #555; letter-spacing: 0; text-transform: none; font-weight: 400; margin-top: .3mm; }
+.ch .t { flex: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 7.1pt; color: var(--teal); padding-top: .5mm; white-space: nowrap; }
+
+.say { font-size: 10.2pt; line-height: 1.52; margin: 0 0 1.4mm; }
+.say p { margin: 0 0 1.4mm; }
+.alt { font-size: 8.2pt; color: #444; margin: 0 0 1mm; }
+.alt b { color: #141414; }
+.cut { background: var(--cut-bg); color: var(--cut-ink); font-size: 7.5pt; padding: 1.2mm 2.4mm; margin: 0 0 2mm; border-radius: 1mm; }
+.blk { margin: 0 0 2mm; }
+.blk h3 { margin: 0 0 .6mm; font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.blk h3 i { font-style: normal; font-family: ui-monospace, Menlo, monospace; color: var(--teal); margin-right: 1.3mm; }
+.blk h3 em { font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 600; font-size: 8pt; color: #222; }
+.blk p { margin: 0 0 .9mm; }
+.blk ul { margin: 0; padding-left: 3.8mm; }
+.blk li { margin: 0 0 .55mm; }
+.blk li::marker { color: #999; }
+p.u { margin: 0 0 1.2mm; }
+.fine { font-size: 7.7pt; color: #555; }
+.ed { color: #9c2a20; font-weight: 700; }
+.b { font-weight: 700; }
+
+/* ---- pages coaching ---- */
+.zone { border-top: 1.5px solid #141414; padding-top: 2.4mm; margin-bottom: 3.4mm; }
+.zone .z1 { font-size: 6.8pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: #222; }
+.zone h2 { font-size: 19pt; letter-spacing: -.01em; margin: 1.4mm 0 1mm; font-weight: 700; line-height: 1.05; }
+.zone .z2 { font-size: 8pt; color: #555; }
+
+.two { column-count: 2; column-gap: 6mm; }
+.three { column-count: 3; column-gap: 5mm; }
+.nb { break-inside: avoid; }
+
+table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height: 1.38; margin: 0 0 2.4mm; }
+.kv th { text-align: left; font-size: 6.2pt; letter-spacing: .13em; text-transform: uppercase; color: #555; border-bottom: 1px solid #141414; padding: .9mm 1.4mm .9mm 0; font-weight: 700; }
+.kv td { padding: 1.05mm 1.4mm; border-bottom: 1px solid #ddd8d2; vertical-align: top; }
+.kv td:first-child { font-weight: 700; white-space: nowrap; width: 1%; padding-right: 3mm; }
+.kv td.m { font-family: ui-monospace, Menlo, monospace; font-size: 7.4pt; color: var(--teal); white-space: nowrap; }
+.kv.tight td { padding: .8mm 1.2mm; }
+
+.memo { border-top: 1px solid #141414; border-bottom: 1px solid #141414; }
+.memo div.row { display: grid; grid-template-columns: 11mm 43mm 1fr 46mm; gap: 0 2.6mm; padding: 1.15mm 0; border-bottom: 1px solid #e3ded7; font-size: 8.1pt; line-height: 1.38; }
+.memo div.row:last-child { border-bottom: none; }
+.memo .tm { font-family: ui-monospace, Menlo, monospace; font-size: 7.6pt; color: var(--teal); }
+.memo .nm { font-weight: 700; font-size: 7.8pt; letter-spacing: .04em; text-transform: uppercase; }
+.memo .lk { color: #444; font-style: italic; }
+
+.pc { border: 1px solid #d6d1ca; border-radius: 1.4mm; padding: 2mm 2.5mm 1.7mm; margin-bottom: 2.4mm; break-inside: avoid; }
+.pc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+.pc h3 { margin: 0; font-size: 9.6pt; letter-spacing: -.005em; }
+.pc .dur { font-family: ui-monospace, Menlo, monospace; font-size: 7.2pt; color: var(--teal); white-space: nowrap; }
+.pc .when { font-size: 7.2pt; color: #666; margin: .5mm 0 1.3mm; }
+.pc ol, .pc ul { margin: 0; padding-left: 4mm; font-size: 9pt; line-height: 1.46; }
+.pc li { margin: 0 0 .7mm; }
+.pc .keys { margin-top: 1.2mm; font-family: ui-monospace, Menlo, monospace; font-size: 6.9pt; color: #333; }
+.pc .keys b { color: var(--teal); font-weight: 600; }
+.pc .trapx { margin-top: .8mm; font-size: 7.4pt; color: var(--cut-ink); }
+
+.mn { break-inside: avoid; margin-bottom: 2.2mm; }
+.mn b.t { display: block; font-size: 8.7pt; }
+.mn span { font-size: 7.9pt; color: #333; line-height: 1.42; display: block; }
+.mn .k { font-family: ui-monospace, Menlo, monospace; font-size: 7pt; color: var(--teal); letter-spacing: .02em; }
+
+.trapc { border-left: 2px solid #141414; padding: .2mm 0 .2mm 2.4mm; margin: 0 0 2.3mm; break-inside: avoid; }
+.trapc b { display: block; font-size: 8.8pt; margin-bottom: .3mm; }
+.trapc span { font-size: 8pt; color: #333; line-height: 1.42; display: block; }
+
+.qlist { margin: 0; padding: 0; list-style: none; }
+.qlist li { margin: 0 0 1.5mm; font-size: 8.6pt; line-height: 1.42; break-inside: avoid; }
+.qlist li .n { display: inline-block; font-family: ui-monospace, Menlo, monospace; color: var(--teal); font-size: 7pt; margin-right: 1.2mm; }
+.qlist li .w { display: block; color: #666; font-size: 7.2pt; margin-top: .1mm; }
+.star { color: #9c2a20; font-weight: 700; }
+
+.quote { border-left: 2px solid #141414; padding-left: 2.6mm; margin: 1.2mm 0 2.4mm; font-size: 8.8pt; }
+.quote b { display: block; }
+.end { position: absolute; left: 14mm; right: 13mm; bottom: 8mm; border-top: 1px solid #141414; padding-top: 2mm; display: flex; justify-content: space-between; font-size: 7.4pt; color: #333; }
+.end b { font-weight: 700; }
+.end .r { color: #555; }
+.foot-note { font-size: 7.2pt; color: #666; margin-top: 2mm; }
+
+/* Q/R express */
+.qwrap { column-count: 2; column-gap: 6.5mm; }
+.qgrp { margin-bottom: 2.6mm; }
+.gh { border-top: 1px solid #141414; padding-top: .9mm; margin-bottom: 1.2mm; break-after: avoid; }
+.gh b { display: block; font-size: 7.3pt; letter-spacing: .1em; }
+.gh span { font-size: 6.5pt; color: #666; }
+.qlist2 { margin: 0; padding: 0; list-style: none; }
+.qlist2 li { margin: 0 0 1.5mm; font-size: 8pt; line-height: 1.4; break-inside: avoid; }
+.qlist2 .qq { display: block; font-weight: 700; }
+.qlist2 .aa { display: block; color: #222; }
+/* questions réserve */
+.agrp { margin-bottom: 2mm; break-inside: avoid; }
+.ah { font-size: 6.6pt; letter-spacing: .11em; text-transform: uppercase; font-weight: 700; color: var(--teal); margin-bottom: .7mm; border-top: 1px solid #141414; padding-top: .8mm; }
+.alist { margin: 0; padding: 0; list-style: none; }
+.alist li { margin: 0 0 1.2mm; font-size: 8.3pt; line-height: 1.38; break-inside: avoid; }
+.alist li b { font-weight: 700; }
+.alist li > span:not(.star) { display: block; color: #666; font-size: 7.1pt; }
+.alist li .star { display: inline; color: #9c2a20; }
+.fm { margin: 0 0 2mm; break-inside: avoid; border-left: 2px solid #141414; padding-left: 2.4mm; }
+.fm b { display: block; font-size: 7.3pt; letter-spacing: .07em; text-transform: uppercase; }
+.fm span { font-size: 8.3pt; line-height: 1.4; }
+.plan3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+.plan3 .p { border-top: 1px solid #141414; padding-top: 1.2mm; font-size: 8pt; line-height: 1.4; }
+.plan3 .p b { display: block; font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .8mm; }
+.plan3 .p .m { font-family: ui-monospace, Menlo, monospace; color: var(--teal); font-size: 7pt; }
+.last { border: 1.5px solid #141414; padding: 3mm 3.4mm; margin-top: 3mm; }
+.last .z1 { font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+.last p { margin: 1mm 0 0; font-size: 11pt; line-height: 1.45; font-weight: 500; }
+
+/* --- serrages par feuille --- */
+.topline .obj { padding-top: .2mm; }
+#s1 .say { font-size: 9.55pt; line-height: 1.48; }
+#s1 .ch { margin-top: 3.3mm; }
+#s1 .blk li { margin-bottom: .35mm; }
+#s1 .objectif { font-size: 7pt; }
+#s1 .flow { margin-top: 2.6mm; }
+#s4 { font-size: 8.55pt; line-height: 1.42; }
+#s4 .say { font-size: 9.3pt; }
+#s4 .ch { margin-top: 3.3mm; }
+#s4 .blk { margin-bottom: 1.6mm; }
+#s5 .zone { margin-bottom: 2.6mm; }
+#s5 .zone h2 { font-size: 17pt; }
+#s5 .pc { padding: 1.6mm 2.3mm 1.3mm; margin-bottom: 1.7mm; }
+#s5 .pc h3 { font-size: 9.2pt; }
+#s5 .pc .when { font-size: 6.9pt; margin: .3mm 0 .9mm; }
+#s5 .pc ul { font-size: 8.4pt; line-height: 1.42; }
+#s5 .pc li { margin-bottom: .5mm; }
+#s5 .pc .keys { margin-top: .8mm; font-size: 6.6pt; }
+#s5 .pc .trapx { margin-top: .6mm; font-size: 7.1pt; }
+#s8 .zone { margin-bottom: 2.4mm; }
+#s8 .zone h2 { font-size: 17pt; }
+#s8 table.kv td { padding: .62mm 1.2mm; font-size: 7.7pt; }
+#s8 .blk p { font-size: 7.95pt; line-height: 1.4; }
+#s8 .blk { margin-bottom: 1.5mm; }
+#s8 .ch { margin-top: 3mm; }
+#s8 .quote { font-size: 8.3pt; }
+#s11 .zone { margin-bottom: 2.4mm; }
+#s11 .zone h2 { font-size: 17pt; }
+#s11 .ch { margin-top: 3mm; }
+#s11 .trapc { margin-bottom: 1.8mm; }
+#s11 .trapc b { font-size: 8.3pt; }
+#s11 .trapc span { font-size: 7.5pt; }
+#s11 .alist li { font-size: 7.85pt; margin-bottom: 1mm; }
+#s11 .alist li > span:not(.star) { font-size: 6.8pt; }
+#s11 .agrp { margin-bottom: 1.6mm; }
+#s12 .plan3 .p { font-size: 8.6pt; }
+#s12 .last { margin-top: 4mm; }
+#s12 .last p { font-size: 12pt; }
+#s12 .end { position: absolute; }
+
+#s2 .blk { margin-bottom: 1.7mm; }
+#s2 .blk li { margin-bottom: .36mm; }
+#s2 { font-size: 9pt; line-height: 1.43; }
+#s2 .ch { margin-top: 3.4mm; }
+#s4 { font-size: 8.35pt; line-height: 1.4; }
+#s4 .say { font-size: 9.1pt; }
+#s5 .pc { padding: 1.35mm 2.1mm 1.05mm; margin-bottom: 1.4mm; }
+#s5 .pc .keys { margin-top: .6mm; }
+#s5 .pc .trapx { margin-top: .45mm; }
+#s5 .pc ul { font-size: 8.1pt; line-height: 1.39; }
+#s5 .pc li { margin-bottom: .38mm; }
+#s5 .pc .when { margin: .25mm 0 .8mm; }
+#s5 .zone h2 { font-size: 16pt; }
+#s5 .zone { margin-bottom: 2.2mm; }
+
+/* posture + checklist (feuille 12) */
+.posture { break-inside: avoid; margin-bottom: 2.2mm; }
+.posture b.t { display: block; font-size: 8.6pt; }
+.posture span { font-size: 7.9pt; line-height: 1.4; color: #333; display: block; }
+.check { border: 1px solid #141414; border-radius: 1.2mm; padding: 2.2mm 2.8mm; margin-top: 3mm; display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 5mm; font-size: 8pt; line-height: 1.38; }
+.check .t { grid-column: 1 / -1; font-size: 6.6pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-bottom: .6mm; }
+.check span::before { content: "☐  "; color: var(--teal); font-weight: 700; }
+</style>
+</head>
+<body>
+<section class="sheet" id="s1">
+  <div class="topline">
+    <div>
+      <div class="kicker">Entretien client · BforBank · QA Agile Front Épargne · squad Front Épargne, tribe Épargne &amp; Investissements</div>
+      <h1>PITCH ORAL — BforBank<br>QA Agile Front Épargne</h1>
+      <div class="sub"><b>Thasin Jahangir</b> · consultant QA senior · entretien de demain<br>45–60 min · 2 à 3 interlocuteurs · Paris La Défense ou visio</div>
+    </div>
+    <div class="obj"><b>20:00</b><span>OBJECTIF</span></div>
+  </div>
+  <div class="headrule"></div>
+  <div class="objectif">
+    <span>objectif 20:00 · plafond 25:00 · déroulé = fiche « Preparation ORDRE »</span>
+    <span class="legend"><span class="ed">✎</span> = à écrire ce soir — 3 points : réussite Accor, réussite BRED, temps gagné IA</span>
+  </div>
+
+  <div class="flow">
+    <div><b>1 · TOUR DE TABLE</b>métier · années · secteurs<i>0:00 → 0:20</i></div>
+    <div><b>2 · LE CLIENT PRÉSENTE</b>tu notes, 1 phrase de lien<i>0:20 → 3:00</i></div>
+    <div><b>3 · TES QUESTIONS</b>les 6 questions du déroulé<i>3:00 → 6:30</i></div>
+    <div><b>4.a · INTRO</b>le parcours en 3 époques<i>6:30 → 7:30</i></div>
+    <div><b>4.b · LES MISSIONS</b>Accor, BRED : 7 blocs · Oodrive : 2<i>7:30 → 19:30</i></div>
+    <div><b>5 · QUESTIONS / RÉPONSES</b>réponse courte, puis exemple<i>20:00 → 40:00</i></div>
+    <div><b>6 · CONCLUSION</b>l'intérêt, la question finale<i>1 à 2 min</i></div>
+  </div>
+
+  <div class="ch"><div><h2>1 · Tour de table</h2><span class="chsub">métier, années d'expérience, secteurs — 20 secondes, pas plus</span></div><div class="t">0:00 → 0:20</div></div>
+  <div class="say">
+    <p>« Bonjour, je suis Thasin Jahangir, ingénieur QA senior : vingt ans en IT, dont quinze en tests et recette. Près de dix ans chez Profil Technology, contrôle parental et cybersécurité ; puis le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »</p>
+  </div>
+  <p class="alt"><b>Version 12 s</b> — « Je suis ingénieur QA senior : vingt ans en IT, quinze en tests. Le contrôle parental et la cybersécurité chez Profil Technology, le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin. »</p>
+  <p class="fine"><b>Chiffres exacts (CV)</b> : 20 ans en IT (2006 → 2026), dont 15 ans en tests et recette (2011 → 2026) · Profil Technology 9 ans 10 mois au total (2007–2016), tests à partir de 2011 (Witigo). <b>Puis tu te tais</b> : le client présente, tu prends des notes.</p>
+
+  <div class="ch"><div><h2>2 · Le client présente le projet</h2><span class="chsub">écouter, noter, une seule phrase de lien quand c'est naturel — jamais deux</span></div><div class="t">0:20 → 3:00</div></div>
+  <div class="blk">
+    <ul>
+      <li><b>Tu notes</b> : la squad (PO, BA, devs, QA, Scrum Master — combien de QA ?), les produits et parcours cités (Livret A, LDDS, LEP, Bfor+…), les outils (Squash ? Xray ? BrowserStack ? Playwright ? Swagger ?), les priorités des 6–12 prochains mois, qui porte le back.</li>
+      <li><b>Une phrase de liaison, pas plus</b> : « Tiens, c'est exactement le dispositif qu'on avait chez Accor — je vous en reparlerai si vous voulez. »</li>
+      <li><b>N'interromps pas.</b> Prends des notes visibles : ça se voit et ça rassure.</li>
+    </ul>
+  </div>
+
+  <div class="ch"><div><h2>3 · Tes questions sur le projet</h2><span class="chsub">poser 4 à 6 questions — garde-en 2 pour la conclusion</span></div><div class="t">3:00 → 6:30</div></div>
+  <div class="blk">
+    <ul>
+      <li>Comment est composée la <b>squad Front Épargne</b> : PO, BA, développeurs, QA, Scrum Master — et combien de QA ?</li>
+      <li>Quels <b>parcours et produits d'épargne</b> sont concernés, et quelles sont les <b>priorités des prochains mois</b> ?</li>
+      <li>Quelle est la part de <b>tests manuels et automatisés</b>, et qui porte l'automatisation : la squad ou une équipe dédiée ?</li>
+      <li>Comment se déroulent les <b>ateliers 3 Amigos</b> : fréquence, participants, durée, format ?</li>
+      <li>Testez-vous sur <b>devices physiques, sur BrowserStack ou les deux</b> ? Quelles versions d'iOS et d'Android ?</li>
+      <li>Comment se fait la <b>coordination avec les QA des squads back</b> ?</li>
+    </ul>
+  </div>
+  <p class="fine">Si le client a déjà répondu à une question, ne la repose pas : enchaîne plus profond (« et ce contrôle fiscal du Livret A unique, il est porté par votre back ou par le service ? »). Les 16 autres questions à garder en réserve sont page 11.</p>
+
+  <div class="ch"><div><h2>4.a · Introduction — le parcours en trois époques</h2><span class="chsub">1 minute : types de clients et secteurs, postes, types de projets (web, mobile, API) — puis tu annonces ton plan</span></div><div class="t">6:30 → 7:30</div></div>
+  <div class="say">
+    <p>« Mon parcours tient en trois époques. De 2007 à 2016, chez Profil Technology, un éditeur de logiciels : je teste Witigo, une gamme de contrôle parental sur Windows, macOS et Android, du plan de test à la non-régression et au support niveau 3. De 2016 à 2019, je passe par Vinci sur SAP BPC, Visiodent dans la santé et surtout Oodrive, le cloud souverain, où je structure la pratique QA de trois produits. En 2019, je rejoins Accor comme lead QA mobile : trois ans et demi sur les applications de réservation iOS et Android, déployées dans plus de 100 pays. Puis, d'avril 2023 à mai 2026, je suis chez BRED Banque Populaire sur la recette IT d'un outil de facturation électronique : cas de test et cahiers de recette sous Xray, contrôles SQL de reprise de données, en agile. Je travaille donc sur le web, le mobile et l'API. Je commence par la mission la plus proche de votre besoin : Accor pour le mobile et les parcours, puis BRED pour la banque. »</p>
+  </div>
+</section>
+<section class="sheet" id="s2">
+  <div class="ch"><div><h2>4.b · Accor — Mobile QA Lead, parcours de réservation iOS &amp; Android</h2><span class="chsub">en premier, car c'est le plus proche du poste : mobile + API + parcours E2E · 7 points dans l'ordre de la fiche</span></div><div class="t">7:30 → 12:30</div></div>
+  <div class="cut">si tu es en retard : coupe le bloc 5 (outils) — dis juste « Jira/Xray, Charles, Postman, TestFlight » — et la fin des cas d'erreur du bloc 6.</div>
+
+  <div class="blk">
+    <h3><i>1</i>Le secteur et le contexte du projet</h3>
+    <ul>
+      <li>Premier groupe hôtelier européen ; applications iOS et Android déployées dans <b>plus de 100 pays</b> : recherche, tarif, options, devises, paiement, confirmation.</li>
+      <li>Sept. 2019 – déc. 2022 : <b>3 ans 4 mois</b>. Un bug ici ne coûte pas un ticket : il coûte une réservation.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>2</i>L'équipe et les parties prenantes</h3>
+    <ul>
+      <li>Squad « parcours de réservation » : <b>4 développeurs</b>, <b>1 PO</b>, <b>1 Scrum Master</b>, <b>1 seul QA — moi</b>. Trois ans et quatre mois.</li>
+      <li>Rôle : <b>Mobile QA Lead</b> — je concevais les cas de test, je menais les campagnes fonctionnelles, TNR et compatibilité, je suivais les anomalies jusqu'au re-test et je portais le Go/NoGo auprès du product management.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>3</i>Mes tâches, dans l'ordre du process <em>— analyse, conception, jeux de données, exécution, anomalies, reporting</em></h3>
+    <ul>
+      <li><b>Analyse</b> : lecture des US avec le PO, critères d'acceptation, questions de testabilité dès la conception.</li>
+      <li><b>Conception</b> : cas de test du parcours E2E critique — connexion, recherche d'hôtel, disponibilités, chambre / tarif / options, devises, paiement, confirmation ; formalisation <b>Gherkin</b> des scénarios.</li>
+      <li><b>Jeux de données</b> : hôtels, tarifs, devises, moyens de paiement, comptes de test par pays.</li>
+      <li><b>Exécution</b> : fonctionnel + non-régression + compatibilité sur <b>appareils réels et BrowserStack</b> (push, mise à jour, reprise après arrêt forcé).</li>
+      <li><b>Anomalies</b> : analyse des échanges réseau sous <b>Charles Proxy</b>, qualification dans Jira / Xray avec criticité, impact, étapes, logs et captures, suivi jusqu'au re-test.</li>
+      <li><b>Reporting</b> : Go/NoGo auprès du product management. Les builds, je les distribuais moi-même : <b>TestFlight</b> côté iOS, Google Play Console en test interne côté Android.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>4</i>Les cérémonies et mon rôle dans les 3 Amigos</h3>
+    <ul>
+      <li><b>Cérémonies</b> : daily, refinement, sprint planning, démo, rétrospective. Le produit évoluait toutes les deux semaines : c'est le rythme auquel j'ai appris à travailler.</li>
+      <li><b>3 Amigos</b> sur les US à fort enjeu : je pose la question gênante avant que le code n'existe — « qu'est-ce qui se passe si… ? ». <span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">raconte-le comme une histoire : le problème, ce que tu as fait, le résultat — ton exemple vécu, en trois phrases.</i></li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>5</i>Les outils, reliés à la fiche de poste</h3>
+    <ul>
+      <li><b>Jira + Xray</b> — traçabilité US ↔ cas de test ↔ anomalies (l'équivalent de Squash ici).</li>
+      <li><b>BrowserStack + appareils réels</b> — couverture OS et constructeurs. <b>TestFlight</b> — builds iOS avant diffusion. <b>Appium</b> — cas automatisés en appui des ingénieurs d'automatisation.</li>
+      <li><b>Charles Proxy</b> — lecture des échanges réseau et API, vérification des payloads. <b>Crashlytics</b> — suivi des crashs, vérification après correction. <b>Gherkin</b> — scénarios d'acceptation lisibles par le PO et les devs.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>6</i>La fonctionnalité que je connais à fond : le paiement multi-devises</h3>
+    <ul>
+      <li><b>À l'écran</b> : devise de l'hôtel vs devise de paiement, taux de change affiché et sa date, montant converti, arrondi (2 décimales ; devise sans décimale comme le yen), format des nombres selon la locale (« 1 234,56 € » vs « 1,234.56 $ »), libellé et conditions du taux.</li>
+      <li><b>Cas passants</b> : hôtel en France payé en euros ; hôtel à l'étranger payé en devise locale ; hôtel à l'étranger payé dans une autre devise ; carte internationale ; changement de devise dans le tunnel avant paiement.</li>
+      <li><b>Cas d'erreur</b> : taux expiré entre l'affichage et le paiement, devise non supportée, carte refusée, échec 3DS, timeout, perte de réseau en plein paiement, <b>double clic sur « Payer »</b> (idempotence : une seule réservation, un seul débit), retour arrière puis reprise.</li>
+      <li><b>Spécifique mobile natif</b> : push de confirmation (app au premier plan, en arrière-plan, fermée), lien profond vers la réservation, mise en arrière-plan puis reprise pendant le paiement, fermeture forcée, passage Wi-Fi → 4G en pleine opération.</li>
+      <li><b>Réseau</b> : sous Charles Proxy, je lis la requête et la réponse — code HTTP, montant et devise envoyés, clé d'idempotence, aucune donnée sensible en clair — puis je recoupe avec Crashlytics (zéro crash) et les logs.</li>
+      <li><b>Devices</b> : iPhone et Android réels pour les fonctions physiques (push, biométrie, réseau), BrowserStack pour la couverture des versions d'OS ; builds via TestFlight.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>7</i>Ma réussite sur le projet</h3>
+    <p><span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">à écrire ce soir — UNE réussite à toi en 3 phrases : le problème, ce que tu as fait, le résultat.</i> Trois angles possibles : un défaut détecté avant la mise en production sur un parcours de paiement ou une devise, et son impact évité ; un scénario E2E ou un jeu de données devenu la référence de l'équipe ; un Go/NoGo défendu avec des preuves — un exemple où tu as dit non à temps.</p>
+  </div>
+</section>
+<section class="sheet" id="s3">
+  <div class="ch"><div><h2>4.b · BRED Banque Populaire — recette IT facturation électronique, SQL, IA</h2><span class="chsub">en deuxième, pour la banque, le back et l'IA · 7 points dans l'ordre de la fiche</span></div><div class="t">12:30 → 17:30</div></div>
+  <div class="cut">si tu es en retard : garde les blocs 1, 3 et 4, et dis l'IA en deux phrases — « brouillons de cas et requêtes de contrôle, jamais de données clients ».</div>
+
+  <div class="blk">
+    <h3><i>1</i>Le secteur et le contexte du projet</h3>
+    <ul>
+      <li>BRED Banque Populaire ; projet <b>ARGOS</b> : mise en place d'une chaîne décisionnelle pour la <b>facturation électronique</b>, périmètre <b>B2B / B2C</b>, avec transmission des données à l'administration fiscale pour moderniser la collecte et le contrôle de la TVA.</li>
+      <li>Consultant QA Senior freelance, Paris, <b>avril 2023 – mai 2026 (3 ans)</b>. Ma mission la plus récente — terminée en mai 2026.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>2</i>L'équipe et les parties prenantes</h3>
+    <ul>
+      <li>Équipe : <b>1 dev SQL</b>, <b>1 dev Cobol</b>, <b>2 Business Analysts</b>, <b>1 directeur technique</b> ; la <b>comptabilité</b> côté métier, la <b>DSI</b> propriétaire des données — collaboration quotidienne en Scrum.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>3</i>Mes tâches, dans l'ordre du process</h3>
+    <ul>
+      <li><b>Recette IT</b> du nouvel outil B2B de facturation électronique : conception des cas de test et des <b>cahiers de recette sous Xray / Jira</b>, à partir des user stories.</li>
+      <li><b>Contrôles SQL</b> de la reprise de données : vérifier que les données de l'ancienne base (base COM) sont correctement reprises dans la nouvelle base, <b>sur la bonne source</b>.</li>
+      <li><b>Exécution</b> des campagnes fonctionnelles et de non-régression, suivi des anomalies, <b>reporting d'avancement au daily</b> ; qualification des anomalies UAT et production.</li>
+      <li>Interface avec la comptabilité, la DSI, les BA et les développeurs. <b>Outils</b> : Jira, Xray, SQL Oracle, Mainframe, Cobol, Corcentric, ServiceNow, Confluence.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>4</i>La fonctionnalité que je connais à fond : les contrôles SQL de reprise de données</h3>
+    <ul>
+      <li><b>Volumétrie</b> : même nombre d'enregistrements entre la base source et la base cible, par périmètre et par date.</li>
+      <li><b>Intégrité</b> : clés uniques, absence de doublons, intégrité référentielle, valeurs obligatoires non nulles.</li>
+      <li><b>Montants et agrégats</b> : sommes des montants TTC / HT / TVA identiques avant et après reprise, contrôle des arrondis.</li>
+      <li><b>Bonne source</b> : jointure entre l'ancienne base et la nouvelle pour vérifier que chaque donnée provient de la bonne table, pas d'une table voisine.</li>
+      <li><b>Formats</b> : dates, codes motif, longueurs de champs, cohérence des référentiels. <b>Recette</b> : requêtes rejouées à chaque nouvelle vague de reprise, résultats conservés comme preuves.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>5</i>L'IA dans mon travail — ce qu'elle m'a permis de faire</h3>
+    <ul>
+      <li><b>Brouillon de cas de test</b> : à partir de l'US et des critères d'acceptation — cas passants, cas limites, cas d'erreur, jeux de données — puis je relis et je corrige.</li>
+      <li><b>Reformulation Gherkin</b> : passer d'une description métier à des scénarios « Étant donné / Quand / Alors » lisibles par le BA et le PO.</li>
+      <li><b>Requêtes de contrôle</b> : une première version de requêtes SQL (volumétrie, doublons, agrégats), que je valide ensuite sur la base réelle.</li>
+      <li><b>Synthèse</b> : transformer mes notes de campagne en compte rendu ou en points d'avancement pour le daily.</li>
+      <li><b>Le temps gagné</b> : <span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">chiffre honnête à toi ce soir — « la conception d'un lot de cas passait de X heures à Y ».</i> <b>Ce que je ne lui confie jamais</b> : données clients ou de production, décisions de qualité, vérité métier.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>6</i>Comment je vérifie ce que l'IA produit</h3>
+    <ul>
+      <li><b>Je relis chaque cas contre la spécification</b> : l'IA ne connaît pas la règle métier, elle propose du plausible ; je fais <b>valider par le BA / le métier</b> tout cas qui touche une règle de gestion.</li>
+      <li><b>Je vérifie dans l'environnement de recette</b> : un cas se juge à son exécution, pas à sa formulation ; je croise avec mes techniques ISTQB (partitions d'équivalence, valeurs limites, tables de décision).</li>
+      <li><b>Je garde la trace</b> : les prompts et les sorties n'entrent pas dans le référentiel sans relecture. Certificat « Prompt Engineering for Generative AI » (IBM / Coursera, 2025), LLM en local.</li>
+    </ul>
+  </div>
+
+  <div class="blk">
+    <h3><i>7</i>Ma réussite sur le projet</h3>
+    <p><span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">à écrire ce soir — trois phrases : le problème (une reprise de données douteuse, un lot de factures, une règle de TVA), ce que tu as fait (requête SQL, scénario, alerte), le résultat.</i></p>
+  </div>
+</section>
+<section class="sheet" id="s4">
+  <div class="ch"><div><h2>4.b · Oodrive — structurer la qualité de trois produits cloud souverain</h2><span class="chsub">seulement si l'entretien respire ; sinon 30 secondes dans l'intro</span></div><div class="t">17:30 → 19:30</div></div>
+  <div class="cut">si tu n'as plus le temps : 30 secondes dans l'intro, ou saute-le — tu as déjà dit « cloud souverain chez Oodrive » au tour de table.</div>
+  <div class="blk">
+    <h3><i>1</i>Le secteur et le contexte du projet</h3>
+    <ul>
+      <li>Cloud souverain français, <b>3 produits critiques</b> : BoardNox (gouvernance des conseils d'administration), WebSynchro (synchronisation chiffrée), PostFiles (transfert sécurisé de gros fichiers).</li>
+      <li>Janv. 2017 – avr. 2019 (2 ans 4 mois), Paris. <b>Équipe</b> : 1 manager technique, 2 dev iOS et Mac, 1 dev C++ (WebSynchro, PostFiles), 2 dev Android ; BoardNox : 3 back, 2 front.</li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3><i>2</i>Ce que j'y ai fait</h3>
+    <ul>
+      <li><b>Structuré la pratique QA</b> : modèles de plans de test, critères d'entrée et de sortie, workflow de gestion des anomalies dans Jira / Zephyr — de zéro.</li>
+      <li>Conception et exécution des cas de test sur les 3 produits : campagnes fonctionnelles et <b>TNR des versions majeures</b>.</li>
+      <li><b>Compatibilité</b> : multi-OS Windows / macOS sur ferme de VM Nutanix, cross-browser (Chrome, Firefox, Edge, Safari), multi-versions d'Outlook. <b>Automatisation</b> de la TNR avec <b>Ranorex</b>.</li>
+      <li>Support niveau 3 des comptes clés : diagnostic, reproductibilité, escalade ciblée. Environnement : Jira, Zephyr, Ranorex, Nutanix, VMware, Confluence, Outlook.</li>
+    </ul>
+  </div>
+
+  <div class="ch"><div><h2>Les missions complémentaires — 30 secondes chacune</h2><span class="chsub">en une phrase, ou si on te demande « et avant ? ». Ne les développe pas à l'oral.</span></div><div class="t">si on demande</div></div>
+  <div class="blk">
+    <h3><i>·</i>Visiodent — éditeur santé (juin–août 2019)</h3>
+    <ul>
+      <li>Responsable qualité logiciel sur <b>Veasy</b> : parcours métier et exigences réglementaires, lecture de la <b>Carte Vitale</b> dans les scénarios de test ; plans de test, matrices de couverture, campagnes, TNR, compatibilité cross-browser ; management de testeurs et supervision d'un prestataire d'automatisation. Outils : Jira, Xray, Dynatrace, CloudNetCare.</li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3><i>·</i>Vinci Construction — SAP BPC (oct. 2016 – janv. 2017)</h3>
+    <ul>
+      <li>Recette fonctionnelle d'applications de <b>consolidation financière</b> : conformité, intégrité et cohérence des données des états financiers. Outils : Redmine, TestRail, SAP BPC, SAP HANA.</li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h3><i>·</i>Profil Technology — Witigo (janv. 2007 – oct. 2016, 9 ans 10 mois)</h3>
+    <ul>
+      <li>Division R&amp;D : <b>Witigo</b>, contrôle parental développé de zéro sur Windows, macOS et Android — filtrage par catégories et par langue, listes blanche / noire, plages horaires, mots-clés, contrôle des applications.</li>
+      <li>Recette d'une <b>brique de détection d'images</b> reposant sur des approches d'<b>IA précoces</b> (2011–2016) : ton meilleur exemple pour parler de test d'un composant IA. Plateformes de test (VMware / VirtualBox, images système, tablettes Android et iOS), automatisation AutoIT, support N1 à N3 en français, anglais et espagnol.</li>
+      <li>Équipe : 2 chefs techniques, 2 dev C++, 2 chercheurs IA, 1 dev Apple. Outils : TestLink, Excel, Flyspray, BugProfiler, AutoIT.</li>
+    </ul>
+  </div>
+
+  <div class="ch"><div><h2>5 · Questions / réponses</h2><span class="chsub">le reste de l'entretien (15–20 min) : réponse courte puis exemple · 1 idée par réponse · 2 minutes max</span></div><div class="t">20:00 → 40:00</div></div>
+  <div class="blk">
+    <ul>
+      <li><b>Réponse en deux temps</b> : la phrase directe (10–15 s), puis l'exemple vécu (30–45 s) — jamais l'inverse.</li>
+      <li><b>Question incomprise</b> : « Vous voulez dire sur le jeu de données ou sur le scénario ? » <b>Outil non pratiqué</b> : « Je ne l'ai pas utilisé ; ce que je connais, c'est Xray et Zephyr — même logique : exigence → cas de test → campagne → exécution → anomalie. »</li>
+      <li><b>« Et si c'était chez nous ? »</b> : réponds avec les règles du métier — plafond, versement minimum, clôture, quinzaine d'intérêts (page 8), puis « et je vérifierais l'écran, l'API et la base ».</li>
+      <li>Les 34 réponses en trois phrases sont pages 9–10 (dont les 25 déjà posées chez BforBank) · les 16 autres questions à poser sont page 11.</li>
+    </ul>
+  </div>
+
+  <div class="ch"><div><h2>6 · Conclusion — ton intérêt, en trois points</h2><span class="chsub">après la dernière réponse : 1 à 2 minutes, et tu termines par une question</span></div><div class="t">1–2 min</div></div>
+  <div class="say">
+    <p>« Cette mission m'intéresse pour trois raisons. Le métier de l'épargne : des règles de gestion concrètes — plafonds, versements, clôture — que j'aime tester parce qu'elles se démontrent. La squad : un QA qui participe aux 3 Amigos, qui challenge les US et qui porte les scénarios de bout en bout, c'est ma façon de travailler depuis Accor et BRED. Et enfin la méthode : contribuer à l'outillage et à la communauté, y compris sur l'IA, c'est quelque chose que j'ai déjà fait et que je peux recommencer. Quelles sont les prochaines étapes ? »</p>
+  </div>
+  <div class="blk">
+    <ul>
+      <li><b>Tes deux dernières questions</b> : « Quel est aujourd'hui, selon vous, le principal point de douleur de la squad sur la recette ? » et « Comment se passe l'arrivée d'un consultant QA dans la squad — formation sur l'outillage, accès aux environnements, qui est le référent ? »</li>
+      <li><b>Si on te parle TJM / disponibilité</b> : « Je suis disponible immédiatement. Le TJM a été discuté en amont avec mon agent ; je peux vous transmettre les conditions précises par mail dès aujourd'hui. »</li>
+      <li>Glisse une dernière preuve d'écoute : reprends le nom d'un outil ou d'un produit cité par le client. Remercie, et propose de laisser un exemple de cahier de recette anonymisé si besoin.</li>
+    </ul>
+  </div>
+</section>
+<section class="sheet" id="s5">
+  <div class="zone">
+    <div class="z1">Zone par cœur · à réciter à voix haute jusqu'à demain</div>
+    <h2>Les 5 blocs à réciter</h2>
+    <div class="z2">45 à 90 secondes chacun · cinq phrases par bloc · si tu récites ces cinq blocs sans lire, tu couvres le tour de table, l'intro, Accor, BRED, la méthode et la clôture.</div>
+  </div>
+
+  <div class="pc">
+    <div class="pc-top"><h3>01 · Qui je suis — l'ouverture</h3><span class="dur">45 s</span></div>
+    <div class="when">Quand ils disent : « présentez-vous » ou « racontez-moi votre parcours ».</div>
+    <ul>
+      <li>« Vingt ans d'informatique, quinze ans de test logiciel : j'ai commencé en 2007 chez un éditeur de logiciels, <b>Profil Technology</b>. »</li>
+      <li>« De 2019 à 2022, j'ai été <b>lead QA mobile chez Accor</b> : les applications de réservation iOS et Android, dans plus de cent pays. »</li>
+      <li>« D'avril 2023 à mai 2026, chez <b>BRED Banque Populaire</b> : la recette IT d'un outil de facturation électronique, avec Xray et SQL Oracle. »</li>
+      <li>« Depuis juin 2026, je suis freelance, disponible immédiatement, et je cherche une mission longue. »</li>
+      <li>« Je commence par la plus proche de votre besoin : <b>Accor</b> pour le mobile et les parcours, puis <b>BRED</b> pour la banque. »</li>
+    </ul>
+    <div class="keys"><b>mots-clés</b> 2007 Profil · 2019 Accor · 2023 BRED · 2026 freelance</div>
+    <div class="trapx">Piège : ne pas dérouler tout le CV — ces cinq phrases suffisent. Après, tu poses la question : « par quoi voulez-vous que je commence ? »</div>
+  </div>
+
+  <div class="pc">
+    <div class="pc-top"><h3>02 · Accor — le mobile, de bout en bout</h3><span class="dur">60–90 s</span></div>
+    <div class="when">Première mission racontée, car c'est la plus proche du poste : mobile + API + parcours E2E.</div>
+    <ul>
+      <li>« Chez Accor, j'étais <b>Mobile QA Lead</b> sur la squad réservation : trois ans et quatre mois, de septembre 2019 à décembre 2022. »</li>
+      <li>« Les applications iOS et Android sont déployées dans <b>plus de cent pays</b> : je menais les campagnes fonctionnelles, la non-régression et la compatibilité, sur appareils réels et <b>BrowserStack</b>. »</li>
+      <li>« Je travaillais en <b>Gherkin</b>, avec Jira et Xray : chaque scénario relié à son user story, chaque anomalie qualifiée avec ses preuves. »</li>
+      <li>« Ma fonctionnalité de référence, c'est le <b>paiement multi-devises</b> : devise de l'hôtel contre devise de carte, taux garanti, arrondi, double clic — et je lisais les requêtes sous <b>Charles Proxy</b> pour dire si le défaut venait de l'app ou de l'API. »</li>
+      <li>« Je portais le <b>Go/NoGo</b> au product management, sur des critères écrits. »</li>
+    </ul>
+    <div class="keys"><b>mots-clés</b> 100 pays · iOS + Android · E2E Gherkin · Charles Proxy · Go/NoGo</div>
+    <div class="trapx">Piège : ne dis jamais « je testais l'app » sans dire sur quoi — appareils réels, BrowserStack, TestFlight, Crashlytics.</div>
+  </div>
+
+  <div class="pc">
+    <div class="pc-top"><h3>03 · BRED — la banque, le SQL, l'IA</h3><span class="dur">60–90 s</span></div>
+    <div class="when">Deuxième mission : c'est elle qui prouve la banque, la donnée et l'IA.</div>
+    <ul>
+      <li>« Chez BRED Banque Populaire, trois ans, d'avril 2023 à mai 2026 : la <b>recette IT d'ARGOS</b>, la chaîne de facturation électronique, en B2B et B2C. »</li>
+      <li>« Je rédigeais les cas de test et les <b>cahiers de recette sous Xray</b>, à partir des user stories, et je pilotais les campagnes jusqu'au rejet ou à la validation. »</li>
+      <li>« Ma valeur ajoutée, c'étaient les <b>contrôles SQL</b> sur la reprise de données : volumétrie, doublons, sommes TTC et TVA — et la vérification que chaque donnée venait de la bonne source. »</li>
+      <li>« J'utilise l'<b>IA</b> pour le brouillon de cas de test, la reformulation Gherkin et les requêtes de contrôle — jamais pour le jugement, et jamais avec des données clients. »</li>
+    </ul>
+    <div class="keys"><b>mots-clés</b> ARGOS · Xray · SQL Oracle · bonne source · IA relue</div>
+    <div class="trapx">Piège : le SQL n'est pas un détail, c'est ce qui te distingue d'un testeur d'écran. Garde la phrase « la bonne source ».</div>
+  </div>
+
+  <div class="pc">
+    <div class="pc-top"><h3>04 · La méthode — tester une US d'épargne</h3><span class="dur">60 s</span></div>
+    <div class="when">Sur toute mise en situation : « comment testeriez-vous… ? » — c'est le squelette de ta réponse.</div>
+    <ul>
+      <li>« Pour une US d'épargne, je commence par la <b>règle écrite</b> : plafond, minimum, unicité, date de valeur. C'est elle qui donne les cas, pas l'écran. »</li>
+      <li>« J'écris d'abord le <b>chemin nominal en Gherkin</b>, puis les <b>bornes</b> : 9,99 €, 10 €, 22 949 €, 22 950 €, 22 951 €. »</li>
+      <li>« Ensuite les <b>états</b> : en attente, exécuté, rejeté, clôturé — et les transitions interdites. »</li>
+      <li>« Et je vérifie à trois niveaux : l'<b>écran</b>, la réponse d'<b>API</b>, et la ligne en <b>base</b> en SQL. »</li>
+      <li>« Pour finir, la non-régression des écrans touchés et le cas de la double soumission : un seul débit. »</li>
+    </ul>
+    <div class="keys"><b>mots-clés</b> règle · Gherkin · bornes · états · écran/API/SQL</div>
+    <div class="trapx">Piège : ne commence pas par « je clique sur… ». Commence par la règle — c'est ce qu'ils écoutent.</div>
+  </div>
+
+  <div class="pc" style="margin-bottom:0">
+    <div class="pc-top"><h3>05 · Pourquoi BforBank — la clôture</h3><span class="dur">45 s</span></div>
+    <div class="when">Quand ils demandent tes motivations, ou en conclusion si tu prends la main.</div>
+    <ul>
+      <li>« Trois raisons. <b>Le métier</b> : l'épargne réglementée a des règles simples à énoncer et exigeantes à tester — plafond, unicité, quinzaine, clôture. »</li>
+      <li>« <b>L'équipe</b> : une squad où le QA fait les 3 Amigos, porte les scénarios de bout en bout et défend le Go/NoGo. C'est ma façon de travailler depuis Accor et BRED. »</li>
+      <li>« <b>La méthode</b> : l'outillage, la communauté QA et l'IA — j'ai déjà structuré une pratique QA chez Oodrive, et je peux recommencer ici. »</li>
+      <li>« <b>Quelles sont les prochaines étapes ?</b> »</li>
+    </ul>
+    <div class="keys"><b>mots-clés</b> métier · squad · méthode · question</div>
+    <div class="trapx">Piège : ne termine pas sur « voilà ». Termine par la question : c'est toi qui gardes la main.</div>
+  </div>
+</section>
+<section class="sheet" id="s6">
+  <div class="zone">
+    <div class="z1">Mémo express · 60 secondes de relecture avant d'entrer</div>
+    <h2>Le déroulé en un regard</h2>
+    <div class="z2">Relis la colonne du milieu seulement. La colonne de droite, c'est la phrase que tu dis en regardant ton interlocuteur.</div>
+  </div>
+
+  <div class="memo">
+    <div class="row"><span class="tm">0:00</span><span class="nm">1 · Tour de table</span><span>20 s : 20 ans en IT, 15 en tests · Profil Technology · Oodrive · Accor · BRED</span><span class="lk">« Je vous laisse présenter le besoin. »</span></div>
+    <div class="row"><span class="tm">0:20</span><span class="nm">2 · Le client</span><span>Tu notes : squad (PO, BA, devs, QA, SM), produits, outils, priorités 6–12 mois</span><span class="lk">« C'est exactement ce qu'on avait chez Accor… »</span></div>
+    <div class="row"><span class="tm">3:00</span><span class="nm">3 · Tes questions</span><span>Les 6 questions du déroulé — 4 à 6 posées, 2 gardées pour la fin</span><span class="lk">« Comment se passe la coordination avec les squads back ? »</span></div>
+    <div class="row"><span class="tm">6:30</span><span class="nm">4.a · Intro</span><span>Trois époques : Profil 2007–2016 → Oodrive, Vinci, Visiodent 2016–2019 → Accor 2019–2022 → BRED 2023–2026 → freelance</span><span class="lk">« Je commence par la plus proche : Accor. »</span></div>
+    <div class="row"><span class="tm">7:30</span><span class="nm">4.b · Accor</span><span>Mobile QA Lead · 4 devs, 1 PO, 1 SM, 1 QA (moi) · 100+ pays · E2E Gherkin · paiement multi-devises · Charles Proxy · TestFlight · BrowserStack · Jira/Xray · Go/NoGo</span><span class="lk">« Vous avez dit 3 Amigos : c'est ce que je faisais chez Accor. »</span></div>
+    <div class="row"><span class="tm">12:30</span><span class="nm">4.b · BRED</span><span>ARGOS facturation électronique · B2B/B2C · Xray · SQL Oracle reprise de données · IA : brouillons, Gherkin, requêtes — relus, jamais de données clients</span><span class="lk">« Des questions avant que je passe à Oodrive ? »</span></div>
+    <div class="row"><span class="tm">17:30</span><span class="nm">4.b · Oodrive</span><span>Cloud souverain · 3 produits · référentiel QA structuré de zéro · Nutanix, 4 navigateurs · Ranorex</span><span class="lk">« Et avant ? » : Visiodent, Vinci, Profil — 30 s chacun.</span></div>
+    <div class="row"><span class="tm">20:00</span><span class="nm">5 · Q / R</span><span>Réponse en deux temps : la phrase directe, puis l'exemple vécu. Une idée par réponse, 2 min max.</span><span class="lk">« Je peux détailler si vous voulez. »</span></div>
+    <div class="row"><span class="tm">fin</span><span class="nm">6 · Conclusion</span><span>Trois raisons : le métier de l'épargne · la squad (3 Amigos, E2E, Go/NoGo) · la méthode, l'outillage et l'IA</span><span class="lk">« Quelles sont les prochaines étapes ? »</span></div>
+  </div>
+
+  <div class="ch"><div><h2>Les 6 mnémotechniques pour tenir sans notes</h2><span class="chsub">mécaniques, pas magiques — si tu perds le fil, tu regardes ta main</span></div><div class="t">à relire</div></div>
+  <div class="two">
+    <div class="mn nb"><b class="t">LE PLAN EN 7 BLOCS — S.E.T.C.O.F.R.</b><span><span class="k">Secteur · Équipe · Tâches · Cérémonies · Outils · Fonctionnalité · Réussite</span><br>Les 7 points que la fiche demande, dans cet ordre : ne permute pas. Déroule-les comme une liste, tu ne peux plus te perdre dans une mission.</span></div>
+    <div class="mn nb"><b class="t">UNE HISTOIRE EN 3 PHRASES — P.A.R.</b><span><span class="k">Problème · Action · Résultat</span><br>Pour ton rôle dans les 3 Amigos et pour chacune de tes deux réussites. Trois phrases, pas une de plus.</span></div>
+    <div class="mn nb"><b class="t">LA PHRASE DÉCLIC — V.M.D. « Vous m'avez dit… »</b><span>À chaque fin de mission : « Vous avez dit que le QA écrit les cahiers de recette dès la conception — c'est exactement ce que je faisais chez Accor. » Sans cette phrase, ton expérience est un récit ; avec, c'est une réponse.</span></div>
+    <div class="mn nb"><b class="t">« JE », PAS « ON »</b><span>Le « on » efface ta contribution. Test : reprends la phrase et demande-toi « qui, exactement ? » Réponse : moi. Donc « j'ai écrit les cas, je qualifiais l'anomalie ».</span></div>
+    <div class="mn nb"><b class="t">LE SILENCE DE 3 SECONDES</b><span>Fin de mission : tu te tais, puis « est-ce que vous avez des questions avant que je passe à la suivante ? ». Le « euh » est le seul mot qui ne travaille pas pour toi.</span></div>
+    <div class="mn nb"><b class="t">LES CHIFFRES QUI TOMBENT JUSTE</b><span><span class="k">20 ans IT · 15 ans tests · 100+ pays · 3 ans 4 mois Accor · 3 ans BRED · 22 950 / 12 000 / 10 000 € · 10 € · 1,7 / 2,5 / 3,5 % · 24 quinzaines</span><br>Chaque chiffre est une accroche. Un chiffre, puis un fait derrière.</span></div>
+  </div>
+
+  <div class="ch"><div><h2>Les 3 coupe-circuits si tu dépasses</h2><span class="chsub">tu vérifies à ces trois bornes, pas en continu</span></div><div class="t">chrono</div></div>
+  <div class="blk">
+    <ul>
+      <li><b>À 12:30, tu dois commencer BRED</b> : sinon, coupe le bloc 5 d'Accor (outils) et la fin des cas d'erreur du multi-devises.</li>
+      <li><b>À 17:30, tu dois avoir fini BRED</b> : sinon, l'IA en deux phrases — « brouillons de cas et requêtes de contrôle, jamais de données clients ».</li>
+      <li><b>À 19:30, tu annonces la conclusion</b> : sinon, Oodrive en 30 secondes dans l'intro — tu as déjà cité le cloud souverain au tour de table.</li>
+    </ul>
+  </div>
+</section>
+<section class="sheet" id="s7">
+  <div class="zone">
+    <div class="z1">Fiche technique · la demande explicite du client : avec qui, sur quoi</div>
+    <h2>Équipes, environnements, fonctionnalités</h2>
+    <div class="z2">Six missions, une ligne chacune. Le client a demandé l'équipe et les outils avant le produit : donne-les en deux phrases, sans raconter le produit.</div>
+  </div>
+
+  <table class="kv">
+    <thead><tr><th>Mission</th><th>Équipe</th><th>Outils et environnement</th></tr></thead>
+    <tbody>
+      <tr><td>ACCOR</td><td>4 développeurs · 1 PO · 1 Scrum Master · 1 QA (moi)</td><td>iOS / Android · Jira, Xray, Confluence · Charles Proxy · Postman · TestFlight · Crashlytics · BrowserStack · Appium · Gherkin</td></tr>
+      <tr><td>OODRIVE</td><td>1 manager technique · 2 dev iOS et Mac · 1 dev C++ (WebSynchro, PostFiles) · 2 dev Android · BoardNox : 3 back, 2 front</td><td>Jira, Zephyr · Ranorex · Nutanix, VMware · Windows / macOS · Chrome, Firefox, Edge, Safari · Outlook</td></tr>
+      <tr><td>PROFIL TECHNOLOGY</td><td>2 chefs techniques · 2 dev C++ · 2 chercheurs IA · 1 dev Apple</td><td>TestLink · Flyspray, BugProfiler · VMware, VirtualBox · ferme de 20 machines · Windows / macOS / Linux · Android / iOS</td></tr>
+      <tr><td>VINCI</td><td>1 QA manager · 2 QA · équipe métier</td><td>Redmine · TestRail · SAP BPC · SAP HANA</td></tr>
+      <tr><td>VISIODENT</td><td>3 dev back · 1 dev front · 1 UX · techniciens · directeur technique · 2 QA encadrés</td><td>Jira, Xray · Dynatrace · CloudNetCare · terminaux Carte Vitale, devices dentaires</td></tr>
+      <tr><td>BRED</td><td>1 dev SQL · 1 dev Cobol · 2 Business Analysts · 1 directeur technique · comptabilité (métier séparé)</td><td>Jira, Xray · SQL Oracle · Cobol, Mainframe · Corcentric · ServiceNow · Confluence</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">Vinci, Visiodent et Profil Technology ne se développent pas à l'oral — si on te les demande : l'équipe, l'outil, un fait. Trente secondes, pas deux minutes.</p>
+
+  <div class="ch"><div><h2>La fonctionnalité à fond — la réponse en 30 secondes</h2><span class="chsub">cas passants, cas d'erreur, ce que tu vérifiais et comment</span></div><div class="t">4.b</div></div>
+  <div class="two">
+    <div class="blk nb">
+      <h3><i>1</i>Accor — le paiement multi-devises</h3>
+      <p><b>Ce que je vérifie</b> : devise de l'hôtel vs devise de paiement, taux affiché et sa date, montant converti, arrondi (2 décimales ; le yen n'en a pas), format selon la locale, libellé et conditions du taux.</p>
+      <p><b>Passants</b> : hôtel en France payé en euros · hôtel à l'étranger payé en devise locale · payé dans une autre devise · carte internationale · changement de devise avant paiement.</p>
+      <p><b>Erreurs</b> : taux expiré, devise non supportée, carte refusée, échec 3DS, timeout, perte de réseau en plein paiement, double clic (une seule réservation, un seul débit), retour arrière puis reprise.</p>
+      <p><b>Mobile</b> : push (app ouverte, en arrière-plan, fermée), lien profond, reprise après fermeture forcée, Wi-Fi → 4G en pleine opération. Sous Charles : HTTP, montant, devise, clé d'idempotence, rien en clair — recoupé avec Crashlytics.</p>
+    </div>
+    <div class="blk nb">
+      <h3><i>2</i>BRED — les contrôles SQL de reprise de données</h3>
+      <p><b>Volumétrie</b> : même nombre d'enregistrements source / cible, par périmètre et par date.</p>
+      <p><b>Intégrité</b> : clés uniques, pas de doublons, intégrité référentielle, valeurs obligatoires non nulles.</p>
+      <p><b>Montants</b> : sommes TTC / HT / TVA identiques avant et après, arrondis contrôlés.</p>
+      <p><b>Bonne source</b> : jointure ancienne / nouvelle base — chaque donnée vient de la bonne table, pas d'une table voisine.</p>
+      <p><b>Formats</b> : dates, codes motif, longueurs, référentiels. Requêtes rejouées à chaque vague, résultats conservés comme preuves.</p>
+      <h3 style="margin-top:2.2mm"><i>3</i>Profil — la détection d'images (IA précoce, 2011–2016)</h3>
+      <p>Une brique qui n'était pas déterministe : je testais des <b>propriétés</b> (faux positifs, faux négatifs, jeu de référence) plus qu'une règle. Ton meilleur exemple si on te demande « avez-vous déjà testé une fonctionnalité d'IA ? ».</p>
+    </div>
+  </div>
+</section>
+<section class="sheet" id="s8">
+  <div class="zone">
+    <div class="z1">Le métier · l'essentiel pour demain</div>
+    <h2>Épargne &amp; BforBank</h2>
+    <div class="z2">Chiffres vérifiés au 19 décembre 2026 (sources officielles). Trois notions de règles pendant l'entretien : plafond, minimum, quinzaine.</div>
+  </div>
+
+  <table class="kv tight">
+    <thead><tr><th>Produit</th><th>Taux</th><th>Plafond</th><th>À retenir</th></tr></thead>
+    <tbody>
+      <tr><td>Livret A</td><td class="m">1,7 % net</td><td>22 950 €</td><td>Un seul par personne (contrôle fiscal à l'ouverture) · versements et retraits libres · exonéré · chez BforBank : virement uniquement, 10 € minimum par opération, solde ≥ 10 €</td></tr>
+      <tr><td>LDDS</td><td class="m">1,7 % net</td><td>12 000 €</td><td>Mêmes règles que le Livret A · un seul par personne · finance les PME et la transition écologique</td></tr>
+      <tr><td>LEP</td><td class="m">2,5 % net</td><td>10 000 €</td><td>Sous condition de revenus : RFR ≤ 23 028 € pour 1 part (métropole, barème 2026), + 6 149 € par demi-part</td></tr>
+      <tr><td>Livret Bfor+ (CSL)</td><td class="m">3,5 % brut, 12 mois</td><td>Pas de plafond réglementaire</td><td>Offre jusqu'au 3 déc. 2026 · dépôt initial ≥ 10 € · soumis aux prélèvements sociaux (PFU 30 %)</td></tr>
+      <tr><td>Assurance-vie BforLife</td><td class="m">3,26 % net (2025)</td><td>Pas de plafond de versement</td><td>Multisupport · avantageuse après 8 ans (abattement 4 600 € / 9 200 €)</td></tr>
+      <tr><td>PEA / PEA-PME</td><td>—</td><td>150 000 € / 225 000 € cumulés</td><td>Actions et ETF européens · avantage fiscal après 5 ans</td></tr>
+      <tr><td>Compte-titres</td><td>—</td><td>Aucun</td><td>Plus de 6 500 actions chez BforBank · PFU 30 % (12,8 % IR + 17,2 % PS)</td></tr>
+      <tr><td>CEL / PEL</td><td class="m">1,0 % net / fixé</td><td>15 300 € / 61 200 €</td><td>Épargne logement — CEL fiscalisé, PEL à taux garanti à l'ouverture</td></tr>
+      <tr><td>Livret Jeune</td><td>≥ Livret A</td><td>1 600 €</td><td>12–25 ans, un seul par personne</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ch"><div><h2>Les 10 règles d'épargne à citer — et ce que tu testes autour</h2><span class="chsub">la règle, puis la borne : c'est la phrase qui fait une réponse de QA</span></div><div class="t">métier</div></div>
+  <div class="two">
+    <div class="blk nb"><h3><i>1</i>Plafond de versements, hors intérêts</h3><p>Livret A 22 950 €, LDDS 12 000 €, LEP 10 000 €. Les intérêts capitalisés peuvent faire dépasser le plafond : on teste le plafond de <b>versements</b>, pas le solde. <b>Bornes</b> : 22 949 € · 22 950 € · 22 951 €.</p></div>
+    <div class="blk nb"><h3><i>2</i>Minimum et solde plancher — BforBank</h3><p>Chaque versement ou retrait ≥ 10 €, solde du livret ≥ 10 €, virement uniquement (ni chèque ni espèces). <b>Bornes</b> : 10 € tout juste, 9,99 €, retrait laissant 10 € ou 9,99 €.</p></div>
+    <div class="blk nb"><h3><i>3</i>Unicité du livret</h3><p>Un seul Livret A et un seul LDDS par personne ; la banque interroge l'administration fiscale à l'ouverture. Un LEP par personne, sous condition de RFR. <b>Test</b> : deuxième demande sur le même profil → refus et message explicite.</p></div>
+    <div class="blk nb"><h3><i>4</i>Compte joint</h3><p>Un livret joint a deux titulaires : le plafond s'apprécie par personne. <b>Cas à challenger</b> : un titulaire déjà au plafond sur son livret individuel → vérifier la règle écrite avant de conclure.</p></div>
+    <div class="blk nb"><h3><i>5</i>Quinzaine d'intérêts</h3><p>Versement du 1er au 15 → intérêts le 16 ; du 16 à la fin du mois → le 1er du mois suivant. Un retrait cesse d'être rémunéré dès la fin de la quinzaine précédente. <b>Test</b> : versements au 15, 16, 1er, 31 ; retrait en cours de quinzaine.</p></div>
+    <div class="blk nb"><h3><i>6</i>Dates, arrondis, devises</h3><p>Intérêts calculés par quinzaine (24 par an : montant × taux × quinzaines / 24), ajoutés au 31 décembre ou à la clôture. Montants en euros, 2 décimales, arrondi au centime. <b>Test</b> : cohérence solde affiché / calculé.</p></div>
+    <div class="blk nb"><h3><i>7</i>Virements et comptes</h3><p>Versements et retraits par virement depuis ou vers un compte de dépôt du <b>même titulaire</b>. Vérifier IBAN (clé de contrôle), BIC, bénéficiaires, délais, virements programmés. <b>Test</b> : compte d'un tiers, IBAN invalide, montant nul ou négatif, virement annulé.</p></div>
+    <div class="blk nb"><h3><i>8</i>Clôture du livret</h3><p>Solde versé vers le compte de dépôt, intérêts arrêtés à la date de clôture, délai de traitement, possibilité de réouverture, état de l'écran après clôture. <b>Test</b> : clôture avec solde non nul, livret vide, double clic sur « Confirmer ».</p></div>
+    <div class="blk nb"><h3><i>9</i>Fiscalité et IFU</h3><p>Livret A / LDDS / LEP exonérés. Livret Bfor+ (CSL) : prélèvements sociaux, PFU 30 %. L'IFU arrive en février : signaler en cas d'erreur. <b>Test</b> : net créditeur affiché après intérêts.</p></div>
+    <div class="blk nb"><h3><i>10</i>Sécurité, parcours et cohérence</h3><p>Authentification forte (DSP2), session expirée, signature électronique à la souscription, pièces justificatives ; jamais de données client réelles dans les jeux de test. <b>Et la signature de QA</b> : le même fait contrôlé à l'écran, dans la réponse d'API et dans la ligne en base (SQL).</p></div>
+  </div>
+
+  <div class="blk">
+    <h3><i>·</i>BforBank en trois phrases</h3>
+    <p>Banque en ligne du <b>groupe Crédit Agricole</b>, créée en <b>2009</b> ; gamme épargne complète : Livret A, LDDS, Livret Bfor+, assurance-vie BforLife, PEA, PEA-PME, compte-titres ; dépôts garantis 100 000 € par client et par banque (FGDR). La mission : squad <b>Front Épargne</b>, dans la <b>tribe Épargne &amp; Investissements</b>, sous l'égide de l'équipe <b>Test Engineering</b>.</p>
+  </div>
+  <div class="quote">
+    <b>Et si on te demande : « comment testeriez-vous la souscription d'un Livret A ? »</b>
+    <p style="margin:.5mm 0 0">« Je partirais de la règle, pas de l'écran : chemin nominal de bout en bout, puis unicité du livret, plafond de 22 950 €, minimum de 10 €, authentification forte, dépôt des pièces — et l'état final côté back. Bornes : 9,99 €, 10 €, 22 949 €, 22 950 €, 22 951 €. Et je vérifie à trois niveaux : l'écran, la réponse d'API, la ligne en base. » Variantes : le versement (1–15 → 16 ; 16–31 → 1er, idempotence, date de valeur), la clôture (zéro opération après), les intérêts (× taux × quinzaines / 24).</p>
+  </div>
+</section>
+<section class="sheet" id="s9">
+  <div class="zone">
+    <div class="z1">Questions / réponses · étape 5 · 1/2</div>
+    <h2>Répondez court, donnez un exemple</h2>
+    <div class="z2">La phrase directe (10–15 s), puis l'exemple vécu (30–45 s) · une idée par réponse · jamais plus de deux minutes. Les 34 réponses tiennent en trois phrases chacune.</div>
+  </div>
+  <div class="qwrap">
+<div class="qgrp"><div class="gh"><b>TESTS MOBILES</b><span>Tests mobiles — déjà posées chez BforBank</span></div><ul class="qlist2"><li><span class="qq">Comment testes-tu une app native : émulateurs, appareils physiques ou BrowserStack ? Quelles différences entre iOS et Android ?</span><span class="aa">« Les trois, mais chacun pour une raison précise : les appareils physiques pour le matériel et le réseau réel, BrowserStack pour la couverture des modèles et versions d'OS, les émulateurs pour la mise au point. »</span></li>
+<li><span class="qq">Comment testes-tu l'installation, les mises à jour, les notifications push et les connexions dégradées ?</span><span class="aa">« Pour chacun : le chemin nominal, les cas limites et l'état de l'appareil. Une push ne se teste pas seulement app ouverte ; une mise à jour ne se teste pas seulement en installation propre. »</span></li>
+<li><span class="qq">Comment vérifies-tu les échanges réseau d'une app mobile ? Utilises-tu Charles Proxy ?</span><span class="aa">« Oui : sous Charles Proxy je lis la requête et la réponse — endpoint, en-têtes, payload, code HTTP — ce qui me permet de dire si le défaut est côté app, côté API ou côté données. »</span></li>
+<li><span class="qq">Comment déroules-tu un scénario end to end mobile ?</span><span class="aa">« Du lancement de l'app à l'écran de confirmation, en traversant les écrans, les API et les transitions d'état — puis je rejoue le même scénario dans les conditions dégradées. »</span></li></ul></div>
+<div class="qgrp"><div class="gh"><b>RECETTE, MÉTHODE, OUTILS</b><span>Recette et méthodologie — déjà posées</span></div><ul class="qlist2"><li><span class="qq">Quel est ton rôle dans les 3 Amigos ? Rédiges-tu toi-même des tests d'acceptation en Gherkin ? Peux-tu donner un exemple ?</span><span class="aa">« Dans les 3 Amigos, je suis celui qui pose la question gênante avant que le code n'existe : qu'est-ce qui se passe si… ? Et oui, je rédige les scénarios Gherkin moi-même. »</span></li>
+<li><span class="qq">Raconte un cas où tu as challengé le PO ou le PM sur une user story.</span><span class="aa">« Je le fais quand la US est ambiguë sur une règle de gestion ou quand elle oublie un cas limite qui aurait coûté cher après la mise en production. »</span></li>
+<li><span class="qq">Comment construis-tu une stratégie de test et valides-tu une évolution ? Comment relies-tu les cas de test aux user stories ? Connais-tu Squash ?</span><span class="aa">« Je pars du risque : ce qui peut casser et ce que ça coûterait. Je décline ensuite en plan de test, cas de test rattachés aux US, campagnes, et critères d'entrée et de sortie. »</span></li>
+<li><span class="qq">Connais-tu Squash ?</span><span class="aa">« Je ne l'ai pas utilisé. Je connais Xray, Zephyr, TestRail et TestLink — c'est la même logique : exigence, cas de test, campagne, exécution, anomalie. Je le prends en main rapidement. »</span></li>
+<li><span class="qq">Comment organises-tu une campagne de tests, choisis-tu quoi automatiser et maintiens-tu ton référentiel de non-régression ? Certaines équipes font surtout du manuel : montre que tu es à l'aise sur cette partie.</span><span class="aa">« Une campagne, c'est un périmètre, un ordre et des critères de sortie. Je commence par le risque et par ce qui est nouveau, puis je rejoue la non-régression des zones touchées. »</span></li>
+<li><span class="qq">Comment prépares-tu tes jeux de données ?</span><span class="aa">« Je pars des règles métier : chaque jeu de données doit représenter un cas de gestion réel — un plafond, un arrondi, un cas limite — pas un compte de test générique. »</span></li>
+<li><span class="qq">Que mets-tu dans un procès-verbal de recette ?</span><span class="aa">« Le PV dit ce qui a été testé, ce qui a échoué, ce qui reste ouvert et qui décide : c'est la pièce qui fige le résultat et protège tout le monde. »</span></li>
+<li><span class="qq">Comment se passait une mise en production, de la préparation au go/no-go ?</span><span class="aa">« Le go/no-go est un point formel, appuyé sur des critères décidés à l'avance — pas sur une impression de fin de sprint. »</span></li>
+<li><span class="qq">Es-tu certifié ISTQB ? Quelles techniques de test utilises-tu au quotidien ?</span><span class="aa">« J'ai suivi la formation ISTQB Foundation Level en 2015 chez Learning Tree — c'est une attestation de formation, pas la certification. Les techniques, je les utilise tous les jours. »</span></li></ul></div>
+<div class="qgrp"><div class="gh"><b>ANOMALIES, API, DONNÉES</b><span>Anomalies, API et données — déjà posées</span></div><ul class="qlist2"><li><span class="qq">Avant d'ouvrir une anomalie, comment écartes-tu un problème de données, d'environnement ou de spécification ?</span><span class="aa">« Je reproduis d'abord deux fois. Ensuite je pose trois questions : est-ce que mes données sont bonnes, est-ce que l'environnement est sain, est-ce que la règle attendue est bien écrite ? »</span></li>
+<li><span class="qq">Comment rédiges-tu une anomalie ? Que mets-tu dedans et comment choisis-tu sa criticité ?</span><span class="aa">« Titre actionnable, étapes précises, résultat attendu, résultat obtenu, preuves : un développeur doit pouvoir la reproduire sans me demander un mot de plus. »</span></li>
+<li><span class="qq">Comment testes-tu une API avec Postman ou Swagger ? Comment prépares-tu tes jeux de données ?</span><span class="aa">« Je lis le contrat d'abord — Swagger ou documentation — puis je rejoue les requêtes dans Postman : cas passant, cas d'erreur, contrôles des codes HTTP et des champs de la réponse. »</span></li>
+<li><span class="qq">As-tu déjà utilisé des mocks pour tester un écran ?</span><span class="aa">« Pas avec WireMock. Ce que j'ai utilisé, c'est la simulation au niveau de l'appel : réponse d'API surchargée sous Charles Proxy (Map Local), et jeux de données préparés via Postman. »</span></li>
+<li><span class="qq">Comment utilises-tu SQL dans tes tests ?</span><span class="aa">« SQL, c'est ce qui me permet de vérifier que le front dit vrai : le solde affiché, l'écriture créée ou la reprise de données, je les contrôle dans la base. »</span></li>
+<li><span class="qq">Jusqu'où vont tes vérifications : front, API, base de données, Kafka ?</span><span class="aa">« Front, API et base SQL : oui, en profondeur, et je recoupe les trois. Kafka : je ne l'ai pas pratiqué en mission, je connais les principes et je sais ce que je vérifierais. »</span></li></ul></div>
+  </div>
+</section>
+<section class="sheet" id="s10">
+  <div class="zone">
+    <div class="z1">Questions / réponses · étape 5 · 2/2</div>
+    <h2>IA, mises en situation, posture</h2>
+    <div class="z2">Sur les mises en situation d'épargne, commence par la règle — pas par « je clique sur… » (bloc par cœur 04, page 5).</div>
+  </div>
+  <div class="qwrap">
+<div class="qgrp"><div class="gh"><b>IA, ÉQUIPE, MÉTIER</b><span>IA, équipe et métier — déjà posées</span></div><ul class="qlist2"><li><span class="qq">Comment utilises-tu l'IA dans tes tests et comment vérifies-tu ce qu'elle produit ? As-tu déjà fait évoluer les pratiques ou partagé tes méthodes avec l'équipe ?</span><span class="aa">« L'IA me fait gagner du temps sur la conception et la rédaction — jamais sur le jugement. Tout ce qu'elle produit passe par ma relecture contre la spécification et par un test réel. »</span></li>
+<li><span class="qq">As-tu déjà testé une fonctionnalité qui utilise l'IA ? Comment testerais-tu une fonctionnalité d'IA chez nous ?</span><span class="aa">« Oui, une brique de détection d'images chez Profil Technology, à une époque où on ne parlait pas encore d'IA générative. Et je sais ce qui change : on ne teste plus une règle déterministe, on teste un comportement probabiliste. »</span></li>
+<li><span class="qq">Que connais-tu des produits d'épargne : Livret A, LDDS, plafonds, versements ? Comment abordes-tu le métier bancaire ? Utilises-tu une banque en ligne ou BforBank ?</span><span class="aa">« Je connais les règles de l'épargne réglementée : Livret A plafonné à 22 950 €, LDDS à 12 000 €, LEP à 10 000 €, taux fixés par l'État — 1,7 % pour le Livret A et le LDDS depuis août 2026, 2,5 % pour le LEP. Et j'aborde la banque par ses règles : contrôle, traçabilité, conformité. »</span></li>
+<li><span class="qq">Comment testerais-tu un parcours d'épargne chez BforBank — par exemple la souscription ou le versement sur un Livret A ?</span><span class="aa">« Je testerais le chemin nominal, puis toutes les règles de gestion qui le bordent : plafond, montant minimum, unicité du livret, délai, clôture. Et je vérifierais chaque étape côté front, côté API et en base. »</span></li>
+<li><span class="qq">Pourquoi BforBank ? Pourquoi ce poste de QA Agile Front Épargne ?</span><span class="aa">« Trois choses : le métier de l'épargne, avec des règles concrètes et vérifiables ; une squad produit où le QA porte les E2E et participe aux 3 Amigos ; et une attente sur la méthode et l'IA, qui est exactement ce que je fais depuis trois ans. »</span></li>
+<li><span class="qq">Qu'est-ce que tu ferais dans tes 30 premiers jours ?</span><span class="aa">« D'abord comprendre le produit et les règles, puis prendre en main l'outillage, et être autonome sur les cas de test et les campagnes dès les premières semaines. »</span></li></ul></div>
+<div class="qgrp"><div class="gh"><b>MISES EN SITUATION</b><span>Mises en situation — questions probables</span></div><ul class="qlist2"><li><span class="qq">Comment testeriez-vous la souscription à un Livret A chez BforBank ?</span><span class="aa">« Je testerais le parcours nominal de bout en bout, puis chaque règle qui l'entoure : unicité du livret, plafond, minimum de 10 €, authentification forte — et l'état final côté back. »</span></li>
+<li><span class="qq">Comment testeriez-vous un versement, ponctuel ou programmé, d'un compte courant vers un Livret A ?</span><span class="aa">« Le cœur, c'est le montant et les bornes : minimum, plafond restant, solde plancher, date de valeur — puis l'idempotence et la trace de l'opération des deux côtés. »</span></li>
+<li><span class="qq">Comment testeriez-vous la clôture d'un livret d'épargne ?</span><span class="aa">« Un parcours court avec beaucoup de conséquences : le solde est versé, les intérêts s'arrêtent à la date, le livret sort du patrimoine — et rien ne doit rester accessible après. »</span></li>
+<li><span class="qq">Comment vérifieriez-vous le calcul des intérêts d'un livret (règle des quinzaines) ?</span><span class="aa">« Je partirais des règles écrites, je calculerais l'attendu à la main sur des cas limites de dates, puis je comparerais avec le résultat du batch et l'affichage de l'application. »</span></li>
+<li><span class="qq">Comment testeriez-vous une migration de données de livrets d'un ancien système vers un nouveau ?</span><span class="aa">« Comme chez BRED : comparer source et cible sur la volumétrie, les montants, les clés et les dates, puis vérifier que chaque donnée vient de la bonne source. »</span></li></ul></div>
+<div class="qgrp"><div class="gh"><b>CARRIÈRE, POSTURE</b><span>Motivation et posture — questions probables</span></div><ul class="qlist2"><li><span class="qq">Pourquoi vous plutôt qu'un autre candidat ?</span><span class="aa">« Parce que je réunis les trois briques du poste — la banque, le mobile et l'API, l'IA — et que je les ai pratiquées, pas seulement lues. »</span></li>
+<li><span class="qq">Quelles sont vos prétentions tarifaires, votre TJM ?</span><span class="aa">« Le tarif a déjà été discuté en amont avec mon agent ; je peux vous transmettre les conditions précises par écrit dès aujourd'hui. Je suis disponible immédiatement. »</span></li>
+<li><span class="qq">Comment travaillez-vous à distance ? Ce poste prévoit 2 jours de télétravail maximum, à Paris La Défense le reste du temps.</span><span class="aa">« J'ai travaillé en hybride chez Accor et BRED : à distance, la règle est simple — je rends mon avancement visible et je ne bloque personne. »</span></li>
+<li><span class="qq">Comment intégrez-vous la protection des données personnelles dans vos tests ?</span><span class="aa">« Je ne mets jamais de données réelles dans mes jeux de test, je vérifie ce que l'API renvoie, et je signale toute fuite ou exposition de données comme une anomalie majeure. »</span></li></ul></div>
+  </div>
+</section>
+<section class="sheet" id="s11">
+  <div class="zone">
+    <div class="z1">À garder en tête · zone coaching</div>
+    <h2>Pièges et questions à poser</h2>
+    <div class="z2">Ce qui te coûte l'entretien, ce qui te fait gagner — et les questions qui montrent que tu as compris son produit.</div>
+  </div>
+
+  <div class="ch"><div><h2>Les 10 pièges — et la réponse qui te sauve</h2><span class="chsub">un aveu calibré vaut mieux qu'une promesse démasquée dans la minute</span></div><div class="t">pièges</div></div>
+  <div class="two">
+<div class="trapc"><b>Bluffer sur Squash.</b><span>La réponse honnête — « non pratiqué, même logique que Xray, apprentissage rapide » — vaut mieux qu'une réponse prise en défaut sur le vocabulaire.</span></div><div class="trapc"><b>Bluffer sur Kafka ou SoapUI.</b><span>Dis ce qui s'en rapproche, ce que tu ferais pour les tester, et comment tu apprendrais.</span></div><div class="trapc"><b>Dire « je certifie ISTQB ».</b><span>C'est une formation (Learning Tree, 2015), pas une certification : dis-le exactement.</span></div><div class="trapc"><b>Les réponses générales.</b><span>« Je suis rigoureux » ne vaut rien. « Voici un exemple où j'ai… » vaut tout.</span></div><div class="trapc"><b>Parler plus de 2 minutes sur une question simple.</b><span>Le client décroche. Réponds, donne l'exemple, arrête-toi et propose : « Je peux détailler si vous voulez. »</span></div><div class="trapc"><b>Ne parler que du front.</b><span>Chaque fois que c'est possible, glisse le SQL, l'API ou la base — la cohérence front/back est ton avantage.</span></div><div class="trapc"><b>Critiquer un ancien client ou une ancienne équipe.</b><span>Jamais. Si un sujet est sensible, parle de ce que tu as appris.</span></div><div class="trapc"><b>Oublier les règles du métier.</b><span>Plafond, minimum, unicité, quinzaine, clôture : au moins trois de ces notions dans l'entretien.</span></div><div class="trapc"><b>Négocier le TJM en séance.</b><span>« Le tarif est déjà discuté avec mon agent, je vous envoie les conditions. »</span></div><div class="trapc"><b>Ne pas poser de questions.</b><span>Deux questions minimum en conclusion, dont « quelles sont les prochaines étapes ? ».</span></div>
+  </div>
+
+  <div class="ch"><div><h2>Les questions à poser — réserve</h2><span class="chsub">en plus des 6 de la page 1, à piocher selon ce qu'il a déjà dit · ★ = les trois qui font la différence</span></div><div class="t">3 · questions</div></div>
+  <div class="two">
+<div class="agrp"><div class="ah">La squad et l'organisation</div><ul class="alist"><li><b>Comment est composée la squad Front Épargne : PO, BA, développeurs, QA, Scrum Master — et combien de QA ?</b><span>Une squad avec un QA par squad ne se pilote pas comme une tribu avec un « chapter » transverse.</span></li><li><b>Comment se déroulent les 3 Amigos : fréquence, participants, durée, format ?</b><span>Tu sauras si le « shift-left » est réel ou théorique.</span></li><li><b>Qui est décideur sur les critères d'acceptation et la définition de « terminé » (DoD) ?</b><span>Le rôle du QA en dépend directement.</span></li></ul></div><div class="agrp"><div class="ah">Le produit et la roadmap</div><ul class="alist"><li><b>Quels produits et parcours d'épargne sont dans le périmètre : Livret A, LDDS, Livret Bfor+, assurance-vie, PEA ?</b><span>Le vocabulaire de l'entretien se choisit en fonction de la réponse.</span></li><li><b>Quelles sont les priorités des six à douze prochains mois — refonte, nouveaux parcours, conformité, migration ?</b><span>Tu peux te projeter et montrer que tu as compris le contexte.</span></li><li><b>Quelle est la part de contours front / back dans la squad : les souscriptions et versements sont-ils entièrement chez vous ?</b><span>Délimite l'étendue de la recette et les dépendances.</span></li></ul></div><div class="agrp"><div class="ah">Les tests et l'outillage</div><ul class="alist"><li><b>Quelle est la part de tests manuels et automatisés, et qui porte l'automatisation : la squad ou une équipe dédiée ?</b><span>Tu sauras si on attend de toi que tu automatises ou que tu pilotes.</span></li><li><b>Avec quel outil automatisez-vous, et quel est l'objectif de couverture ?</b><span>Réponse utile pour dire ce que tu connais (Playwright, Appium, Ranorex).</span></li><li><b>Testez-vous sur appareils physiques, sur BrowserStack ou les deux ? Quelles versions d'iOS et d'Android sont supportées ?</b><span>Tu montres que le mobile compterait dans le périmètre.</span></li><li><b>Les API sont-elles documentées sous Swagger / OpenAPI ? Y a-t-il des mocks pour les développements front ?</b><span>Tu places le vocabulaire API au bon niveau.</span></li><li><span class="star">★</span> <b>Que vous manque-t-il le plus aujourd'hui sur le référentiel de non-régression ?</b><span>Tu ouvres la porte à une contribution concrète dès l'arrivée.</span></li></ul></div><div class="agrp"><div class="ah">Coordination et communauté</div><ul class="alist"><li><b>Comment se fait la coordination avec les QA des squads back ?</b><span>Tu montres que tu penses au-delà de ton front.</span></li><li><b>Quel est le rôle du Test Engineering : outillage, méthode, communauté ?</b><span>La fiche mentionne l'équipe Test Engineering — fais-le exister dans la discussion.</span></li><li><span class="star">★</span> <b>Comment fonctionne le chapter QA : rythme, sujets, partage de pratiques ?</b><span>Tu peux proposer ton retour d'expérience IA.</span></li></ul></div><div class="agrp"><div class="ah">Le cadre de la mission</div><ul class="alist"><li><span class="star">★</span> <b>Quel est le déroulé de la mise en production : fréquence, go/no-go, qui signe le PV de recette ?</b><span>Tu montres que tu connais la mécanique et que tu penses aux preuves.</span></li><li><b>Quand souhaitez-vous un démarrage, et quelles sont les prochaines étapes de votre côté ?</b><span>Question de conclusion, toujours en dernier.</span></li></ul></div>
+  </div>
+  <p class="fine">Ce que tu ne poses pas : salaire, TJM, congés, télétravail, « est-ce que je serai encadré ? » — ça se traite avec ton agent, pas avec le client.</p>
+</section>
+<section class="sheet" id="s12">
+  <div class="zone">
+    <div class="z1">Dernière ligne droite · J-1</div>
+    <h2>Le plan des 24 heures</h2>
+    <div class="z2">Demain, tu ne découvres rien : tu relis ce que tu as déjà écrit. Trois points ✎ à écrire ce soir, et le reste est prêt.</div>
+  </div>
+  <div class="plan3">
+    <div class="p"><b>Ce soir <span class="m">20 min</span></b>Écrire les trois <span class="ed">✎</span> : réussite Accor (page 2), réussite BRED et temps gagné IA (page 3). Relire les 5 blocs (page 5) à voix haute, deux fois. Lire les chiffres épargne (page 8).</div>
+    <div class="p"><b>Demain <span class="m">20 min</span></b>Réciter les 5 blocs sans lire. Choisir 4 questions : les 6 de la page 1 + les ★ page 11. Relire la fiche de poste : squad, 3 Amigos, outillage, test engineering.</div>
+    <div class="p"><b>30 min avant <span class="m">10 min</span></b>Relire la page 6 seulement — le mémo express, pas le script. Un verre d'eau. Notes et stylo pour l'étape 2. Trois respirations longues, et tu entres.</div>
+  </div>
+  <div class="ch"><div><h2>Les 5 formules — quand tu ne sais pas, quand c'est vague</h2><span class="chsub">des phrases entières, prêtes à sortir, qui t'achètent du temps et structurent la réponse</span></div><div class="t">secours</div></div>
+  <div class="two">
+<div class="fm"><b>Quand tu ne sais pas</b><span>« Je ne l'ai pas pratiqué, et je préfère le dire. Ce que je connais de proche, c'est … ; ce que je ferais en premier, c'est … ; et je peux être autonome en deux ou trois jours. »</span></div><div class="fm"><b>Quand la question est vague</b><span>« Vous voulez dire sur le parcours de souscription ou sur l'écran de versement ? » — reformuler avant de répondre, c'est déjà la moitié de la réponse.</span></div><div class="fm"><b>Pour structurer n'importe quelle réponse</b><span>« Trois points : d'abord … ; ensuite … ; et enfin … » — puis chaque point avec un fait, pas un adjectif.</span></div><div class="fm"><b>Pour placer ton exemple</b><span>« Un exemple : chez Accor, … » ou « Chez BRED, … » — une réponse sans exemple ne prouve rien.</span></div><div class="fm"><b>Pour reprendre la main</b><span>« Et pour vous, comment ça se passe aujourd'hui sur ce point ? » puis « Quelles sont les prochaines étapes ? »</span></div>
+  </div>
+  <div class="ch"><div><h2>La posture — 6 règles qui font la différence à profil égal</h2><span class="chsub">ça s'entend dans la voix, et ça change la façon dont il te parle</span></div><div class="t">posture</div></div>
+  <div class="two">
+    <div class="posture nb"><b class="t">Tu es consultant, pas candidat</b><span>Tu viens apporter une expertise, et tu évalues aussi le terrain. Cette bascule change la façon dont il te parle.</span></div>
+    <div class="posture nb"><b class="t">Fais le miroir</b><span>Reprends ses mots exacts : « vous avez dit 3 Amigos », « vous avez dit référentiel ». Il reconnaît son sujet, donc il te reconnaît.</span></div>
+    <div class="posture nb"><b class="t">L'objectif n'est pas d'être exhaustif</b><span>Il doit se projeter : toi, dans sa squad, lundi matin. Ce que tu n'as pas dit, il peut le demander — et une question, c'est un bon signe.</span></div>
+    <div class="posture nb"><b class="t">70 / 30</b><span>Il parle 70 % du temps au début, toi 70 % sur ta partie. Si tu occupes tout l'espace au démarrage, tu perds l'information qui te sert.</span></div>
+    <div class="posture nb"><b class="t">Une question difficile ne se répond pas dans la seconde</b><span>« Bonne question, je vous réponds en deux temps. » Ça t'achète trois secondes et ça structure ta réponse.</span></div>
+    <div class="posture nb"><b class="t">Le soir même, trois lignes</b><span>Ce qui a plu, ce qui a coincé, la question à laquelle tu n'as pas répondu. C'est comme ça qu'on progresse entre deux entretiens.</span></div>
+  </div>
+  <div class="check">
+    <div class="t">Avant d'entrer — 60 secondes</div>
+    <span>Un verre d'eau, dix minutes avant — pas pendant</span>
+    <span>Téléphone en silencieux, carnet + stylo</span>
+    <span>Les 4 questions à poser, écrites</span>
+    <span>Page 6 relue (mémo express), pas le script</span>
+    <span>Trois respirations longues, épaules basses</span>
+    <span>Débit baissé de 10 % sur les 30 premières secondes</span>
+  </div>
+  <div class="last">
+    <div class="z1">La seule chose à retenir si tu ne retiens qu'une ligne</div>
+    <p>Quatre secteurs au tour de table, sept blocs par mission (S.E.T.C.O.F.R.), une phrase de lien « vous m'avez dit… » à la fin — et tu te tais.</p>
+  </div>
+  <div class="end">
+    <span><b>Thasin Jahangir</b> — Consultant QA Senior</span>
+    <span class="r">thasin@live.com · 07 69 78 72 13 · entretien BforBank — QA Agile Front Épargne · l'essentiel pour demain</span>
+  </div>
+</section>
+</body>
+</html>

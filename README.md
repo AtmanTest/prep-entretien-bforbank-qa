@@ -27,6 +27,25 @@ La page principale suit **l'ordre exact de la fiche de préparation (Harington �
 
 L'audio n'est plus sur une page séparée : chaque étape du déroulé porte son lecteur (`<audio preload="none">`).
 
+
+## Pitch oral — l'essentiel pour demain (PDF, 12 pages)
+
+`pitch-bforbank-essentiel.pdf` — la synthèse à imprimer ou à garder ouverte la veille et le jour J, calquée sur la mise en page du « Thasin Pitch » du coach (script minuté, zones coaching, mémo express, fiche technique, pièges). Source : `pitch-essentiel.html` (feuilles A4, imprimable telle quelle).
+
+| Page | Contenu |
+|---|---|
+| 1 | En-tête + fil du déroulé (1 → 6, horaires) + tour de table 20 s + le client présente + tes 6 questions + 4.a introduction |
+| 2 | 4.b Accor — les 7 points de la fiche (secteur, équipe, tâches, 3 Amigos, outils, paiement multi-devises, réussite ✎) |
+| 3 | 4.b BRED — 7 points (ARGOS, équipe, tâches, contrôles SQL, IA, vérification, réussite ✎) |
+| 4 | 4.b Oodrive, les missions complémentaires (Visiodent, Vinci, Profil), 5 · Q/R, 6 · Conclusion |
+| 5 | Par cœur — les 5 blocs à réciter (lignes, mots-clés, piège) |
+| 6 | Mémo express (le déroulé en un regard), 6 mnémotechniques, 3 coupe-circuits |
+| 7 | Fiche technique — équipes, environnements, fonctionnalités à fond (Accor multi-devises, BRED SQL, Profil images) |
+| 8 | Épargne & BforBank — produits, taux, plafonds, 10 règles à citer, la réponse « souscription d'un Livret A » |
+| 9–10 | Q/R express — 34 réponses en trois phrases (25 déjà posées chez BforBank + 9 probables) |
+| 11 | Les 10 pièges, les 16 questions à poser en réserve (★) |
+| 12 | Plan des 24 h, 5 formules de secours, posture, checklist avant d'entrer, la seule chose à retenir |
+
 ## Page « Par cœur » — `parcoeur.html`
 
 Tout ce qui se dit à voix haute, écrit pour être appris par cœur : des phrases courtes, complètes techniquement, une idée par phrase.
