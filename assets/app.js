@@ -59,31 +59,36 @@
      ===================================================================== */
   var SECTIONS = [
     { href: "parcoeur.html", n: "★", label: "Par cœur — à réciter", cls: "nav-star" },
-    { href: "audio.html", n: "♪", label: "Audio complet — sans le site", cls: "nav-star" },
-    { id: "deroule", n: "01", label: "Déroulé de l'entretien" },
-    { id: "poste", n: "02", label: "Le poste décodé" },
-    { id: "pitchs", n: "03", label: "Pitchs à l'oral" },
-    { id: "questions", n: "04", label: "Questions / réponses" },
-    { id: "poser", n: "05", label: "Tes questions au client" },
-    { id: "epargne", n: "06", label: "Épargne & faits vérifiés" },
-    { id: "completer", n: "07", label: "Complète ton dossier" },
-    { id: "entrainement", n: "08", label: "Entraînement & examen" },
-    { id: "checklist", n: "09", label: "Checklist & pièges" }
+    { id: "etape-1", n: "1", label: "Tour de table", sub: "20 s" },
+    { id: "etape-2", n: "2", label: "Le client présente le projet" },
+    { id: "etape-3", n: "3", label: "Tes questions sur le projet" },
+    { id: "etape-4", n: "4", label: "Ta présentation" },
+    { id: "etape-4a", n: "a", label: "Introduction · 1 min", lvl: 2 },
+    { id: "etape-4b", n: "b", label: "Focus missions · 5 min", lvl: 2 },
+    { id: "etape-5", n: "5", label: "Questions / réponses" },
+    { id: "etape-6", n: "6", label: "Conclusion" },
+    { id: "garder", n: "✓", label: "À garder en tête" },
+    { id: "annexe-a", n: "A", label: "La fiche de poste décodée", grp: "Annexes" },
+    { id: "annexe-b", n: "B", label: "Épargne & BforBank" },
+    { id: "annexe-c", n: "C", label: "Compléter ton dossier" },
+    { id: "annexe-d", n: "D", label: "Entraînement & examen" },
+    { id: "annexe-e", n: "E", label: "Checklist, pièges & mémo" }
   ];
 
   function renderNav() {
     $("#nav").innerHTML = SECTIONS.map(function (s) {
-      if (s.href) return '<a class="' + (s.cls || "") + '" href="' + s.href + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
-      return '<a href="#' + s.id + '" data-id="' + s.id + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
+      var grp = s.grp ? '<div class="nav-grp">' + s.grp + '</div>' : "";
+      if (s.href) return grp + '<a class="' + (s.cls || "") + '" href="' + s.href + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
+      return grp + '<a href="#' + s.id + '" data-id="' + s.id + '"' + (s.lvl ? ' class="lvl' + s.lvl + '"' : "") + '><span class="n">' + s.n + '</span>' + s.label + (s.sub ? '<span class="sub">' + s.sub + '</span>' : "") + '</a>';
     }).join("");
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
-          $$("#nav a").forEach(function (a) { a.classList.toggle("on", a.dataset.id === e.target.id); });
+          $$("#nav a[data-id]").forEach(function (a) { a.classList.toggle("on", a.dataset.id === e.target.id); });
         }
       });
-    }, { rootMargin: "-25% 0px -65% 0px" });
-    SECTIONS.forEach(function (s) { var el = document.getElementById(s.id); if (el) obs.observe(el); });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+    SECTIONS.forEach(function (s) { if (s.id) { var el = document.getElementById(s.id); if (el) obs.observe(el); } });
     $$("#nav a").forEach(function (a) { a.addEventListener("click", closeSide); });
   }
   function openSide() { $(".side").classList.add("open"); $(".scrim").classList.add("on"); }
@@ -106,26 +111,100 @@
   }
 
   /* =====================================================================
-     DÉROULÉ
+     DÉROULÉ 1 → 6 — l'ossature de la page, comme la fiche de préparation
      ===================================================================== */
-  function renderSteps() {
-    $("#steps").innerHTML = P.steps.map(function (s) {
-      var html = '<article class="tl-item">' +
-        '<div class="tl-time">' + s.dur + '<small>' + s.when + '</small></div>' +
-        '<div class="tl-body">' +
-          '<h3><span>' + s.n + '</span>' + s.title + '</h3>' +
-          '<p class="tl-goal">' + s.goal + '</p>';
-      if (s.audio) html += '<audio class="pitch-audio" controls preload="none" src="' + s.audio + '" aria-label="Écouter cette étape"></audio>';
-      if (s.say) html += '<div class="speak">' + s.say + '</div>';
-      if (s.notes) html += '<div class="minibox"><b>À noter pendant qu\'il parle</b><ul>' + s.notes.map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul></div>';
-      if (s.askTop) html += '<div class="pblock"><h4>Les questions à poser (tes 6 préférées)</h4><ul>' + s.askTop.map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ul></div>';
-      if (s.blocks) html += '<div class="pblock"><h4>Le plan</h4><ul>' + s.blocks.map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ul></div>';
-      html += '<div class="tl-grid">' +
-        '<div class="minibox"><b>Ce qu\'ils évaluent</b><p>' + s.eval + '</p></div>' +
-        '<div class="minibox"><b>Conseils de passage</b><ul>' + s.tips.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></div>' +
-      '</div></div></article>';
-      return html;
-    }).join("");
+  function pitchById(id) { return P.pitches.filter(function (p) { return p.id === id; })[0]; }
+  function pitchBlockHtml(b) {
+    var h = '<div class="pblock"><h4>' + b.label + '</h4>';
+    if (b.type === "say") h += '<div class="speak">' + b.text + '</div>';
+    else if (b.type === "list") h += '<ul>' + b.items.map(function (it) { return '<li>' + it + '</li>'; }).join("") + '</ul>';
+    return h + '</div>';
+  }
+  function relancesHtml(p) {
+    if (!p.relances || !p.relances.length) return "";
+    return '<details class="rel"><summary>Questions de relance probables sur cette mission</summary><ul>' +
+      p.relances.map(function (r) { return '<li>' + r + '</li>'; }).join("") + '</ul></details>';
+  }
+  function stepShell(s, inner) {
+    var n = parseInt(s.n, 10);
+    return '<article class="step" id="etape-' + n + '">' +
+      '<div class="step-rail"><div class="step-num">' + n + '</div><div class="step-line"></div></div>' +
+      '<div class="step-body">' +
+        '<div class="step-head"><h3>' + s.title + '</h3><span class="step-dur">' + s.dur + '</span>' +
+          (s.when ? '<span class="step-when">' + s.when + '</span>' : "") + '</div>' +
+        (s.audio ? '<audio class="step-audio" controls preload="none" src="' + s.audio + '" aria-label="Écouter l\'étape ' + n + '"></audio>' : "") +
+        '<p class="step-goal">' + s.goal + '</p>' +
+        inner +
+        '<div class="step-foot">' +
+          (s.eval ? '<div class="minibox"><b>Ce qu\'ils évaluent</b><p>' + s.eval + '</p></div>' : "") +
+          (s.tips ? '<div class="minibox"><b>Conseils de passage</b><ul>' + s.tips.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></div>' : "") +
+        '</div>' +
+      '</div></article>';
+  }
+  function missionHtml(id, num) {
+    var p = pitchById(id);
+    if (!p) return "";
+    return '<article class="mission" id="mission-' + p.id + '">' +
+      '<div class="mission-head"><span class="mission-n">' + num + '</span>' +
+        '<h4>' + p.title + '</h4><span class="step-dur">' + p.dur + '</span></div>' +
+      '<p class="note" style="margin-top:.2rem">' + p.when + '</p>' +
+      '<audio class="step-audio" controls preload="none" src="assets/audio/pitch-' + p.id + '.mp3" aria-label="Écouter : ' + p.title + '"></audio>' +
+      p.blocks.map(pitchBlockHtml).join("") +
+      relancesHtml(p) +
+      '</article>';
+  }
+
+  function renderDeroule() {
+    var S = {};
+    P.steps.forEach(function (s) { S[parseInt(s.n, 10)] = s; });
+    var html = "";
+
+    /* 1 — Tour de table */
+    html += stepShell(S[1], pitchById("tour").blocks.map(pitchBlockHtml).join(""));
+
+    /* 2 — Le client présente le projet */
+    html += stepShell(S[2], '<div class="minibox"><b>À noter pendant qu\'il parle</b><ul>' +
+      S[2].notes.map(function (n) { return '<li>' + n + '</li>'; }).join("") + '</ul></div>');
+
+    /* 3 — Tes questions sur le projet */
+    var q3 = '<div class="card"><h4 class="mini">Les six questions à poser — dans cet ordre</h4><ol class="step-ask">' +
+      S[3].askTop.map(function (q) { return '<li>' + q + '</li>'; }).join("") + '</ol></div>' +
+      '<div id="ask-extra"></div>';
+    html += stepShell(S[3], q3);
+
+    /* 4 — Ta présentation : le plan, 4.a, 4.b */
+    var intro = pitchById("intro");
+    var inner4 =
+      '<div class="plan-box"><b>Le plan de ta présentation</b><ol class="plan-list">' +
+        S[4].blocks.map(function (b) { return '<li>' + b + '</li>'; }).join("") + '</ol></div>' +
+      '<article class="substep" id="etape-4a">' +
+        '<div class="substep-head"><span class="substep-tag">4.a</span><h4>Introduction — 1 minute</h4><span class="step-dur">60 s</span></div>' +
+        '<audio class="step-audio" controls preload="none" src="assets/audio/pitch-intro.mp3" aria-label="Écouter : l\'introduction d\'une minute"></audio>' +
+        intro.blocks.map(pitchBlockHtml).join("") +
+      '</article>' +
+      '<article class="substep" id="etape-4b">' +
+        '<div class="substep-head"><span class="substep-tag">4.b</span><h4>Focus sur les missions — environ 5 minutes chacune</h4></div>' +
+        '<p class="note">Commence par <b>Accor</b>, puis <b>BRED</b>, puis <b>Oodrive</b> si le temps le permet. Pour chaque mission, les blocs sont numérotés dans l\'ordre de la fiche. Et après chaque mission : « Est-ce que vous avez des questions avant que je passe à la suivante ? »</p>' +
+        missionHtml("accor", 1) + missionHtml("bred", 2) + missionHtml("oodrive", 3) + missionHtml("autres", 4) +
+      '</article>';
+    html += stepShell(S[4], inner4);
+
+    /* 5 — Questions / réponses */
+    var q5 = '<p class="note">Les quatre premiers thèmes sont les <b>questions déjà posées chez BforBank</b> (fiche de préparation) ; les deux derniers sont des questions probables en plus. Chaque réponse s\'écoute.</p>' +
+      '<div class="qa-tools"><label class="search">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+      '<input id="qa-search" type="search" placeholder="Rechercher : Squash, plafond, Kafka, Gherkin, IA, quinzaine…" autocomplete="off"></label></div>' +
+      '<div class="tabs" id="qa-themes"></div><div class="count-line" id="qa-count"></div><div id="qa-list"></div>';
+    html += stepShell(S[5], q5);
+
+    /* 6 — Conclusion */
+    var fin = pitchById("conclusion");
+    var q6 = fin.blocks.map(pitchBlockHtml).join("") +
+      '<div class="ask-audio" style="margin-top:.8rem"><div><span class="lab">Écouter</span>' +
+      '<audio controls preload="none" src="assets/audio/ask-fin.mp3"></audio><span>Les 2 questions de fin</span></div></div>';
+    html += stepShell(S[6], q6);
+
+    $("#steps-mount").innerHTML = html;
   }
 
   /* =====================================================================
@@ -164,45 +243,11 @@
   }
 
   /* =====================================================================
-     PITCHS
-     ===================================================================== */
-  function renderPitches() {
-    $("#pitch-tabs").innerHTML = P.pitches.map(function (p, i) {
-      return '<button class="tab" role="tab" data-p="' + p.id + '" aria-selected="' + (i === 0) + '">' + p.tab + '</button>';
-    }).join("");
-    $("#pitch-panels").innerHTML = P.pitches.map(function (p, i) {
-      var html = '<article class="pitch' + (i === 0 ? " on" : "") + '" id="p-' + p.id + '" role="tabpanel">' +
-        '<div class="pitch-head"><h3>' + p.title + '</h3><span class="dur">' + p.dur + '</span>' +
-        '<span class="when">' + p.when + '</span>' +
-        '<audio class="pitch-audio" controls preload="none" src="assets/audio/pitch-' + p.id + '.mp3" aria-label="Écouter : ' + p.tab + '"></audio></div>';
-      p.blocks.forEach(function (b) {
-        html += '<div class="pblock"><h4>' + b.label + '</h4>';
-        if (b.type === "say") html += '<div class="speak say">' + b.text + '</div>';
-        else if (b.type === "list") html += '<ul>' + b.items.map(function (it) { return '<li>' + it + '</li>'; }).join("") + '</ul>';
-        html += '</div>';
-      });
-      if (p.relances && p.relances.length) {
-        html += '<details class="rel"><summary>Questions de relance probables sur cette mission</summary><ul>' +
-          p.relances.map(function (r) { return '<li>' + r + '</li>'; }).join("") + '</ul></details>';
-      }
-      html += '</article>';
-      return html;
-    }).join("");
-    $$("#pitch-tabs .tab").forEach(function (t) {
-      t.addEventListener("click", function () {
-        $$("#pitch-tabs .tab").forEach(function (x) { x.setAttribute("aria-selected", "false"); });
-        t.setAttribute("aria-selected", "true");
-        $$(".pitch").forEach(function (p) { p.classList.toggle("on", p.id === "p-" + t.dataset.p); });
-      });
-    });
-  }
-
-  /* =====================================================================
      Q&R
      ===================================================================== */
   var THEME_LABEL = {
-    mobile: "Tests mobiles", recette: "Recette & méthodologie", anomalies: "Anomalies, API & données",
-    situations: "Mises en situation", ia: "IA, équipe & métier", carriere: "Motivation & posture"
+    mobile: "Tests mobiles", recette: "Recette et méthodologie", anomalies: "Anomalies, API et données",
+    ia: "IA, équipe et métier", situations: "Mises en situation — questions probables", carriere: "Motivation et posture — questions probables"
   };
   var THEME_ORDER = ["mobile", "recette", "anomalies", "situations", "ia", "carriere"];
 
@@ -270,6 +315,8 @@
      QUESTIONS À POSER
      ===================================================================== */
   function renderAsk() {
+    var host = $("#ask-extra");
+    if (!host) return;
     var html = "";
     P.ask.forEach(function (g, gi) {
       html += '<div class="card ask-card"><h3>' + g.group + '</h3>' +
@@ -281,8 +328,10 @@
       });
       html += '</div>';
     });
-    $("#ask-grid").innerHTML = html;
-    $$("#ask-grid input").forEach(function (cb) {
+    host.innerHTML = '<h4 class="sub" style="margin-top:1.7rem">Pour aller plus loin : toutes tes questions au client</h4>' +
+      '<p class="note">Seize questions classées par famille, avec ce que la réponse t\'apprend. Coche celles que tu retiens : vise <b>cinq questions</b>, dont deux pour la conclusion.</p>' +
+      '<div class="ask-grid">' + html + '</div>';
+    $$("#ask-extra input[type=checkbox]").forEach(function (cb) {
       cb.addEventListener("change", function () {
         state.ask[cb.dataset.key] = cb.checked; save("ask", state.ask); updateProgress();
       });
@@ -309,6 +358,11 @@
     $("#glossaire").innerHTML = P.epargne.glossaire.map(function (g) {
       return '<div><dt>' + g.k + '</dt><dd>' + g.v + '</dd></div>';
     }).join("");
+    if (window.PARCOEUR && PARCOEUR.chiffres && $("#chiffres-tbody")) {
+      $("#chiffres-tbody").innerHTML = PARCOEUR.chiffres.map(function (c) {
+        return '<tr><td>' + c[0] + '</td><td class="req"><b>' + c[1] + '</b></td><td>' + c[2] + '</td></tr>';
+      }).join("");
+    }
     if (P.facts && P.facts.length) {
       $("#facts").innerHTML = P.facts.map(function (f) {
         var badge = f.st === "rev" ? '<span class="status warn">À revérifier</span>' : '<span class="status ok">Stable</span>';
@@ -688,11 +742,10 @@
   function init() {
     renderNav();
     renderHero();
-    renderSteps();
-    renderPoste();
-    renderPitches();
+    renderDeroule();
     renderQA();
     renderAsk();
+    renderPoste();
     renderEpargne();
     renderChecklist();
     bindTodos();

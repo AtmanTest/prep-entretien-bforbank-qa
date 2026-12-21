@@ -64,17 +64,23 @@ Object.assign(window.PREP, {
       when: "Étape 4 · en premier, car c'est le plus proche du poste (mobile + API + E2E)",
       blocks: [
         {
-          label: "1 · Contexte et équipe",
+          label: "1 · Le secteur et le contexte du projet",
           type: "list",
           items: [
             "Premier groupe hôtelier européen ; applications iOS et Android déployées dans <b>plus de 100 pays</b>.",
-            "Squad « parcours de réservation » : <b>PO</b>, développeurs iOS / Android et backend, <b>QA</b>, <b>Scrum Master</b> <span class='todo'>complète avec les effectifs réels : combien de devs, combien de QA, qui faisait les BA ?</span>",
-            "Rôle : <b>Mobile QA Lead</b> — je concevais les cas de test, je menais les campagnes fonctionnelles, TNR et compatibilité, je suivais les anomalies jusqu'au re-test et je portais le Go/NoGo auprès du product management.",
             "Sept. 2019 – déc. 2022 : <b>3 ans 4 mois</b>."
           ]
         },
         {
-          label: "2 · Le process, dans l'ordre",
+          label: "2 · L'équipe et les parties prenantes",
+          type: "list",
+          items: [
+            "Squad « parcours de réservation » : <b>PO</b>, développeurs iOS / Android et backend, <b>QA</b>, <b>Scrum Master</b> <span class='todo'>complète avec les effectifs réels : combien de devs, combien de QA, qui faisait les BA ?</span>",
+            "Rôle : <b>Mobile QA Lead</b> — je concevais les cas de test, je menais les campagnes fonctionnelles, TNR et compatibilité, je suivais les anomalies jusqu'au re-test et je portais le Go/NoGo auprès du product management."
+          ]
+        },
+        {
+          label: "3 · Mes tâches, dans l'ordre du process",
           type: "list",
           items: [
             "<b>Analyse</b> : lecture des US avec le PO, critères d'acceptation, questions de testabilité dès la conception.",
@@ -82,12 +88,20 @@ Object.assign(window.PREP, {
             "<b>Jeux de données</b> : hôtels, tarifs, devises, moyens de paiement, comptes de test par pays.",
             "<b>Exécution</b> : fonctionnel + non-régression + compatibilité sur <b>appareils réels et BrowserStack</b>.",
             "<b>Anomalies</b> : analyse des échanges réseau sous <b>Charles Proxy</b>, qualification dans Jira / Xray avec criticité, impact, étapes, logs et captures, suivi jusqu'au re-test.",
-            "<b>Reporting</b> : Go/NoGo auprès du product management.",
-            "<b>Cérémonies</b> : daily, refinement, sprint planning, démo, rétrospective ; 3 Amigos sur les US à fort enjeu."
+            "<b>Reporting</b> : Go/NoGo auprès du product management."
           ]
         },
         {
-          label: "3 · Outils, reliés à la fiche de poste",
+          label: "4 · Les cérémonies et mon rôle dans les 3 Amigos",
+          type: "list",
+          items: [
+            "<b>Cérémonies</b> : daily, refinement, sprint planning, démo, rétrospective.",
+            "<b>3 Amigos</b> sur les US à fort enjeu : je pose la question gênante avant que le code n'existe — qu'est-ce qui se passe si… ?",
+            "Raconte-le comme une histoire : <b>le problème, ce que tu as fait, le résultat</b> — ton exemple vécu, en trois phrases."
+          ]
+        },
+        {
+          label: "5 · Les outils, reliés à la fiche de poste",
           type: "list",
           items: [
             "<b>Jira + Xray</b> — traçabilité US ↔ cas de test ↔ anomalies (l'équivalent de Squash ici).",
@@ -100,7 +114,7 @@ Object.assign(window.PREP, {
           ]
         },
         {
-          label: "4 · Fonctionnalité que je connais à fond : le paiement multi-devises",
+          label: "6 · La fonctionnalité que je connais à fond : le paiement multi-devises",
           type: "list",
           items: [
             "<b>Ce que je vérifie à l'écran</b> : devise de l'hôtel vs devise de paiement, taux de change affiché et sa date, montant converti, arrondi (2 décimales ; devise sans décimale comme le yen), format des nombres selon la locale (« 1 234,56 € » vs « 1,234.56 $ »), libellé et conditions du taux.",
@@ -112,7 +126,7 @@ Object.assign(window.PREP, {
           ]
         },
         {
-          label: "5 · Une réussite sur le projet",
+          label: "7 · Ma réussite sur le projet",
           type: "say",
           text: "« <span class='todo'>Raconte UNE réussite à toi en 3 phrases : le problème, ce que tu as fait, le résultat.</span> »"
         },
@@ -141,27 +155,33 @@ Object.assign(window.PREP, {
       when: "Étape 4 · en deuxième, pour la banque, le back et l'IA",
       blocks: [
         {
-          label: "1 · Contexte et équipe",
+          label: "1 · Le secteur et le contexte du projet",
           type: "list",
           items: [
             "BRED Banque Populaire ; projet <b>ARGOS</b> : mise en place d'une chaîne décisionnelle pour la <b>facturation électronique</b>, périmètre <b>B2B / B2C</b>, avec transmission des données à l'administration fiscale pour moderniser la collecte et le contrôle de la TVA.",
-            "Environnement : <b>Jira, Xray, SQL Oracle, Mainframe, Corcentric, ServiceNow, Confluence</b>, Agile / Scrum.",
-            "Équipe : comptabilité (métier), DSI propriétaire des données, Business Analysts, développeurs, QA — collaboration quotidienne en Scrum.",
             "Consultant QA Senior freelance, Paris, <b>avril 2023 – mai 2026 (3 ans)</b>."
           ]
         },
         {
-          label: "2 · Ce que je faisais",
+          label: "2 · L'équipe et les parties prenantes",
+          type: "list",
+          items: [
+            "Équipe : comptabilité (métier), DSI propriétaire des données, Business Analysts, développeurs, QA — collaboration quotidienne en Scrum."
+          ]
+        },
+        {
+          label: "3 · Mes tâches, dans l'ordre du process",
           type: "list",
           items: [
             "<b>Recette IT</b> du nouvel outil B2B de facturation électronique : conception des cas de test et des <b>cahiers de recette sous Xray / Jira</b>, à partir des user stories.",
             "<b>Contrôles SQL</b> de la reprise de données : vérifier que les données de l'ancienne base (base COM) sont correctement reprises dans la nouvelle base, <b>sur la bonne source</b>.",
             "<b>Exécution</b> des campagnes fonctionnelles et de non-régression, suivi des anomalies, reporting d'avancement au daily.",
-            "Interface avec la comptabilité, la DSI, les BA et les développeurs."
+            "Interface avec la comptabilité, la DSI, les BA et les développeurs.",
+            "Outils : <b>Jira, Xray, SQL Oracle, Mainframe, Corcentric, ServiceNow, Confluence</b>, Agile / Scrum."
           ]
         },
         {
-          label: "3 · Contrôles SQL — ce que je vérifie concrètement",
+          label: "4 · La fonctionnalité que je connais à fond : les contrôles SQL de reprise de données",
           type: "list",
           items: [
             "<b>Volumétrie</b> : même nombre d'enregistrements entre la base source et la base cible, par périmètre et par date.",
@@ -173,7 +193,7 @@ Object.assign(window.PREP, {
           ]
         },
         {
-          label: "4 · L'IA dans mon travail — ce qu'elle m'a permis de faire",
+          label: "5 · L'IA dans mon travail — ce qu'elle m'a permis de faire",
           type: "list",
           items: [
             "<b>Usage n°1 — brouillon de cas de test</b> : à partir de l'US et des critères d'acceptation, je demande les cas passants, les cas limites, les cas d'erreur et les jeux de données, puis je relis et je corrige.",
@@ -185,7 +205,7 @@ Object.assign(window.PREP, {
           ]
         },
         {
-          label: "5 · Comment je vérifie ce que l'IA produit",
+          label: "6 · Comment je vérifie ce que l'IA produit",
           type: "list",
           items: [
             "<b>Je relis chaque cas contre la spécification</b> : l'IA ne connaît pas la règle métier, elle propose du plausible.",
@@ -197,7 +217,7 @@ Object.assign(window.PREP, {
           ]
         },
         {
-          label: "6 · Une réussite sur le projet",
+          label: "7 · Ma réussite sur le projet",
           type: "say",
           text: "« <span class='todo'>Trois phrases : le problème (une reprise de données douteuse, un lot de factures, une règle de TVA), ce que tu as fait (requête SQL, scénario, alerte), le résultat (données corrigées avant mise en service, anomalie évitée).</span> »"
         }
@@ -217,7 +237,7 @@ Object.assign(window.PREP, {
       when: "Étape 4 · seulement si l'entretien respire ; sinon 30 s dans l'intro",
       blocks: [
         {
-          label: "Contexte",
+          label: "1 · Le secteur et le contexte du projet",
           type: "list",
           items: [
             "Cloud souverain français, <b>3 produits critiques</b> : BoardNox (gouvernance des conseils d'administration), WebSynchro (synchronisation chiffrée), PostFiles (transfert sécurisé de gros fichiers).",
@@ -225,7 +245,7 @@ Object.assign(window.PREP, {
           ]
         },
         {
-          label: "Ce que j'y ai fait",
+          label: "2 · Ce que j'y ai fait",
           type: "list",
           items: [
             "<b>Structuré la pratique QA</b> : modèles de plans de test, critères d'entrée et de sortie, workflow de gestion des anomalies dans Jira / Zephyr.",

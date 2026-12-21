@@ -1,10 +1,9 @@
 /* Service worker minimal — le dossier reste consultable hors-ligne */
-var CACHE = "bforbank-prep-v2.7";
+var CACHE = "bforbank-prep-v3.0";
 var ASSETS = [
-  "./", "./index.html", "./parcoeur.html", "./audio.html", "./memo.html",
+  "./", "./index.html", "./parcoeur.html", "./memo.html",
   "./assets/style.css", "./assets/style2.css", "./assets/style3.css",
   "./assets/d-parcoeur.js", "./assets/parcoeur.js",
-  "./assets/d-livre.js", "./assets/livre.js",
   "./assets/d-meta.js", "./assets/d-pitches.js", "./assets/d-qa.js", "./assets/d-plus.js", "./assets/d-metier.js",
   "./assets/app.js", "./favicon.svg", "./manifest.webmanifest",
   "./demo.html", "./assets/demo.css", "./assets/demo-data.js", "./assets/demo.js"

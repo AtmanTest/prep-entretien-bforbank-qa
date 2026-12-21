@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entretien BforBank — QA Agile Front Épargne · fiche de préparation</title>
-<meta name="description" content="Fiche de préparation augmentée pour l'entretien QA Agile Front Épargne chez BforBank : déroulé, pitchs, 43 questions/réponses dont des mises en situation, règles de l'épargne vérifiées, page « Par cœur », examen blanc chronométré, répétition espacée, aide à la personnalisation.">
+<meta name="description" content="Fiche de préparation pour l'entretien QA Agile Front Épargne chez BforBank, dans l'ordre de la fiche de préparation : 1 tour de table, 2 le client présente, 3 tes questions, 4 ta présentation (introduction 1 min, focus missions 5 min), 5 questions/réponses, 6 conclusion — avec l'audio sur chaque étape.">
 <meta name="author" content="Thasin Jahangir">
 <meta name="theme-color" content="#0c1d2b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -55,108 +55,78 @@
       <div class="wrap">
         <div class="eyebrow">BforBank · tribe Épargne &amp; Investissements · squad Front Épargne</div>
         <h1 id="hero-title">Entretien <em>QA Agile</em><br>Front Épargne</h1>
-        <p class="lede">La trame de la commerciale a servi de point de départ ; tout le reste a été réécrit : <b>43 questions/réponses</b> ancrées sur ton CV, les règles de l'épargne vérifiées et datées, la fiche de poste exigence par exigence. Pour le par cœur : la page <b>★ Par cœur</b>. Pour s'entraîner : flashcards et examen blanc chronométré.</p>
+        <p class="lede">La page suit l'ordre exact de la fiche de préparation : <b>1</b> tour de table, <b>2</b> le client présente le projet, <b>3</b> tes questions, <b>4</b> ta présentation — <b>4.a</b> introduction d'une minute, <b>4.b</b> focus sur les missions —, <b>5</b> questions/réponses, <b>6</b> conclusion. Chaque étape a son <b>lecteur audio</b> ; les outils (fiche de poste décodée, épargne, entraînement, checklist) sont en annexes.</p>
         <div class="hero-meta" id="hero-meta"></div>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="parcoeur.html">★ Par cœur — à réciter</a>
-          <a class="btn btn-ghost" href="#deroule">Déroulé de l'entretien</a>
+          <a class="btn btn-primary" href="#etape-1">Commencer : 1 · Tour de table</a>
+          <a class="btn btn-ghost" href="parcoeur.html">★ Par cœur — à réciter</a>
           <a class="btn btn-ghost" href="demo.html">Démo E2E</a>
         </div>
-        <h3 class="sub" style="margin-top:2.4rem">Les six règles d'or</h3>
-        <div class="rules" id="rules"></div>
       </div>
     </header>
 
-    <!-- ============================ 01 DÉROULÉ ============================ -->
-    <section class="section" id="deroule">
+    <!-- ============================ DÉROULÉ 1 → 6 ============================ -->
+    <section class="deroule" id="deroule" aria-label="Le déroulé de l'entretien">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">01</span>
-          <div><div class="eyebrow">Le film de l'entretien</div><h2>Déroulé : six étapes, un seul réflexe</h2></div>
-          <p class="lede">Pour chaque étape : le temps visé, ce que tu dis ou fais, ce qu'ils évaluent et les conseils de passage. Si l'entretien est court (30 minutes), garde l'étape 4 en version réduite : Accor, 3 minutes, puis BRED en 3 minutes.</p>
+        <div class="deroule-head">
+          <div class="eyebrow">Le film de l'entretien · 45 à 60 minutes</div>
+          <h2>Le déroulé, étape par étape</h2>
+          <div class="deroule-audio">
+            <audio class="step-audio" controls preload="none" src="assets/audio/deroule-intro.mp3" aria-label="Écouter le déroulé en une minute"></audio>
+            <span>Écouter le déroulé en une minute — les six étapes, dans l'ordre.</span>
+          </div>
         </div>
-        <div class="timeline" id="steps"></div>
+        <div id="steps-mount"></div>
       </div>
     </section>
 
-    <!-- ============================ 02 POSTE ============================ -->
-    <section class="section" id="poste">
+    <!-- ============================ À GARDER EN TÊTE ============================ -->
+    <section class="section" id="garder">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-num">02</span>
-          <div><div class="eyebrow">La fiche de poste, décodée</div><h2>Ce qu'ils écrivent, ce qu'ils cherchent vraiment</h2></div>
+          <span class="sec-num">✓</span>
+          <div><div class="eyebrow">Les réflexes qui tiennent tout l'entretien</div><h2>À garder en tête</h2></div>
+          <p class="lede">Les six règles d'or, puis les quatre rappels de la fiche commerciale. Si tu ne retiens qu'une chose : une idée, un exemple vécu.</p>
+        </div>
+        <audio class="qa-audio" controls preload="none" src="assets/audio/regles.mp3" aria-label="Écouter : les six règles d'or"></audio>
+        <div class="rules" id="rules"></div>
+        <div class="card" style="margin-top:1rem">
+          <h4 class="mini">Les quatre rappels de la fiche de préparation</h4>
+          <ul class="trap-list" style="margin:0">
+            <li>Montre que tu vas <b>au-delà du front</b> : contrôles SQL, analyse des échanges API, cohérence front/back, longueurs de champs et contrats d'interface.</li>
+            <li>Pour <b>Squash</b>, dis simplement que tu ne l'as pas utilisé. Fais le lien avec Xray, Zephyr et TestRail pour montrer que tu connais déjà la logique et que tu le prendras en main rapidement.</li>
+            <li>Tu peux proposer de partager ton usage de l'<b>IA</b> dans les tests avec le chapter QA.</li>
+            <li>Évite les réponses générales : chaque affirmation doit s'appuyer sur un <b>exemple vécu</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ANNEXE A — FICHE DE POSTE ============================ -->
+    <section class="section annexe" id="annexe-a">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-num">A</span>
+          <div><div class="eyebrow">Annexe A · La fiche de poste, décodée</div><h2>Ce qu'ils écrivent, ce qu'ils cherchent vraiment</h2></div>
           <p class="lede">Chaque ligne de la fiche de poste est traduite en question d'entretien, puis reliée à une preuve de ton CV. Statut : <span class="status ok">Preuve acquise</span> <span class="status warn">À préparer</span> <span class="status gap">Manque assumé</span>.</p>
         </div>
-
         <div class="grid-3" id="fiche-head"></div>
-
         <h3 class="sub">Les mots exacts de la fiche</h3>
         <div class="hero-meta" id="fiche-quotes"></div>
-
         <div class="card" style="margin-top:1.2rem">
           <h4 class="mini">Ce que la fiche dit vraiment — et comment l'utiliser</h4>
           <ul id="fiche-read"></ul>
         </div>
-
         <div id="mapping"></div>
       </div>
     </section>
 
-    <!-- ============================ 03 PITCHS ============================ -->
-    <section class="section" id="pitchs">
+    <!-- ============================ ANNEXE B — ÉPARGNE ============================ -->
+    <section class="section annexe" id="annexe-b">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-num">03</span>
-          <div><div class="eyebrow">Prêt à dire, à voix haute</div><h2>Pitchs à l'oral</h2></div>
-          <p class="lede">L'ordre de la fiche commerciale : <b>tour de table 20 s</b>, présentation 1 minute, puis <b>Accor</b> (mobile + API + parcours E2E), puis <b>BRED</b> (banque + SQL + IA), Oodrive seulement si le temps le permet. Les phrases entre guillemets se récitent telles quelles ; chaque onglet a son <b>lecteur audio</b>.</p>
-        </div>
-        <div class="tabs" id="pitch-tabs" role="tablist"></div>
-        <div id="pitch-panels"></div>
-      </div>
-    </section>
-
-    <!-- ============================ 04 Q&R ============================ -->
-    <section class="section" id="questions">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">04</span>
-          <div><div class="eyebrow">Les questions déjà posées chez BforBank — et les suivantes</div><h2>Questions / réponses</h2></div>
-          <p class="lede">Chaque question a une accroche de 20 secondes (la phrase à dire d'abord), les points à dérouler, ton exemple vécu et le piège à éviter — et sa <b>version audio</b> à écouter. Filtre par thème ou cherche un mot clé (« Squash », « plafond », « Kafka », « quinzaine »…).</p>
-        </div>
-        <div class="qa-tools">
-          <label class="search">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="qa-search" type="search" placeholder="Rechercher : Squash, plafond, Kafka, Gherkin, IA, quinzaine…" autocomplete="off">
-          </label>
-        </div>
-        <div class="tabs" id="qa-themes"></div>
-        <div class="count-line" id="qa-count"></div>
-        <div id="qa-list"></div>
-      </div>
-    </section>
-
-    <!-- ============================ 05 POSER ============================ -->
-    <section class="section" id="poser">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">05</span>
-          <div><div class="eyebrow">Tu as la parole</div><h2>Tes questions au client</h2></div>
-          <p class="lede">Seize questions classées par thème, avec ce que la réponse t'apprend. Coche celles que tu retiens : vise <b>cinq questions</b>, dont deux pour la conclusion.</p>
-        </div>
-        <div class="ask-audio">
-          <div><span class="lab">Écouter</span><audio controls preload="none" src="assets/audio/ask-projet.mp3"></audio><span>Les 6 questions sur le projet (étape 3)</span></div>
-          <div><span class="lab">Écouter</span><audio controls preload="none" src="assets/audio/ask-fin.mp3"></audio><span>Les 2 questions de fin (étape 6)</span></div>
-        </div>
-        <div class="ask-grid" id="ask-grid"></div>
-      </div>
-    </section>
-
-    <!-- ============================ 06 ÉPARGNE ============================ -->
-    <section class="section" id="epargne">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-num">06</span>
-          <div><div class="eyebrow">Le métier de la squad · vérifié le 19/12/2026</div><h2>Épargne &amp; BforBank — aide-mémoire</h2></div>
+          <span class="sec-num">B</span>
+          <div><div class="eyebrow">Annexe B · Le métier de la squad · vérifié le 19/12/2026</div><h2>Épargne &amp; BforBank — aide-mémoire</h2></div>
           <p class="lede">Les produits, les plafonds, les taux et surtout les <b>règles de gestion à tester</b>, à lire ou à écouter. Les taux réglementés changent au 1er février et au 1er août : vérifie-les la veille. Un chiffre faux est pire qu'un chiffre approximatif.</p>
         </div>
 
@@ -182,6 +152,10 @@
         <audio class="qa-audio" controls preload="none" src="assets/audio/epargne-regles.mp3" aria-label="Écouter : les règles de gestion à tester"></audio>
         <div class="rules-test" id="regles-test"></div>
 
+        <h3 class="sub">Les chiffres à connaître et les formules de secours</h3>
+        <audio class="qa-audio" controls preload="none" src="assets/audio/chiffres.mp3" aria-label="Écouter : les chiffres à connaître et les formules de secours"></audio>
+        <div class="tbl-wrap"><table class="pc-chiffres"><thead><tr><th>Chiffre</th><th>Ce que c'est</th><th>Pourquoi le retenir</th></tr></thead><tbody id="chiffres-tbody"></tbody></table></div>
+
         <h3 class="sub">Faits vérifiés — source et date pour chaque chiffre</h3>
         <div class="tbl-wrap"><table id="facts-table">
           <thead><tr><th>Fait</th><th>Valeur</th><th>Source</th><th>Date</th><th>Fraîcheur</th></tr></thead>
@@ -194,12 +168,12 @@
       </div>
     </section>
 
-    <!-- ============================ 07 COMPLÉTER ============================ -->
-    <section class="section" id="completer">
+    <!-- ============================ ANNEXE C — COMPLÉTER ============================ -->
+    <section class="section annexe" id="annexe-c">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-num">07</span>
-          <div><div class="eyebrow">Ce que toi seul sais</div><h2>Complète ton dossier</h2></div>
+          <span class="sec-num">C</span>
+          <div><div class="eyebrow">Annexe C · Ce que toi seul sais</div><h2>Complète ton dossier</h2></div>
           <p class="lede">Les mentions <span class="todo static">✎ à personnaliser</span> sont regroupées ici : un champ par souvenir ou chiffre que toi seul connais. Ce que tu écris reste dans ce navigateur (<code>localStorage</code>) et remplace la mention partout sur le site. « Exporter » te donne un JSON à coller dans les fichiers de données pour le figer. Tant qu'un champ est vide, on n'invente rien.</p>
         </div>
         <div class="todos-bar">
@@ -210,12 +184,12 @@
       </div>
     </section>
 
-    <!-- ============================ 08 ENTRAÎNEMENT ============================ -->
-    <section class="section" id="entrainement">
+    <!-- ============================ ANNEXE D — ENTRAÎNEMENT ============================ -->
+    <section class="section annexe" id="annexe-d">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-num">08</span>
-          <div><div class="eyebrow">À voix haute, chronomètre en tête</div><h2>Mode entraînement</h2></div>
+          <span class="sec-num">D</span>
+          <div><div class="eyebrow">Annexe D · À voix haute, chronomètre en tête</div><h2>Entraînement : flashcards &amp; examen blanc</h2></div>
           <p class="lede">Deux outils : des <b>flashcards en répétition espacée</b> — les cartes « à revoir » reviennent vite, les cartes maîtrisées s'espacent — et un <b>examen blanc chronométré</b> : une accroche en 20 secondes ou une question développée en 2 minutes, avec enregistrement vocal optionnel qui ne quitte jamais ce navigateur.</p>
         </div>
 
@@ -274,15 +248,17 @@
       </div>
     </section>
 
-    <!-- ============================ 09 CHECKLIST ============================ -->
-    <section class="section" id="checklist">
+    <!-- ============================ ANNEXE E — CHECKLIST ============================ -->
+    <section class="section annexe" id="annexe-e">
       <div class="wrap">
         <div class="sec-head">
-          <span class="sec-num">09</span>
-          <div><div class="eyebrow">La veille et le jour J</div><h2>Checklist, pièges et mémo</h2></div>
+          <span class="sec-num">E</span>
+          <div><div class="eyebrow">Annexe E · La veille et le jour J</div><h2>Checklist, pièges et mémo</h2></div>
           <p class="lede">Coche au fur et à mesure. Les pièges sont classés du plus coûteux au moins grave. Le mémo tient en six lignes : c'est ce que tu relis dans le taxi.</p>
         </div>
 
+        <h3 class="sub">La checklist</h3>
+        <audio class="qa-audio" controls preload="none" src="assets/audio/checklist.mp3" aria-label="Écouter : la checklist de la veille et du jour J"></audio>
         <div class="grid-2">
           <div class="card">
             <h4 class="mini">La veille (J-1)</h4>
@@ -295,6 +271,7 @@
         </div>
 
         <h3 class="sub">Les pièges à éviter</h3>
+        <audio class="qa-audio" controls preload="none" src="assets/audio/pieges.mp3" aria-label="Écouter : les pièges à éviter"></audio>
         <div class="card"><ul class="trap-list" id="pieges"></ul></div>
 
         <h3 class="sub">Le mémo — six lignes, à relire dans le taxi</h3>
@@ -319,13 +296,13 @@
       <div class="wrap">
         <div class="row">
           <div>
-            <b style="color:var(--text)">Entretien BforBank — QA Agile Front Épargne</b> · v2<br>
+            <b style="color:var(--text)">Entretien BforBank — QA Agile Front Épargne</b> · v3<br>
             D'après la fiche de poste BforBank, le CV 2026 de Thasin Jahangir, la préparation de la commerciale (Harington) et les sources publiques vérifiées le 19/12/2026 : bforbank.com, credit-agricole.com, economie.gouv.fr, service-public.fr, banque-france.fr.
           </div>
           <div>
-            <a href="audio.html">♪ Audio complet — version sans le site</a> · <a href="parcoeur.html">★ Par cœur</a> · <a href="demo.html">Démo E2E</a><br>
+            <a href="parcoeur.html">★ Par cœur</a> · <a href="demo.html">Démo E2E</a> · <a href="dossier-entretien-bforbank-audio-complet.mp3" download>♪ Tout l'audio en un fichier (MP3, 1 h 19)</a><br>
             Progression et réponses stockées en local (<code>localStorage</code>).<br>
-            <span class="todo static">Mentions à personnaliser</span> : section 07 — tes chiffres, tes réussites, ta banque.
+            <span class="todo static">Mentions à personnaliser</span> : annexe C — tes chiffres, tes réussites, ta banque.
           </div>
         </div>
       </div>
@@ -338,6 +315,7 @@
 <script src="assets/d-qa.js"></script>
 <script src="assets/d-plus.js"></script>
 <script src="assets/d-metier.js"></script>
+<script src="assets/d-parcoeur.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

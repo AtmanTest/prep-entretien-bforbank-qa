@@ -24,8 +24,7 @@
       SECTIONS.map(function (s) {
         return '<a href="#' + s.id + '" data-id="' + s.id + '"><span class="n">' + s.n + '</span>' + s.label + '</a>';
       }).join("") +
-      '<a href="demo.html"><span class="n">→</span>Démo E2E</a>' +
-      '<a href="audio.html"><span class="n">♪</span>Audio complet</a>';
+      '<a href="demo.html" style="margin-top:.5rem"><span class="n">→</span>Démo E2E</a>';
 
     if ("IntersectionObserver" in window) {
       var obs = new IntersectionObserver(function (entries) {

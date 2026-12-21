@@ -65,11 +65,19 @@ if (labels && labels !== nTodo) warn("todoLabels : " + labels + " libellés pour
 
 /* --- sections et scripts dans index.html --- */
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-for (const id of ["deroule", "poste", "pitchs", "questions", "poser", "epargne", "completer", "entrainement", "checklist"]) {
+for (const id of ["deroule", "garder", "annexe-a", "annexe-b", "annexe-c", "annexe-d", "annexe-e"]) {
   if (!html.includes('id="' + id + '"')) fail("section absente de index.html : #" + id);
+}
+for (const id of ["hero-meta", "rules", "steps-mount", "fiche-head", "fiche-quotes", "fiche-read", "mapping", "bfor-facts",
+  "products", "regles-test", "chiffres-tbody", "facts", "glossaire", "todos-list", "chk-j1", "chk-jour", "pieges", "memo", "flash", "exam"]) {
+  if (!html.includes('id="' + id + '"')) fail("point de montage absent de index.html : #" + id);
 }
 for (const src of [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1])) {
   if (!fs.existsSync(path.join(root, src))) fail("script absent : " + src);
+}
+for (const ref of [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1])) {
+  if (/^https?:/.test(ref) || ref.startsWith("mailto:")) continue;
+  if (!fs.existsSync(path.join(root, ref))) fail("index.html référence un fichier absent : " + ref);
 }
 const sw = fs.existsSync(path.join(root, "sw.js")) ? fs.readFileSync(path.join(root, "sw.js"), "utf8") : "";
 for (const m of sw.matchAll(/"\.\/([^"]+)"/g)) {
@@ -107,7 +115,7 @@ if (fs.existsSync(pcPath)) {
     const audioFiles = fs.readdirSync(audioDir).filter((f) => f.endsWith(".mp3"));
     const missing = audioIds.filter((id) => !audioFiles.includes(id + ".mp3"));
     if (missing.length) fail("par cœur : audio manquant pour " + missing.join(", "));
-    const orphans = audioFiles.filter((f) => !audioIds.includes(f.replace(/\.mp3$/, "")) && !/^(pitch-|ask-|qa-|epargne-|step-|memo)/.test(f));
+    const orphans = audioFiles.filter((f) => !audioIds.includes(f.replace(/\.mp3$/, "")) && !/^(pitch-|ask-|qa-|epargne-|step-|memo|regles|deroule-|chiffres|pieges|checklist)/.test(f));
     if (orphans.length) fail("par cœur : audio orphelin " + orphans.join(", "));
     console.log("Audio par cœur : " + audioFiles.length + " mp3");
   }
@@ -119,29 +127,12 @@ if (fs.existsSync(pcPath)) {
   (P.steps || []).forEach((s) => { if (s.audio) presAudio.push(s.audio.replace(/^assets\/audio\//, "")); });
   (P.qa || []).forEach((q) => presAudio.push("qa-" + q.id.replace(/^q-/, "") + ".mp3"));
   (P.ask || []).forEach((_, i) => presAudio.push("ask-g" + (i + 1) + ".mp3"));
-  presAudio.push("epargne-bforbank.mp3", "epargne-produits.mp3", "epargne-regles.mp3", "memo.mp3");
+  presAudio.push("epargne-bforbank.mp3", "epargne-produits.mp3", "epargne-regles.mp3", "memo.mp3",
+    "regles.mp3", "deroule-intro.mp3", "chiffres.mp3", "pieges.mp3", "checklist.mp3");
   const missingPres = [...new Set(presAudio)].filter((f) => !fs.existsSync(path.join(root, "assets/audio", f)));
   if (missingPres.length) fail("présentation : audio manquant — " + missingPres.join(", "));
   console.log("Audio présentation : " + new Set(presAudio).size + " mp3");
   console.log("Par cœur : " + (C.scripts || []).length + " blocs · " + (C.answers || []).length + " réponses · " + (C.chiffres || []).length + " chiffres · " + (C.formules || []).length + " formules");
-}
-
-/* --- audio complet (livre audio) : chapitres et fichier intégral --- */
-const audioPath = path.join(root, "audio.html");
-if (fs.existsSync(audioPath)) {
-  const ah = fs.readFileSync(audioPath, "utf8");
-  for (const src of [...ah.matchAll(/(?:src|href)="([^"#]+)"/g)].map((m) => m[1])) {
-    if (/^https?:/.test(src)) continue;
-    if (!fs.existsSync(path.join(root, src))) fail("audio.html référence un fichier absent : " + src);
-  }
-  const lraw = fs.readFileSync(path.join(root, "assets/d-livre.js"), "utf8");
-  const L = JSON.parse(lraw.slice(lraw.indexOf("{"), lraw.lastIndexOf("}") + 1));
-  (L.chapters || []).forEach((c) => {
-    if (!fs.existsSync(path.join(root, c.file))) fail("livre audio : chapitre absent " + c.file);
-    (c.parts || []).forEach((p) => { if (!fs.existsSync(path.join(root, p))) fail("livre audio : partie absente " + p); });
-  });
-  if (!L.full || !fs.existsSync(path.join(root, L.full.file))) fail("livre audio : fichier intégral absent");
-  console.log("Livre audio : " + (L.chapters || []).length + " chapitres · " + Math.round((L.full ? L.full.dur : 0) / 60) + " min · " + ((L.chapters || []).length ? "OK" : "?"));
 }
 
 /* --- démo E2E : fichiers référencés et captures présentes --- */
