@@ -52,10 +52,11 @@ Object.assign(window.PREP, {
       audio: "assets/audio/pitch-tour.mp3",
       goal: "Te situer en trois phrases — métier, années d'expérience, secteurs — puis rendre la parole au client.",
       eval: "Clarté, capacité à synthétiser, ce que tu choisis de mettre en avant.",
-      say: "« Bonjour, je suis Thasin Jahangir, ingénieur QA : quinze ans de tests, dont près de dix chez Profil Technology, éditeur de contrôle parental et de cybersécurité. Puis le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »",
+      say: "« Bonjour, je suis Thasin Jahangir, ingénieur QA senior : vingt ans en IT, dont quinze en tests et recette. Près de dix ans chez Profil Technology, contrôle parental et cybersécurité ; puis le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »",
       tips: [
         "20 secondes maximum : le client a envie de parler de son projet.",
-        "Les <b>quatre secteurs</b> à citer : édition logicielle — contrôle parental et cybersécurité (Profil Technology, près de 10 ans) ; cloud souverain (Oodrive) ; hôtellerie (Accor) ; banque (BRED).",
+        "Les chiffres du CV : <b>20 ans en IT</b> (2006 → 2026), dont <b>15 ans en tests</b> (2011 → 2026) ; Profil Technology, <b>9 ans 10 mois</b> au total (2007–2016), tests à partir de 2011 (Witigo).",
+        "Les <b>quatre secteurs</b> à citer : édition logicielle — contrôle parental et cybersécurité (Profil Technology) ; cloud souverain (Oodrive) ; hôtellerie (Accor) ; banque (BRED).",
         "Puis tu te tais : le client présente le projet et tu prends des notes (étape 2)."
       ]
     },

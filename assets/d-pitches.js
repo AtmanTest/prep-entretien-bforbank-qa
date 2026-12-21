@@ -13,19 +13,19 @@ Object.assign(window.PREP, {
         {
           label: "À dire (20 secondes, pas plus)",
           type: "say",
-          text: "« Bonjour, je suis Thasin Jahangir, ingénieur QA : quinze ans de tests, dont près de dix chez Profil Technology, éditeur de contrôle parental et de cybersécurité. Puis le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »"
+          text: "« Bonjour, je suis Thasin Jahangir, ingénieur QA senior : vingt ans en IT, dont quinze en tests et recette. Près de dix ans chez Profil Technology, contrôle parental et cybersécurité ; puis le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »"
         },
         {
           label: "Version 12 secondes (le modèle de la fiche commerciale)",
           type: "say",
-          text: "« Je suis ingénieur QA depuis quinze ans : le contrôle parental chez Profil Technology, le cloud souverain, l'hôtellerie et la banque. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »"
+          text: "« Je suis ingénieur QA senior : vingt ans en IT, quinze en tests. Le contrôle parental et la cybersécurité chez Profil Technology, le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin. »"
         },
         {
           label: "Points de passage (si tu perds le fil)",
           type: "list",
           items: [
-            "<b>Quatre secteurs, dans cet ordre</b> : édition logicielle — contrôle parental et cybersécurité (Profil Technology, près de 10 ans) · cloud souverain (Oodrive) · hôtellerie (Accor) · banque (BRED).",
-            "<b>Un chiffre pour poser le niveau</b> : quinze ans de tests logiciels, vingt ans d'informatique.",
+            "<b>Quatre secteurs, dans cet ordre</b> : édition logicielle — contrôle parental et cybersécurité (Profil Technology) · cloud souverain (Oodrive) · hôtellerie (Accor) · banque (BRED).",
+            "<b>Deux chiffres exacts (CV)</b> : <b>vingt ans en IT</b> (2006 → 2026), dont <b>quinze ans en tests et recette</b> (2011 → 2026). <b>Près de dix ans chez Profil Technology</b> = le total de la mission (janv. 2007 – oct. 2016, 9 ans 10 mois), pas la durée des tests : 2007–2011 c'était support N3 et analyse de malwares (Bitdefender), les tests commencent en 2011 (Witigo).",
             "<b>La phrase de sortie</b> : « Je vous laisse présenter le besoin » — tu rends la parole au client, et tu prends des notes pendant qu'il parle (étape 2).",
             "<b>20 secondes chrono</b> : au-delà, tu parles pour toi. Le client a envie de parler de son projet."
           ]
