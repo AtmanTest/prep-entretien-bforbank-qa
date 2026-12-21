@@ -139,11 +139,11 @@
       short: "« Un défaut trouvé en production est d'abord une leçon sur ce qu'on n'a pas testé : je dis ce que j'en ai tiré et ce que j'ai changé dans ma méthode. »",
       points: [
         "<b>Le format</b> : le fait → ce que ça a coûté → l'analyse de cause (scénario manquant ? jeu de données inadapté ? règle non écrite ? erreur de manipulation ?) → ce qui a changé dans le référentiel ou la méthode → ce qui s'est passé ensuite.",
-        "<span class='todo'>Choisis un vrai souvenir, sans le dramatiser : ce qui compte, c'est l'analyse et la correction, pas la faute.</span>",
+        "<b>Le souvenir à raconter</b> — chez Accor, une locale oubliée dans ma matrice : le japonais. Un libellé de devise tronqué et un montant formaté avec des centimes pour une devise qui n'en a pas, remonté par un client puis corrigé en correctif. Analyse : matrice et jeux de données construits sur les langues principales seulement. Ce qui a changé : les locales sont entrées dans la matrice de compatibilité, avec un jeu de données Japon par parcours de paiement.",
         "<b>Deux exemples de causes classiques</b> que tu peux citer comme leçons générales : un cas limite non testé faute de jeu de données → ajouté au référentiel TNR ; un écart invisible à l'écran → contrôle SQL systématisé.",
         "Ce qu'il ne faut jamais faire : accuser une personne, ou minimiser (« ce n'était pas grave »)."
       ],
-      example: "La leçon que je répète depuis BRED : ne jamais se fier au seul affichage, contrôler la donnée en base.",
+      example: "La leçon que je répète depuis : ne jamais se fier au seul affichage, contrôler la donnée en base — et tester par locale, pas seulement par langue principale.",
       trap: "Répondre « aucun bug ne m'a jamais échappé ». Personne n'y croit, et ça sonne faux."
     },
     {
@@ -224,21 +224,9 @@
     { fait: "BforBank", valeur: "Banque en ligne du groupe Crédit Agricole, créée en 2009", source: "credit-agricole.com", date: "2026", st: "stable" }
   ];
 
-  /* --- section « à compléter » : libellés des huit souvenirs --- */
+  /* --- section « à compléter » : les deux seuls points personnels qui restent --- */
   P.todoLabels = {
-    0: "Taille de la squad Accor (devs, QA, BA)",
-    1: "Ta réussite Accor en 3 phrases (problème, action, résultat)",
-    2: "Combien de réservations / clients concernés par cette réussite",
-    3: "Combien de scénarios Gherkin et de campagnes menées chez Accor",
-    4: "Un exemple où tu as dit non à temps (Go/NoGo)",
-    5: "Le temps gagné grâce à l'IA chez BRED (chiffre honnête)",
-    6: "Ta réussite BRED en 3 phrases",
-    7: "Un souvenir où tu as challengé un PO ou un BA",
-    8: "Comment tu as réécrit ce souvenir (tes faits)",
-    9: "Ce que tu as réellement partagé avec une équipe (IA)",
-    10: "Effectifs exacts de ta squad Accor",
-    11: "Ta banque au quotidien / ton observation du parcours BforBank",
-    12: "Le TJM ou la fourchette annoncés par ton agent",
-    13: "Un bug qui t'a échappé ou un échec — ton souvenir réel"
+    0: "Ta banque au quotidien / ton observation du parcours BforBank",
+    1: "Le TJM ou la fourchette annoncés par ton agent"
   };
 })();

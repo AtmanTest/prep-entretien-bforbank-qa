@@ -123,7 +123,8 @@ Object.assign(window.PREP, {
       tips: [
         "Ordre imposé par la pertinence : <b>Accor d'abord</b> (mobile + API + parcours E2E), <b>BRED ensuite</b> (banque + SQL + IA).",
         "Chronomètre mental : si tu n'as pas fini Accor au bout de 5 minutes, saute la partie « réussite » et garde-la pour les questions.",
-        "Raconte en « je » : « je concevais les cas de test », pas « on testait »."
+        "Raconte en « je » : « je concevais les cas de test », pas « on testait ».",
+        "Les réussites (bloc 7) et l'histoire des 3 Amigos sont des <b>exemples types</b> écrits pour te lancer : dis-les avec tes mots, et ne cite jamais un chiffre que tu ne peux pas tenir."
       ]
     },
     {

@@ -184,10 +184,18 @@ table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height
 #s12 .last p { font-size: 12pt; }
 #s12 .end { position: absolute; }
 
-#s2 .blk { margin-bottom: 1.7mm; }
-#s2 .blk li { margin-bottom: .36mm; }
-#s2 { font-size: 9pt; line-height: 1.43; }
-#s2 .ch { margin-top: 3.4mm; }
+
+#s2 { font-size: 8.7pt; line-height: 1.4; }
+#s2 .blk { margin-bottom: 1.35mm; }
+#s2 .blk li { margin-bottom: .26mm; }
+#s2 .blk h3 { margin-bottom: .45mm; }
+#s2 .ch { margin-top: 3.1mm; }
+#s2 .cut { margin-bottom: 1.5mm; }
+#s3 { font-size: 8.8pt; line-height: 1.41; }
+#s3 .blk { margin-bottom: 1.5mm; }
+#s3 .blk li { margin-bottom: .3mm; }
+#s3 .ch { margin-top: 3.1mm; }
+#s3 .cut { margin-bottom: 1.5mm; }
 #s4 { font-size: 8.35pt; line-height: 1.4; }
 #s4 .say { font-size: 9.1pt; }
 #s5 .pc { padding: 1.35mm 2.1mm 1.05mm; margin-bottom: 1.4mm; }
@@ -221,7 +229,7 @@ table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height
   <div class="headrule"></div>
   <div class="objectif">
     <span>objectif 20:00 · plafond 25:00 · déroulé = fiche « Preparation ORDRE »</span>
-    <span class="legend"><span class="ed">✎</span> = à écrire ce soir — 3 points : réussite Accor, réussite BRED, temps gagné IA</span>
+    <span class="legend"><span class="ed">✎</span> = encore à personnaliser (TJM, ta banque) · les exemples sont des <b>cas types</b> à dire avec tes mots</span>
   </div>
 
   <div class="flow">
@@ -304,7 +312,8 @@ table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height
     <h3><i>4</i>Les cérémonies et mon rôle dans les 3 Amigos</h3>
     <ul>
       <li><b>Cérémonies</b> : daily, refinement, sprint planning, démo, rétrospective. Le produit évoluait toutes les deux semaines : c'est le rythme auquel j'ai appris à travailler.</li>
-      <li><b>3 Amigos</b> sur les US à fort enjeu : je pose la question gênante avant que le code n'existe — « qu'est-ce qui se passe si… ? ». <span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">raconte-le comme une histoire : le problème, ce que tu as fait, le résultat — ton exemple vécu, en trois phrases.</i></li>
+      <li><b>3 Amigos</b> sur les US à fort enjeu : je pose la question gênante avant que le code n'existe — « qu'est-ce qui se passe si… ? ».</li>
+      <li><b>Mon exemple en trois phrases</b> — US « payer dans une autre devise que celle de l'hôtel » : le PO avait écrit « le taux est garanti », sans dire combien de temps <i>(le problème)</i>. En 3 Amigos, j'ai demandé ce qui se passe si le taux change entre l'écran et le paiement ; personne n'avait écrit ce cas <i>(ce que j'ai fait)</i>. On a ajouté trois critères d'acceptation — taux et date affichés, message clair si le taux a changé, jamais un montant différent de celui annoncé — et le cas « taux expiré » est entré dans la non-régression <i>(le résultat)</i>.</li>
     </ul>
   </div>
 
@@ -331,7 +340,8 @@ table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height
 
   <div class="blk">
     <h3><i>7</i>Ma réussite sur le projet</h3>
-    <p><span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">à écrire ce soir — UNE réussite à toi en 3 phrases : le problème, ce que tu as fait, le résultat.</i> Trois angles possibles : un défaut détecté avant la mise en production sur un parcours de paiement ou une devise, et son impact évité ; un scénario E2E ou un jeu de données devenu la référence de l'équipe ; un Go/NoGo défendu avec des preuves — un exemple où tu as dit non à temps.</p>
+    <p>« Sur le paiement multi-devises, j'ai détecté avant la mise en production un défaut d'arrondi sur les devises sans décimale : pour un hôtel au Japon, l'écran affichait un montant avec des centimes — alors que le yen n'en a pas — et ce montant partait tel quel dans la requête de paiement. J'ai montré le cas à l'ingénieur back, échange Charles Proxy à l'appui : la règle d'arrondi a été écrite par devise, et le cas est devenu un scénario de non-régression. »</p>
+    <p class="fine"><b>Si on t'en demande une autre</b> : le double clic sur « Payer » qui partait en deux appels (idempotence : une seule réservation, un seul débit) ; la push de confirmation qui n'arrivait pas app fermée sur un modèle Android précis. <b>Si on te demande des chiffres</b> : reste sur des ordres de grandeur honnêtes, ne cite pas un chiffre que tu ne peux pas tenir.</p>
   </div>
 </section>
 <section class="sheet" id="s3">
@@ -381,7 +391,8 @@ table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height
       <li><b>Reformulation Gherkin</b> : passer d'une description métier à des scénarios « Étant donné / Quand / Alors » lisibles par le BA et le PO.</li>
       <li><b>Requêtes de contrôle</b> : une première version de requêtes SQL (volumétrie, doublons, agrégats), que je valide ensuite sur la base réelle.</li>
       <li><b>Synthèse</b> : transformer mes notes de campagne en compte rendu ou en points d'avancement pour le daily.</li>
-      <li><b>Le temps gagné</b> : <span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">chiffre honnête à toi ce soir — « la conception d'un lot de cas passait de X heures à Y ».</i> <b>Ce que je ne lui confie jamais</b> : données clients ou de production, décisions de qualité, vérité métier.</li>
+      <li><b>Le temps gagné</b> : sur la conception d'un lot de cas, l'IA produisait le brouillon — passants, limites, erreurs, jeux de données — en une trentaine de minutes au lieu de deux à trois heures de page blanche ; le reste passait dans la relecture contre la spécification et la validation avec le BA.</li>
+      <li><b>Ce que je ne lui confie jamais</b> : données clients ou de production, décisions de qualité, vérité métier. Un seul mot de passe, un seul extrait de donnée réelle : non.</li>
     </ul>
   </div>
 
@@ -396,7 +407,7 @@ table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height
 
   <div class="blk">
     <h3><i>7</i>Ma réussite sur le projet</h3>
-    <p><span class="ed">✎</span> <i style="font-style:normal;color:#9c2a20">à écrire ce soir — trois phrases : le problème (une reprise de données douteuse, un lot de factures, une règle de TVA), ce que tu as fait (requête SQL, scénario, alerte), le résultat.</i></p>
+    <p>« Sur une vague de reprise, mes contrôles de volumétrie et de montants étaient au vert. La jointure sur la bonne source a montré autre chose : des factures reprises avec le bon montant, mais un motif d'exonération venant d'une table voisine. J'ai isolé les lignes par requête, montré l'écart au BA et à la DSI avec l'extrait SQL ; la règle de reprise a été corrigée et la vague rejouée avant la mise en service. Cette requête de contrôle est maintenant dans le jeu rejoué à chaque reprise. »</p>
   </div>
 </section>
 <section class="sheet" id="s4">
@@ -736,10 +747,10 @@ table.kv { width: 100%; border-collapse: collapse; font-size: 8.1pt; line-height
   <div class="zone">
     <div class="z1">Dernière ligne droite · J-1</div>
     <h2>Le plan des 24 heures</h2>
-    <div class="z2">Demain, tu ne découvres rien : tu relis ce que tu as déjà écrit. Trois points ✎ à écrire ce soir, et le reste est prêt.</div>
+    <div class="z2">Demain, tu ne découvres rien : tu relis. Tout est écrit — il ne reste que le TJM et ta banque à personnaliser.</div>
   </div>
   <div class="plan3">
-    <div class="p"><b>Ce soir <span class="m">20 min</span></b>Écrire les trois <span class="ed">✎</span> : réussite Accor (page 2), réussite BRED et temps gagné IA (page 3). Relire les 5 blocs (page 5) à voix haute, deux fois. Lire les chiffres épargne (page 8).</div>
+    <div class="p"><b>Ce soir <span class="m">20 min</span></b>Relire les trois exemples (pages 2 et 3) à voix haute et vérifier qu'ils te parlent : réussite Accor, 3 Amigos, réussite BRED. Relire les 5 blocs (page 5) à voix haute, deux fois. Lire les chiffres épargne (page 8).</div>
     <div class="p"><b>Demain <span class="m">20 min</span></b>Réciter les 5 blocs sans lire. Choisir 4 questions : les 6 de la page 1 + les ★ page 11. Relire la fiche de poste : squad, 3 Amigos, outillage, test engineering.</div>
     <div class="p"><b>30 min avant <span class="m">10 min</span></b>Relire la page 6 seulement — le mémo express, pas le script. Un verre d'eau. Notes et stylo pour l'étape 2. Trois respirations longues, et tu entres.</div>
   </div>

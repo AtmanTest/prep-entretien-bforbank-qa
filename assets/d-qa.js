@@ -96,10 +96,10 @@ Object.assign(window.PREP, {
         "Le format à utiliser : <b>situation → ce que j'ai repéré → ce que j'ai proposé → le résultat</b>.",
         "Cette question mesure deux choses : est-ce que tu comprends le métier, et sais-tu dire non sans être désagréable.",
         "Tu peux t'appuyer sur : une règle de plafond ou de minimum ignorée, un cas de devise ou d'arrondi, une mise à jour de version qui casse les données, une reprise de données sans contrôle d'intégrité.",
-        "<span class='todo'>À toi de choisir UN souvenir précis</span> — prépare-le ce soir, avec le nom de la US, le mot exact du PO et ce qui a été changé.",
+        "<b>Mon exemple</b> — Accor, US « notification d'un changement de statut de réservation » : le PO avait écrit « le client reçoit une notification ». J'ai demandé trois choses : et si l'app est fermée ? et si le client a refusé les notifications ? et s'il la reçoit deux fois ? Les critères ont été réécrits avec les trois états de l'app et le cas de doublon, avant le développement.",
         "La bonne conclusion n'est pas « j'ai eu raison », c'est « la US a été précisée avant le développement » : pas de retravail."
       ],
-      example: "Angle BRED : « Un cas de reprise de données où la règle de gestion n'était pas écrite dans la US ; j'ai posé la question au BA avec un exemple chiffré, la règle a été ajoutée aux critères d'acceptation. » <span class='todo'>à réécrire avec TES faits.</span>",
+      example: "Accor : « En 3 Amigos sur une US de notification, j'ai posé la question des trois états de l'app et du doublon ; les critères d'acceptation ont été réécrits avant le développement — pas de retravail. »",
       trap: "Répondre par une généralité (« je challenge toujours ») ou casser du sucre sur le PO. Raconte le problème, pas la personne."
     },
     {
@@ -307,7 +307,7 @@ Object.assign(window.PREP, {
         "<b>Comment je prompte</b> : je lui donne le contexte, la règle métier, le format attendu et je lui demande explicitement les cas passants, les cas limites et les cas d'erreur — puis je compare avec mes techniques ISTQB.",
         "<b>Comment je vérifie</b> : relecture systématique contre la spécification, validation des règles métier par le BA / le métier, exécution réelle sur l'environnement de recette, aucune sortie versée au référentiel sans contrôle.",
         "<b>Ce que je ne lui donne pas</b> : données clients ou de production, secrets, jetons, identifiants — et je vérifie la politique de l'entreprise sur l'outil utilisé.",
-        "<b>Partage</b> : j'ai créé mes propres jeux de prompts et je peux les présenter au chapter QA : par exemple une trame « US → cas de test » et une trame « notes de campagne → compte rendu ». <span class='todo'>Précise ce que tu as réellement partagé avec une équipe (réunion, Confluence, démo).</span>",
+        "<b>Partage</b> : j'ai créé mes propres jeux de prompts et je peux les présenter au chapter QA : par exemple une trame « US → cas de test » et une trame « notes de campagne → compte rendu ». — ce que j'ai déjà partagé : chez BRED, une démo de 30 minutes au BA et à l'équipe, la trame « US → cas de test » et la lecture d'un échange Charles pour relier l'écran à l'API.",
         "<b>Preuves</b> : certificat « Prompt Engineering for Generative AI » (IBM / Coursera, 2025) ; usage quotidien de LLM (Claude, GPT, DeepSeek, Ollama, LM Studio en local)."
       ],
       example: "BRED : génération assistée de cas de test et de requêtes de contrôle, relues ligne à ligne avant usage.",
@@ -332,7 +332,7 @@ Object.assign(window.PREP, {
       q: "Comment était composée ton équipe ? Testais-tu le web, le mobile et le back ? Sur quelle fonctionnalité majeure as-tu travaillé ?",
       short: "« Chez Accor, une squad produit complète autour du parcours de réservation ; je testais les apps iOS et Android et, par les échanges API, je descendais jusqu'au back. Ma fonctionnalité majeure : le parcours de réservation et le paiement multi-devises. »",
       points: [
-        "<b>Accor</b> : squad « parcours de réservation » — PO, développeurs iOS, Android et backend, QA, Scrum Master ; moi comme Mobile QA Lead. Product management côté client. <span class='todo'>complète avec les effectifs exacts dont tu te souviens.</span>",
+        "<b>Accor</b> : squad « parcours de réservation » — PO, développeurs iOS, Android et backend, QA, Scrum Master ; moi comme Mobile QA Lead. Product management côté client — 4 développeurs, 1 PO, 1 Scrum Master, 1 seul QA (moi).",
         "<b>BRED</b> : équipe projet autour de la facturation électronique — comptabilité (métier), DSI (propriétaire des données), Business Analysts, développeurs, QA — en Agile / Scrum.",
         "<b>Oodrive</b> : 3 produits, une pratique QA structurée par mes soins, avec un prestataire d'automatisation (Ranorex).",
         "<b>Web, mobile, back</b> : oui pour les trois — mobile iOS/Android chez Accor, web et desktop multi-OS chez Oodrive, back et données chez BRED (SQL, Mainframe).",
