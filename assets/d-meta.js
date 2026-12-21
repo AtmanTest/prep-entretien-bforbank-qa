@@ -50,13 +50,13 @@ Object.assign(window.PREP, {
       dur: "20 s",
       when: "Dès les présentations",
       audio: "assets/audio/pitch-tour.mp3",
-      goal: "Te situer en trois phrases : métier, ancienneté, secteurs. Puis rendre la parole au client.",
+      goal: "Te situer en trois phrases — métier, années d'expérience, secteurs — puis rendre la parole au client.",
       eval: "Clarté, capacité à synthétiser, ce que tu choisis de mettre en avant.",
-      say: "« Bonjour, je suis Thasin Jahangir, ingénieur QA. J'ai 15 ans de tests logiciels : trois ans chez BRED Banque Populaire sur la recette fonctionnelle bancaire, et trois ans et demi chez Accor comme lead QA mobile sur des applications iOS et Android déployées dans plus de 100 pays. Je travaille sur le web, le mobile et les API. Je vous laisse présenter le besoin ; je détaillerai ensuite les missions les plus proches. »",
+      say: "« Bonjour, je suis Thasin Jahangir, ingénieur QA : quinze ans de tests, dont près de dix chez Profil Technology, éditeur de contrôle parental et de cybersécurité. Puis le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »",
       tips: [
         "20 secondes maximum : le client a envie de parler de son projet.",
-        "Les deux chiffres à retenir : <b>3 ans en banque (BRED)</b> et <b>3 ans et demi en mobile (Accor)</b>.",
-        "Ne déroule pas ton CV : tu as 5 minutes prévues pour ça à l'étape 4."
+        "Les <b>quatre secteurs</b> à citer : édition logicielle — contrôle parental et cybersécurité (Profil Technology, près de 10 ans) ; cloud souverain (Oodrive) ; hôtellerie (Accor) ; banque (BRED).",
+        "Puis tu te tais : le client présente le projet et tu prends des notes (étape 2)."
       ]
     },
     {

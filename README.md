@@ -5,7 +5,6 @@ Fiche de préparation interactive pour l'entretien **QA Agile Front Épargne** (
 Elle remplace et complète la préparation commerciale d'origine : mêmes questions déjà posées chez BforBank, mais des réponses rédigées, ancrées sur le CV, une lecture exigence par exigence de la fiche de poste, les règles du métier de l'épargne vérifiées et datées, et des outils pour s'entraîner.
 
 **GitHub Pages :** https://atmantest.github.io/prep-entretien-bforbank-qa/
-**Audio intégral (un seul MP3, sans le site) :** `dossier-entretien-bforbank-audio-complet.mp3` (lié en pied de page)
 **Par cœur — à réciter :** https://atmantest.github.io/prep-entretien-bforbank-qa/parcoeur.html
 **Démo E2E (Accor & BforBank · Charles Proxy · Postman) :** https://atmantest.github.io/prep-entretien-bforbank-qa/demo.html
 
@@ -26,7 +25,7 @@ La page principale suit **l'ordre exact de la fiche de préparation (Harington �
 | ✓ | À garder en tête — les 6 règles d'or + les 4 rappels de la fiche | `regles.mp3` |
 | A–E | Annexes : fiche de poste décodée · épargne & BforBank (produits, règles, chiffres) · compléter ton dossier · entraînement & examen · checklist, pièges, mémo | `epargne-*.mp3`, `chiffres.mp3`, `checklist.mp3`, `pieges.mp3`, `memo.mp3` |
 
-L'audio n'est plus sur une page séparée : chaque étape du déroulé porte son lecteur (`<audio preload="none">`). Le fichier intégral de 1 h 19 reste disponible en pied de page, pour écouter sans le site.
+L'audio n'est plus sur une page séparée : chaque étape du déroulé porte son lecteur (`<audio preload="none">`).
 
 ## Page « Par cœur » — `parcoeur.html`
 
@@ -104,7 +103,6 @@ assets/d-parcoeur.js          données « par cœur » (scripts, réponses en 3 
 assets/parcoeur.js            rendu de la page par cœur (navigation, mode écran, thème)
 assets/audio/*.mp3            95 audios (~82 min) : « par cœur », pitchs, étapes, 43 réponses, questions, épargne, règles, chiffres, pièges, checklist, mémo — voix Kyutai TTS 1.6B
 parcoeur-bforbank.pdf         PDF « par cœur » (14 pages)
-dossier-entretien-bforbank-audio-complet.mp3   l'audio de tout le site, seul (1 h 19, lien pied de page)
 demo.html                     démo E2E Accor & BforBank : Charles Proxy, mocks, Postman
 memo.html                     mémo imprimable (2 pages A4)
 assets/demo.css               composants de la démo (téléphones, Charles, Postman, bugs)

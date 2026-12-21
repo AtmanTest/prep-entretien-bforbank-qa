@@ -7,26 +7,27 @@ Object.assign(window.PREP, {
       id: "tour",
       tab: "Tour de table · 20 s",
       dur: "20 s",
-      title: "Tour de table — te situer en trois phrases, puis rendre la parole",
-      when: "Étape 1 · dès les présentations, avant que le client ne présente le besoin",
+      title: "Tour de table — métier, années, secteurs, puis rendre la parole",
+      when: "Étape 1 · dès les présentations, puis tu te tais : le client présente le projet et tu prends des notes",
       blocks: [
         {
-          label: "À dire",
+          label: "À dire (20 secondes, pas plus)",
           type: "say",
-          text: "« Bonjour, je suis Thasin Jahangir, ingénieur QA. Quinze ans de tests logiciels : trois ans chez BRED Banque Populaire sur la recette fonctionnelle bancaire, et trois ans et demi chez Accor comme lead QA mobile sur des applications iOS et Android déployées dans plus de cent pays. Je travaille sur le web, le mobile et l'API. Je vous laisse présenter le besoin ; je détaillerai ensuite les missions les plus proches. »"
+          text: "« Bonjour, je suis Thasin Jahangir, ingénieur QA : quinze ans de tests, dont près de dix chez Profil Technology, éditeur de contrôle parental et de cybersécurité. Puis le cloud souverain chez Oodrive, l'hôtellerie chez Accor, la banque chez BRED. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »"
         },
         {
           label: "Version 12 secondes (le modèle de la fiche commerciale)",
           type: "say",
-          text: "« Je suis QA fonctionnel depuis quinze ans ; j'ai travaillé dans la banque, l'hôtellerie et le cloud. Je vous laisse présenter le besoin, et je détaillerai ensuite les missions les plus proches. »"
+          text: "« Je suis ingénieur QA depuis quinze ans : le contrôle parental chez Profil Technology, le cloud souverain, l'hôtellerie et la banque. Je vous laisse présenter le besoin, je détaillerai les missions les plus proches. »"
         },
         {
           label: "Points de passage (si tu perds le fil)",
           type: "list",
           items: [
-            "<b>Trois familles de secteurs</b> : banque (BRED), hôtellerie (Accor), cloud souverain (Oodrive).",
-            "<b>Deux chiffres</b> à laisser traîner : 3 ans en banque, 3 ans et demi en mobile.",
-            "<b>La phrase de sortie</b> : « Je vous laisse présenter le besoin » — tu rends la parole au client, c'est ce qu'il attend."
+            "<b>Quatre secteurs, dans cet ordre</b> : édition logicielle — contrôle parental et cybersécurité (Profil Technology, près de 10 ans) · cloud souverain (Oodrive) · hôtellerie (Accor) · banque (BRED).",
+            "<b>Un chiffre pour poser le niveau</b> : quinze ans de tests logiciels, vingt ans d'informatique.",
+            "<b>La phrase de sortie</b> : « Je vous laisse présenter le besoin » — tu rends la parole au client, et tu prends des notes pendant qu'il parle (étape 2).",
+            "<b>20 secondes chrono</b> : au-delà, tu parles pour toi. Le client a envie de parler de son projet."
           ]
         }
       ]
